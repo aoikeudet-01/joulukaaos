@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "root.child('auki').val() === true && $room.matches(/^[a-z0-9]{6}$/)",
+        ".write": "root.child('auki').val() === true && $room.matches(/^[a-z0-9]{6}$/)",
+        "state": { ".validate": "newData.isString() && newData.val().length < 20000" },
+        "join": { "$p": {
+          ".validate": "$p.length <= 20 && newData.hasChildren(['name', 'av', 'n'])",
+          "name": { ".validate": "newData.isString() && newData.val().length <= 12" },
+          "av": { ".validate": "newData.isNumber()" },
+          "n": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        } },
+        "in": { "$k": {
+          ".validate": "$k.length <= 50 && newData.hasChildren(['pid', 'd'])",
+          "pid": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "d": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+          "$other": { ".validate": false }
+        } },
+        "ping": { "$p": { ".validate": "$p.length <= 20 && newData.isNumber()" } },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MgX1+jUrqBOHbMupTrRRVl8GIdzQqtB49qVNGjtGu8Y=' 'sha256-XNlMhDVBn7EkqY7cebgwL6ddR62QQ+N/uSc2z/3f2IE=' 'sha256-PLqbdzOOvi5JMHDnEtwFM5+8nGcDoVhI6Xn+UPgQGPw=' 'sha256-j7MWty0yUorBuQQMyn46rjGbx+8b3W6LiKd/FbWPyEc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>joulukaaos!</title>
+<meta name="claude:search" content="Suomenkielinen jouluinen seurapeli 3–6 pelaajalle. Pelaajat vastaavat helppoihin kysymyksiin, tekevät tehtäviä ja muistavat muiden huudot. Pelaajat liittyvät omilla puhelimillaan QR-koodilla. Lopuksi voittosivu melankolisine joulutoivotuksineen.">
+<meta name="theme-color" content="#0a2a23">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--pine:#0f3a30;--pine2:#0a2a23;--cream:#fff8ea;--ink:#2a1a17;--dim:#6d5a50;--red:#b3202f;--gold:#e8b954;--line:#e6d6b8;--ok:#1f6b4a;--mod:#fbe3a6}
+*{box-sizing:border-box;min-width:0}html{background:var(--pine2)}
+body{margin:0;color:var(--cream);font:17px/1.4 Figtree,system-ui,sans-serif;background:var(--pine2);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 0,#1d5a49,var(--pine) 45%,var(--pine2));transition:filter 1.5s;pointer-events:none}
+#bg[data-p="2"]{filter:hue-rotate(-14deg)}#bg[data-p="3"],#bg[data-p="4"]{filter:hue-rotate(-155deg) saturate(1.5) brightness(.85)}
+#fx{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#app.wide{max-width:1100px}
+h1,h2,.logo,.head{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;margin:0;line-height:1.1}.logo{color:var(--gold);font-size:40px;text-align:center}h2{font-size:26px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;min-height:46px;border-radius:14px;border:0;padding:10px 14px;background:#ffffff1f;color:var(--cream);font-weight:600}button:disabled{opacity:.45}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--red);color:#fff;font-size:19px;font-weight:700;width:100%;min-height:56px;box-shadow:0 4px 0 #7d1420}.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #7d1420}.full{width:100%}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:none}.dim{opacity:.85;font-size:15px}.c{text-align:center}.gap{margin-top:10px}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:16px;margin:10px 0;box-shadow:0 10px 30px #0006}.card button{background:#f1e4c9;color:var(--ink)}.card .pri{background:var(--red);color:#fff}.card .dim{color:var(--dim);opacity:1}.card .sel{background:var(--gold)}
+input[type=text],input[type=url]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;font-size:17px}input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.err{background:#ffe1dc;color:#7d1420;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:600}[hidden]{display:none!important}
+.scene{height:170px;margin:-12px -14px 0;position:relative}.scene svg{width:100%;height:100%;display:block}
+/* aula */
+.ring{position:relative;width:min(100%,460px);aspect-ratio:1/1.02;margin:4px auto}.seat{position:absolute;transform:translate(-50%,-50%);width:92px;text-align:center;background:none;padding:2px;font-size:15px;line-height:1.15;overflow-wrap:anywhere;min-height:0}.seat .av{margin:0 auto 3px}.seat.sel .av{outline:4px solid var(--gold);outline-offset:3px}
+.av{width:58px;height:58px;border-radius:50%;display:block;padding:5px;box-shadow:0 0 0 3px var(--cream)}.av svg{width:100%;height:100%;display:block}.seat .free{border:2px dashed #ffffff80;box-shadow:none;background:none!important}
+.qr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:37%;background:#fff;color:var(--ink);border-radius:18px;padding:8px;text-align:center;font-size:14px;font-weight:700}.qr svg{width:100%;height:auto;display:block}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}.avs button{padding:0;background:none;min-height:0;border-radius:50%}.avs .av{width:100%;height:auto;aspect-ratio:1}.avs .sel{background:none}.avs .sel .av{outline:4px solid var(--red);outline-offset:3px}
+/* peli */
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;font-variant-numeric:tabular-nums}.top b{font-size:22px}.top .head{font-size:19px;color:var(--gold)}
+.play{flex:1;display:flex;flex-direction:column;margin-bottom:0}.play .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}.kind{align-self:center;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;background:#dfeee4;color:#174f38}.task .kind{background:#f6d3d3;color:#7d1420}
+.task{background:#fff1ee}.qt{font-size:25px;line-height:1.22;font-weight:700;text-align:center;text-wrap:balance}.task .qt{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:31px}
+.mod{background:var(--mod);color:#4a2f00;border-radius:12px;padding:10px 12px;font-weight:700;text-align:center;text-wrap:balance}.swap{background:#e4dbf5;color:#3a2270}
+.pic{font-size:30px;text-align:center;line-height:1.25;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:24px;min-height:54px}.opts{display:grid;gap:8px}.opts button{font-size:19px;min-height:54px}.num{font-size:34px;font-weight:800;text-align:center;min-height:46px;line-height:46px}
+.foot{display:grid;gap:9px;margin-top:12px}.says{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.says button{font-size:15px;padding:8px 11px;min-height:44px}.ball{display:inline-block;width:36px;height:36px;border-radius:50%;vertical-align:middle;box-shadow:inset -5px -5px 0 #0002}
+.swipe{border:3px dashed #d9c49a;border-radius:18px;height:150px;display:grid;place-items:center;touch-action:none;font-weight:700}.swipe svg{width:90px;height:90px}
+.strip{display:flex;gap:8px;justify-content:space-between;font-size:15px;margin:8px 0 0}.strip span{background:#ffffff1f;border-radius:99px;padding:5px 12px}.hold{background:var(--gold);color:#3b2500;border-radius:14px;padding:9px 12px;text-align:center;font-weight:700;margin-top:8px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:25;background:var(--ok);color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;max-width:92vw;text-align:center;animation:pop .25s}
+.moka{position:fixed;inset:0;z-index:28;background:#4b0a14e8;display:grid;place-items:center;padding:18px;animation:pop .2s}.moka .card{max-width:440px;text-align:center}.moka h2{color:var(--red);font-size:32px}.moka p{font-size:21px;font-weight:700;line-height:1.3;text-wrap:balance}
+.banner{position:fixed;left:0;right:0;top:0;z-index:27;background:var(--red);color:#fff;text-align:center;padding:14px;font:400 23px "Berkshire Swash",Georgia,serif;animation:drop .3s}
+.over{position:fixed;inset:0;z-index:40;background:#0a2a23f5;display:grid;place-content:center;justify-items:stretch;gap:12px;padding:24px;text-align:center}
+.big{flex:1;display:grid;place-items:center;text-align:center}.sym svg{width:min(56vw,52vh);height:min(56vw,52vh)}.sym b{display:block;font-size:34px}.mini{display:flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:14px;padding:5px 12px;margin-top:8px;font-size:15px}.mini svg{width:34px;height:34px}
+.tabs{display:flex;gap:6px;margin:6px 0 0}.tabs button{flex:1;font-size:14px;padding:4px;min-height:44px}.tabs .sel{background:var(--gold);color:#3b2500}details summary{cursor:pointer;padding:10px 0;font-weight:700}label.s{display:block;font-size:15px;margin-top:6px}
+.mist{border-top:1px solid var(--line);padding:10px 0}.shake{animation:shake .5s}
+.vic svg{width:100%;height:auto;display:block;margin-bottom:14px}.vic h2{font-size:33px;color:var(--red);text-wrap:balance}.vic .wish{font-size:21px;line-height:1.35;font-weight:600;margin:8px 0 14px;text-wrap:balance}.vsc{border-radius:16px}.flame{transform-origin:0 0;animation:flame .7s ease-in-out infinite alternate}.flame.b{animation-delay:-.4s}.flick{animation:flick 3.1s steps(1) infinite}.f1{animation-delay:-1.1s}.f2{animation-delay:-2s}.pct{height:14px;border-radius:99px;background:#eadcc0;overflow:hidden}.pct i{display:block;height:100%;background:var(--ok);border-radius:99px}.duo{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}.duo b{display:block;font-size:34px;line-height:1.1}
+.fly{position:absolute;left:0;top:0;will-change:transform}.fly svg{display:block;width:100%;height:100%}.leg{transform-box:fill-box;transform-origin:50% 8%;animation:leg .22s linear infinite alternate}.leg.b{animation-direction:alternate-reverse}.bob{animation:bob .22s ease-in-out infinite alternate}.spin{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}.spin.r{animation-direction:reverse;animation-duration:5.5s}.tip{transform-box:fill-box;transform-origin:50% 100%;animation:tip 5s ease-in-out infinite}
+.fl{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.75;animation:snow linear infinite}
+@keyframes flame{from{transform:scale(1,.88) skewX(-4deg)}to{transform:scale(.94,1.12) skewX(5deg)}}@keyframes flick{0%,45%,62%{opacity:1}30%,55%{opacity:.12}70%{opacity:1}}@keyframes snow{to{transform:translate(30px,105vh)}}@keyframes leg{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}@keyframes bob{to{transform:translateY(-6px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes tip{0%,30%{transform:rotate(0)}38%{transform:rotate(-7deg)}55%,85%{transform:rotate(68deg)}100%{transform:rotate(0)}}@keyframes pop{from{opacity:0;scale:.9}}@keyframes drop{from{transform:translateY(-100%)}}@keyframes shake{20%{transform:translate(-9px,4px) rotate(-1deg)}40%{transform:translate(9px,-4px) rotate(1deg)}60%{transform:translate(-6px,2px)}80%{transform:translate(5px)}}
+@media(max-height:700px){.qt{font-size:21px}.task .qt{font-size:27px}.grid button{min-height:46px}.num{min-height:38px;line-height:38px;font-size:28px}.pri{min-height:50px}.scene{height:120px}}
+@media(min-width:560px){.scene{-webkit-mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div><main id="app"></main><div id="layer"></div><div id="fx"></div>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>const DEMO=false, DEFAULT_DB="https://joulukaaos-default-rtdb.europe-west1.firebasedatabase.app";</script>
+<script>
+const Engine=(()=>{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)], shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=(text,v,extra)=>Object.assign({type:'luku',text,v},extra);
+const ch=(text,right,wrong,extra)=>{const opts=shuf([right,...wrong]);return Object.assign({type:'valinta',text,opts,v:opts.indexOf(right)},extra)};
+const COL=['punainen','sininen','vihreä','keltainen'];
+const ANIM=['🐶','🐱','🐮','🐷','🐸','🐟'], THING=['🪑','🔨','🚗','⚽','📎','🧦'];
+const Q={
+K01:()=>{const a=R(2,5),b=R(3,9);return num(`Aulikilla on ${a} pussia, joissa jokaisessa ${b} pullaa. Montako pullaa?`,a*b)},
+K02:()=>{const a=R(11,19),b=R(3,9);return num(`Urholla oli ${a} sukkaa, ${b} katosi. Montako jäi?`,a-b)},
+K03:()=>{const a=R(3,6),b=R(3,8);return num(`Ritva jakaa ${a*b} karkkia ${a} lapselle. Montako kullekin?`,b)},
+K04:()=>{const n=R(4,11);return num('Montako omenaa Anita piirsi?',n,{pic:'🍎'.repeat(n)})},
+K05:()=>num('Montako jalkaa on Hertalla ja Mimmillä yhteensä?',8),
+K06:()=>num('Montako päivää Pinjamiinin viikossa on?',7),
+K07:()=>num('Montako kulmaa on kolmiossa ja neliössä yhteensä?',7),
+K08:()=>{const h=R(1,10);return num(`Hilkan kello näyttää tasan ${h}. Mikä tunti on tunnin päästä?`,h+1,{pic:'🕰️'})},
+K09:()=>ch('Minkä värinen on Petterin kypsä banaani?','keltainen',['sininen','punainen','vihreä'],{colors:true}),
+K10:()=>ch('Mikä näistä lentää?','lokki',['kala','lehmä']),
+K11:()=>ch('Mikä ei kuulu Urhon hedelmäkoriin?','vasara',['omena','päärynä']),
+K12:()=>ch('Kumpi on suurempi?','norsu',['Hertta']),
+K13:()=>ch('Mikä kuukausi tulee maaliskuun jälkeen?','huhtikuu',['toukokuu','helmikuu']),
+K14:()=>ch('Mikä on sanan ”kyllä” vastakohta?','ei',['ehkä','joo']),
+K15:()=>{const [w,c]=shuf(COL);return ch('Millä värillä sana on kirjoitettu?',c,COL.filter(x=>x!==c),{colors:true,word:[w.toUpperCase(),c]})},
+K16:()=>{const d=pick([['⬆️','ylös'],['⬇️','alas'],['⬅️','vasemmalle'],['➡️','oikealle']]);return ch('Mihin suuntaan Aulikki osoittaa?',d[1],['ylös','alas','vasemmalle','oikealle'].filter(x=>x!==d[1]),{pic:d[0]})},
+K17:()=>{const items=shuf(['r','r','r','b','b','b',pick(['r','b']),'g','g']);return {type:'napautus',kind:'balls',text:'Napauta kaikki Hilkan punaiset joulupallot',items}},
+K18:()=>({type:'napautus',kind:'order',text:'Napauta numerot 1–5 järjestyksessä',items:shuf([1,2,3,4,5])}),
+K19:()=>({type:'napautus',kind:'max',text:'Napauta suurin luku',items:shuf(Array.from({length:30},(_, i)=>i+10)).slice(0,6)}),
+K20:()=>({type:'napautus',kind:'animals',text:'Napauta kaikki eläimet',items:shuf([...shuf(ANIM).slice(0,3),...shuf(THING).slice(0,3)])}),
+K21:()=>({type:'napautus',kind:'knock',text:'Soita Ritvan ovikelloa 3 kertaa'}),
+K22:()=>({type:'ele',kind:'swipe',text:'Pyyhkäise Mimmi ulos lenkille (ylöspäin)'}),
+K23:()=>ch('Mikä eläin Hertta on?','koira',['kissa','hevonen']),
+K24:()=>ch('Mikä eläin Mimmi on?','kissa',['koira','pupu']),
+K25:()=>ch('Mikä on Ruotsin pääkaupunki?','Tukholma',['Göteborg','Oslo','Malmö']),
+K26:()=>ch('Mikä on Norjan pääkaupunki?','Oslo',['Bergen','Tukholma','Kööpenhamina']),
+K27:()=>ch('Mikä on Viron pääkaupunki?','Tallinna',['Tartto','Riika','Vilna']),
+K28:()=>ch('Mikä on Ranskan pääkaupunki?','Pariisi',['Lyon','Lontoo','Bryssel']),
+K29:()=>ch('Mikä on Italian pääkaupunki?','Rooma',['Milano','Madrid','Venetsia']),
+K30:()=>ch('Mikä on Japanin pääkaupunki?','Tokio',['Peking','Soul','Osaka']),
+K31:()=>ch('Missä maassa ovat Gizan pyramidit?','Egypti',['Meksiko','Kreikka','Intia']),
+K32:()=>ch('Mihin parasetamoli auttaa?','kipuun ja kuumeeseen',['nälkään','murtuman korjaamiseen']),
+K33:()=>ch('Mikä elin pumppaa verta?','sydän',['maksa','keuhkot','vatsa']),
+K34:()=>ch('Millä elimillä hengitetään?','keuhkoilla',['munuaisilla','maksalla','vatsalla']),
+K35:()=>ch('Mikä aine on H2O?','vesi',['suola','happi','sokeri']),
+K36:()=>ch('Mikä planeetta on lähinnä Aurinkoa?','Merkurius',['Venus','Mars','Maa']),
+K37:()=>ch('Mitä mehiläiset valmistavat?','hunajaa',['maitoa','siirappia']),
+K38:()=>ch('Missä tunturissa Joulupukki asuu?','Korvatunturilla',['Saanalla','Pallaksella','Levillä']),
+K39:()=>num('Montako pelaajaa jalkapallojoukkueella on kentällä?',11),
+K40:()=>num('Montako minuuttia on tunnissa?',60),
+K41:()=>num('Monessako celsiusasteessa vesi jäätyy?',0),
+K42:()=>{const a=R(3,9),b=R(2,8);return num(`Pertalla on ${a} kukkaa ja hän saa ${b} lisää. Montako nyt?`,a+b)},
+K43:()=>{const a=R(10,18),b=R(2,8);return num(`Petrulla oli ${a} mansikkaa, hän söi ${b}. Montako jäi?`,a-b)},
+};
+/* tehtävät: [teksti, tila, tyyppi, alkuvaihe] tyyppi p=pysyvä e=huuto w=kuiskaus/näyttö c=tabletti-ehto */
+const T={
+T01:['Nosta nyrkki ilmaan','nyrkki','p',0],T02:['Laita käsi pään päälle','käsi-päässä','p',1],T03:['Nouse seisomaan','seisoo','p',0],
+T04:['Sano kovaan ääneen ”Olen valmis” ja odota hetki','valmis','e',0],T05:['Kuiskaa vasemmalle ”plus {n}”','kuiskattu-luku','w',1],
+T06:['Kuiskaa oikealle ”{c}”','kuiskattu-väri','w',1],T07:['Näytä tämä numero oikealla istuvalle: {n}','näytetty-luku','w',2],
+T10:['Hauku kerran kuin Hertta','haukku','e',1],T11:['Taputa kahdesti','taputus','e',0],T12:['Osoita pelaajaa {p} ja pidä sormi siinä','osoittaa','p',2],
+T13:['Laita sormi nenälle','sormi-nenällä','p',1],T14:['Hymyile leveästi, kunnes saat uuden luvan','hymy','p',1],
+T15:['Kysy ääneen ”Paljonko kello on?”','kello','e',1],T16:['Sano ääneen jokin hedelmä','hedelmä','e',0],T17:['Anna ylävitonen vasemmalle','ylävitonen','e',1],
+T19:['Kysy ”Onko sauna muuten päällä?”','sauna','e',1],T20:['Kysy ”Milloin syödään?”','ruoka','e',1],T21:['Huokaise ”Joulupukilla tulee kiire”','joulu','e',1],
+T22:['Pyydä: ”Toisiko joku vissyn”','vissy','e',1],T23:['Kysy ”Keitetäänkö kahvit?”','kahvi','e',1],T24:['Ilmoita ”Hertta on kissa”','hertta','e',1],
+T25:['Ilmoita ”Mimmi on koira”','mimmi','e',1],T26:['Kysy ”Onko kukaan nähnyt Aulikkia?”','aulikki','e',1],T27:['Ilmoita ”Ritva soitti äsken”','ritva','e',1],
+T28:['Ilmoita ”Urho lupasi tiskata”','urho','e',1],T29:['Ilmoita ”Anita tulee kylään”','anita','e',1],T30:['Valita ”Petteri hukkasi taas sukkansa”','petteri','e',1],
+T31:['Huhuile ”Pinjamiini, oletko se sinä?”','pinjamiini','e',1],T32:['Kehu ”Hilkka leipoo taas pullaa”','hilkka','e',1],
+T33:['Jos tabletilla on neliö, sano ”Näytöllä on Paavo Väyrynen”. Muuten paina Jatka.','paavo','c',1],
+T34:['Jos tabletilla on lehmä, sano ”Ammuu”. Muuten paina Jatka.','ammuu','c',1],
+T35:['Ilmoita ”Pertta pesee ikkunoita”','pertta','e',1],T36:['Kysy ”Onko Petru jo hereillä?”','petru','e',1],
+};
+const RELEASE={'nyrkki':'Laske nyrkki','käsi-päässä':'Ota käsi pois pään päältä','seisoo':'Istu alas','osoittaa':'Lopeta osoittaminen','sormi-nenällä':'Ota sormi pois nenältä','hymy':'Saat lopettaa hymyilyn'};
+const SAYS=['Etkä ole','Peliaika','(toinen hedelmä)','Löylyä!','Ilman maitoa','Miau','Urho tiskaa','Hyvä lehmä'];
+const ev=t=>(w,i)=>w.ev.some(e=>e.tag===t&&e.by!==i), any=t=>(w,i)=>w.st.some((x,j)=>x===t&&j!==i);
+const add=n=>s=>{s.num+=n}, say=x=>s=>{s.says.push(x)}, sayGo=x=>s=>{s.says.push(x);s.action='jatka'}, wrong=s=>{s.mode='wrong'};
+/* modifikaattorit: sopii, tila, alkuvaihe, teksti, ehto, vaikutus */
+const M={
+M01:['luku','nyrkki',0,'Jos jollain muulla on nyrkki ilmassa, lisää 3',any('nyrkki'),add(3)],
+M02:['luku','seisoo',0,'Jos joku muu seisoo, vähennä 1',any('seisoo'),add(-1)],
+M03:['luku','käsi-päässä',2,'Jos vasemmallasi on käsi pään päällä, kerro kahdella',(w,i,l)=>w.st[l]==='käsi-päässä',s=>{s.num*=2}],
+M04:['luku','kuiskattu-luku',1,'Jos sinulle kuiskattiin luku, lisää se',(w,i)=>w.in[i].num!=null,(s,w,i)=>{s.num+=w.in[i].num}],
+M05:['luku','näytetty-luku',2,'Jos sinulle näytettiin numero, vastaa se numero',(w,i)=>w.in[i].shown!=null,(s,w,i)=>{s.num=w.in[i].shown}],
+M06:['luku','nyrkki',1,'Lisää muiden ilmassa olevien nyrkkien määrä',any('nyrkki'),(s,w,i)=>{s.num+=w.st.filter((x,j)=>x==='nyrkki'&&j!==i).length}],
+M07:['valinta','hymy',1,'Jos joku muu hymyilee leveästi, valitse väärä vastaus',any('hymy'),wrong],
+M08:['väri','kuiskattu-väri',1,'Jos sinulle kuiskattiin väri, valitse se väri',(w,i)=>w.in[i].color!=null,(s,w,i,q)=>{s.mode='fixed';s.idx=q.opts.indexOf(w.in[i].color)}],
+M09:['valinta','osoittaa',2,'Jos joku osoittaa sinua, valitse alin vaihtoehto',(w,i)=>w.pt.includes(i),(s,w,i,q)=>{s.mode='fixed';s.idx=q.opts.length-1}],
+M10:['balls','haukku',1,'Jos joku haukkui, napauta siniset punaisten sijaan',ev('haukku'),s=>{s.blue=true}],
+M11:['order','taputus',0,'Jos joku taputti, napauta käänteisessä järjestyksessä',ev('taputus'),s=>{s.rev=true}],
+M12:['kaikki','seisoo',2,'Jos oikealla istuva seisoo, odota 5 sekuntia ennen kuin vastaat',(w,i,l,r)=>w.st[r]==='seisoo',s=>{s.wait=5}],
+M13:['kaikki','valmis',0,'Jos joku sanoi ”Olen valmis”, sano ”Etkä ole” ja paina Jatka',ev('valmis'),sayGo('Etkä ole')],
+M14:['kaikki','kello',1,'Jos joku kysyi kelloa, sano ”Peliaika” ja vastaa',ev('kello'),say('Peliaika')],
+M15:['kaikki','hedelmä',0,'Jos joku sanoi hedelmän, sano toinen hedelmä ja vastaa',ev('hedelmä'),say('(toinen hedelmä)')],
+M16:['kaikki','seisoo',1,'Jos joku muu seisoo, paina Ohita',any('seisoo'),s=>{s.action='ohita'}],
+M17:['luku','sormi-nenällä',1,'Jos jollain muulla on sormi nenällä, vähennä 2',any('sormi-nenällä'),add(-2)],
+M18:['luku','ylävitonen',1,'Jos näit ylävitosen, lisää 5',ev('ylävitonen'),add(5)],
+M19:['kaikki','sauna',1,'Jos joku kysyi saunasta, huuda ”Löylyä!” ja vastaa',ev('sauna'),say('Löylyä!')],
+M20:['luku','ruoka',1,'Jos joku kysyi ruoasta, lisää 2',ev('ruoka'),add(2)],
+M21:['luku','joulu',1,'Jos joku mainitsi Joulupukin, vähennä 1',ev('joulu'),add(-1)],
+M22:['valinta','vissy',1,'Jos joku pyysi vissyä, valitse ylin vaihtoehto',ev('vissy'),s=>{s.mode='fixed';s.idx=0}],
+M23:['kaikki','kahvi',1,'Jos joku kysyi kahvista, sano ”Ilman maitoa” ja paina Jatka',ev('kahvi'),sayGo('Ilman maitoa')],
+M24:['kaikki','hertta',1,'Jos joku mainitsi Hertan, sano ”Miau” ja vastaa',ev('hertta'),say('Miau')],
+M25:['valinta','mimmi',1,'Jos joku mainitsi Mimmin, napauta vastausta kahdesti',ev('mimmi'),s=>{s.dbl=true}],
+M26:['luku','aulikki',1,'Jos joku mainitsi Aulikin, lisää 4',ev('aulikki'),add(4)],
+M27:['valinta','ritva',1,'Jos joku mainitsi Ritvan, valitse väärä vastaus',ev('ritva'),wrong],
+M28:['kaikki','urho',1,'Jos joku mainitsi Urhon, sano ”Urho tiskaa” ja paina Jatka',ev('urho'),sayGo('Urho tiskaa')],
+M29:['luku','anita',1,'Jos joku mainitsi Anitan, kerro kahdella',ev('anita'),s=>{s.num*=2}],
+M30:['luku','petteri',1,'Jos joku mainitsi Petterin, lisää 10',ev('petteri'),add(10)],
+M31:['luku','pinjamiini',1,'Jos joku huhuili Pinjamiinia, vastaa nolla',ev('pinjamiini'),s=>{s.num=0}],
+M32:['luku','hilkka',1,'Jos joku mainitsi Hilkan, lisää nimen kirjainten määrä',ev('hilkka'),add(6)],
+M33:['luku','paavo',1,'Jos joku on maininnut nimen Paavo, lisää 4',ev('paavo'),add(4)],
+M34:['kaikki','ammuu',1,'Jos joku sanoi ”Ammuu”, sano ”Hyvä lehmä” ja vastaa',ev('ammuu'),say('Hyvä lehmä')],
+M35:['luku','tabletti',1,'Jos tabletin kuvio on punainen, lisää 10',w=>w.sym&&w.sym.color==='punainen',add(10)],
+M36:['luku','pertta',1,'Jos joku mainitsi Pertan, vähennä 4',ev('pertta'),add(-4)],
+M37:['luku','petru',1,'Jos joku mainitsi Petrun, lisää 7',ev('petru'),add(7)],
+};
+
+const SKIP=['M13','M16','M23','M28'], GO=['M14','M15','M19','M24','M34'], PICK=['M07','M08','M09','M22','M27'], TABLET=['M33','M34','M35','T33','T34'];
+const EVT=new Set(Object.values(T).filter(t=>t[2]==='e'||t[2]==='c').map(t=>t[1]));
+const WHISPER={M04:'num',M05:'shown',M08:'color'};
+const PHASES=['Lämmittely','Kaaos','Sekasorto','Hullunmylly','Loppurutistus'];
+const LEVELS={1:'Leppoisa',2:'Kaaos',3:'Hullunmylly'};
+/* säätimet: [avain, nimi, min, max, askel, yksikkö] */
+const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['chaos','Kaaos alkaa kohdassa',15,90,5,'s'],['mods','Modifikaattorien määrä',0,160,10,'%'],['task','Tehtävien osuus',10,70,2,'%'],['truth','Ehtojen suosiminen todeksi',0,100,2,'%'],['maxsh','Huutoja ilmassa enintään',1,12,1,'kpl'],['swap','”Vasen on oikea” -väli (0 = pois)',0,60,1,'s'],['know','Tietokysymysten osuus',0,80,5,'%'],['sym','Näytön kuvio vaihtuu',6,40,1,'s']];
+const PRESETS={1:{len:300,chaos:60,mods:60,task:30,truth:78,maxsh:3,swap:0,know:20,sym:20},2:{len:300,chaos:60,mods:100,task:40,truth:78,maxsh:6,swap:25,know:30,sym:18},3:{len:300,chaos:45,mods:130,task:46,truth:70,maxsh:10,swap:16,know:30,sym:15}};
+const tuneFrom=o=>{const t={...PRESETS[2]};for(const [k,,min,max] of SLIDERS)if(o&&Number.isFinite(+o[k]))t[k]=Math.min(max,Math.max(min,+o[k]));return t};
+const encodeTune=t=>'JK2-'+SLIDERS.map(x=>t[x[0]]).join('.');
+const decodeTune=c=>{const m=/^JK([12])-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[2].split('.').map(Number);
+if(m[1]==='1'){if(v.length!==11)return null;const [len,chaos,mods,task,truth,,swap,know,sym]=v;return tuneFrom({len,chaos,mods,task,truth,swap,know,sym})}
+return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
+const starts=t=>{const step=(t.len-15-t.chaos)/3;return [0,t.chaos,t.chaos+step,t.chaos+2*step,t.len-15]};
+const phaseOf=G=>starts(G.tune).reduce((a,s,i)=>G.t>=s?i:a,0);
+const BASEMODS=[.5,1,1.4,1.9];
+const symbol=()=>{const c=pick(COL);return Math.random()<.55?{shape:pick(['neliö','ympyrä','kolmio']),color:c}:{animal:pick(['lehmä','kissa','koira'])}};
+const newDecks=()=>({K:[],T:[],M:[]});
+function drawFrom(G,k,all,ok){let d=G.decks[k],i=d.findIndex(ok);if(i<0){const f=shuf(all.filter(x=>ok(x)&&!d.includes(x)));if(!f.length)return null;i=d.length;d.push(...f)}return d.splice(i,1)[0]}
+/* events = kuittaamattomat huudot {tag,by,s,at}; shouted = tässä pelissä jo kuullut huudot */
+function create(cfg,decks){const n=cfg.names.length,tune=tuneFrom(cfg.tune||PRESETS[cfg.level]);const G={cfg,tune,n,t:0,seq:0,fbSeq:0,score:0,streak:0,best:0,acks:0,oops:0,mistakes:[],events:[],shouted:{},hist:[],histAt:0,decks:decks||newDecks(),sym:cfg.tablet?symbol():null,symAt:tune.sym,swapUntil:0,eventAt:tune.chaos+tune.swap,noised:false,over:false,finale:null,stats:{cards:0,mods:0,trueMods:0,wrong:0,shouts:0,maxsh:0},
+players:cfg.names.map(name=>({name,off:false,state:null,since:0,target:null,in:{},inBy:{},had:{},card:null,done:0,noise:false,fb:null}))};
+G.players.forEach((p,i)=>draw(G,i));return G}
+function world(G){return {st:G.players.map(p=>p.state),pt:G.players.map(p=>p.state==='osoittaa'?p.target:null),in:G.players.map(p=>({...p.in})),ev:G.events.map(e=>({tag:e.tag,by:e.by})),sym:G.sym&&{...G.sym}}}
+const nb=(G,i,swap)=>{const l=(i+1)%G.n,r=(i+G.n-1)%G.n;return swap?[r,l]:[l,r]};
+/* flip: {id:true/false} pakottaa ehdon (syyn selvitys) */
+function expected(G,i,card,w,flip){const q=card.q,s={action:'answer',num:q.v,mode:'correct',says:[],wait:0,blue:false,rev:false,dbl:false,why:[]};const [l,r]=nb(G,i,card.swap);
+for(const id of card.mods){const m=M[id],yes=flip&&id in flip?flip[id]:!!m[4](w,i,l,r);s.why.push({id,yes});if(yes)m[5](s,w,i,q)}return s}
+const same=(a,b)=>a.length===b.length&&a.every((x,j)=>x===b[j]);
+function judge(q,s,a){const says=a.says||[];if(s.wait&&a.after<s.wait)return 'Piti odottaa 5 sekuntia.';
+const miss=s.says.filter(x=>!says.includes(x));if(miss.length)return `Piti sanoa: ${miss.join(', ')}`;if(says.some(x=>!s.says.includes(x)))return 'Sanoit jotain turhaan.';
+if(a.action!==s.action)return s.action==='jatka'?'Piti painaa Jatka.':s.action==='ohita'?'Piti painaa Ohita.':'Piti vastata kysymykseen.';
+if(s.action!=='answer')return null;
+if(q.type==='luku')return a.value===s.num?null:`Oikea vastaus oli ${s.num}.`;
+if(q.type==='valinta'){const ok=s.mode==='wrong'?a.value!==q.v&&a.value>=0:a.value===(s.mode==='fixed'?s.idx:q.v);if(!ok)return s.mode==='wrong'?'Piti valita väärä vastaus.':`Piti valita ”${q.opts[s.mode==='fixed'?s.idx:q.v]}”.`;if(!!a.double!==s.dbl)return s.dbl?'Piti napauttaa kahdesti.':'Yksi napautus olisi riittänyt.';return null}
+const v=a.value;if(q.kind==='balls'){const want=q.items.map((c,j)=>c===(s.blue?'b':'r')?j:-1).filter(j=>j>=0);return same([...v].sort((x,y)=>x-y),want)?null:`Piti napauttaa kaikki ${s.blue?'siniset':'punaiset'}.`}
+if(q.kind==='order'){const want=s.rev?[5,4,3,2,1]:[1,2,3,4,5];return same(v,want)?null:`Oikea järjestys: ${want.join(' ')}.`}
+if(q.kind==='max')return v===Math.max(...q.items)?null:`Suurin oli ${Math.max(...q.items)}.`;
+if(q.kind==='animals'){const want=q.items.map((c,j)=>ANIM.includes(c)?j:-1).filter(j=>j>=0);return same([...v].sort((x,y)=>x-y),want)?null:'Piti valita juuri eläimet.'}
+if(q.kind==='knock')return v===3?null:'Ovikelloa piti soittaa 3 kertaa.';
+return v==='ylös'?null:'Piti pyyhkäistä ylöspäin.'}
+/* oikea syöte annetulle odotukselle (botit ja testit) */
+function solve(q,s){const a={action:s.action,says:s.says.slice(),after:99,double:s.dbl};if(s.action!=='answer')return a;
+if(q.type==='luku')a.value=s.num;else if(q.type==='valinta')a.value=s.mode==='wrong'?(q.v+1)%q.opts.length:s.mode==='fixed'?s.idx:q.v;
+else if(q.kind==='balls')a.value=q.items.map((c,j)=>c===(s.blue?'b':'r')?j:-1).filter(j=>j>=0);else if(q.kind==='order')a.value=s.rev?[5,4,3,2,1]:[1,2,3,4,5];
+else if(q.kind==='max')a.value=Math.max(...q.items);else if(q.kind==='animals')a.value=q.items.map((c,j)=>ANIM.includes(c)?j:-1).filter(j=>j>=0);else if(q.kind==='knock')a.value=3;else a.value='ylös';return a}
+
+function fits(id,q){const f=M[id][0];return f==='kaikki'||f===q.type||(f==='väri'&&q.colors)||f===q.kind}
+/* Reiluus: kuitattua huutoa ei kysytä ennen kuin se huudetaan uudestaan, ja samaa huutoa kysytään kerrallaan yhdeltä. */
+function fair(G,i,id){const tag=M[id][1],p=G.players[i];if(WHISPER[id])return p.in[WHISPER[id]]!=null||!p.had[WHISPER[id]];if(!EVT.has(tag))return true;
+if(G.players.some((o,j)=>j!==i&&o.card&&o.card.kind==='q'&&o.card.mods.includes(id)))return false;
+const act=G.events.filter(e=>e.tag===tag);return act.length?act.some(e=>e.by!==i):!G.shouted[tag]}
+function chooseMods(G,i,q,count,swap){const ph=Math.min(3,phaseOf(G)),w=world(G),[l,r]=nb(G,i,swap),mods=[],p=G.players[i],has=a=>mods.some(x=>a.includes(x));
+const ok=id=>fits(id,q)&&!mods.includes(id)&&(G.cfg.tablet||!TABLET.includes(id))&&M[id][2]<=ph&&fair(G,i,id)&&!(SKIP.includes(id)&&(has(SKIP)||has(GO)))&&!(GO.includes(id)&&has(SKIP))&&!(PICK.includes(id)&&has(PICK));
+const forced=p.in.num!=null?'M04':p.in.shown!=null?'M05':p.in.color!=null?'M08':null;if(forced&&count&&fits(forced,q))mods.push(forced);
+while(mods.length<count){const want=Math.random()*100<G.tune.truth;
+/* tosista ehdoista puolet varataan kuittaamattomille huudoille */
+const live=want&&Math.random()<.5?drawFrom(G,'M',Object.keys(M),x=>ok(x)&&EVT.has(M[x][1])&&!!M[x][4](w,i,l,r)):null;
+const id=live||drawFrom(G,'M',Object.keys(M),x=>ok(x)&&!!M[x][4](w,i,l,r)===want)||drawFrom(G,'M',Object.keys(M),ok);if(!id)break;mods.push(id)}
+return mods}
+const open=G=>G.players.map(p=>p.card).filter(c=>c&&c.kind==='task');
+function taskOk(G,i,id){const [,tag,type,ph]=T[id],p=G.players[i];if(ph>Math.min(3,phaseOf(G))||(!G.cfg.tablet&&TABLET.includes(id)))return false;if(type==='p')return !p.state;
+const o=open(G);if(type==='w'){const [l,r]=nb(G,i,G.t<G.swapUntil),k=id==='T05'?l:r,t=G.players[k];return !t.off&&!Object.keys(t.in).length&&!o.some(c=>c.to===k)}
+if(o.some(c=>c.tag===tag)||G.events.some(e=>e.tag===tag))return false;return G.events.length+o.filter(c=>EVT.has(c.tag)).length<G.tune.maxsh}
+function makeTask(G,i,id,swap){const [text,tag,type]=T[id],others=G.players.map((_,j)=>j).filter(j=>j!==i&&!G.players[j].off),d={n:R(2,9),c:pick(COL),p:others.length?pick(others):(i+1)%G.n};if(id==='T05')d.n=R(2,5);
+const [l,r]=nb(G,i,swap);return {kind:'task',tid:id,tag,type,d,swap,to:type==='w'?(id==='T05'?l:r):null,text:text.replace('{n}',d.n).replace('{c}',d.c).replace('{p}',G.players[d.p].name)}}
+function makeQ(G,i,qid,mods,swap){return {kind:'q',qid,q:Q[qid](),mods,swap}}
+const KNOW=k=>+k.slice(1)>=25&&+k.slice(1)<=41;
+function draw(G,i){const p=G.players[i],ph=Math.min(3,phaseOf(G)),U=G.tune,swap=G.t<G.swapUntil;let c=null;p.card=null;if(p.off)return;
+if(p.state&&p.done-p.since>=2&&Math.random()<.45)c={kind:'release',tag:p.state,text:RELEASE[p.state]};
+if(!c&&(p.noise||(G.t>=U.chaos*.4&&Math.random()*100<U.task))){const id=drawFrom(G,'T',Object.keys(T),x=>taskOk(G,i,x)&&(!p.noise||['e','p'].includes(T[x][2])));if(id){c=makeTask(G,i,id,swap);p.noise=false}}
+if(!c){let count=0;if(G.t>=U.chaos*.4){const e=Math.min(2,BASEMODS[ph]*U.mods/100);count=Math.floor(e)+(Math.random()<e%1?1:0)}
+const color=p.in.color!=null&&count;const know=Math.random()*100<U.know;const qid=color?drawFrom(G,'K',Object.keys(Q),x=>x==='K09'||x==='K15'):drawFrom(G,'K',Object.keys(Q),x=>KNOW(x)===know);c=makeQ(G,i,qid,[],swap);c.mods=chooseMods(G,i,c.q,count,swap)}
+c.uid=++G.seq;c.born=G.t;p.card=c}
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function score(G,ok){if(ok){G.score++;G.streak++;G.best=Math.max(G.best,G.streak);if(G.streak%5===0)G.score+=2}else{G.score=Math.max(0,G.score-1);G.streak=0;G.oops++}}
+const symNeed=(sym,tid)=>!!sym&&(tid==='T33'?sym.shape==='neliö':sym.animal==='lehmä');
+const quote=t=>{const m=t.match(/”(.+?)”/);return m?m[1]:t};
+const EVS={haukku:'Hau!',taputus:'taputus','ylävitonen':'ylävitonen','hedelmä':'jokin hedelmä'};
+function shout(G,i,c){G.shouted[c.tag]=true;G.stats.shouts++;if(c.acked)return;G.events.push({tag:c.tag,by:i,s:EVS[c.tag]||quote(c.text),at:G.t});G.stats.maxsh=Math.max(G.stats.maxsh,G.events.length)}
+function doTask(G,i,c,a){const p=G.players[i];if(c.kind==='release'){if(p.state===c.tag){p.state=null;p.target=null}return null}
+if(c.type==='c'){const did=a.action==='tein',need=symNeed(G.sym,c.tid);if(did)shout(G,i,c);if(did!==need&&!G.hist.some(h=>symNeed(h.w.sym,c.tid)===did))return need?'Näytön kuvio vaati sanomaan lauseen, etkö katsonut!?':'Näytöllä ei ollut oikeaa kuviota. Piti painaa Jatka.';return null}
+if(c.type==='p'){p.state=c.tag;p.since=p.done;p.target=c.tid==='T12'?c.d.p:null}
+else if(c.type==='w'){const o=G.players[c.to],k=c.tid==='T05'?'num':c.tid==='T06'?'color':'shown';if(!c.acked){o.in[k]=k==='color'?c.d.c:c.d.n;o.inBy[k]=i}o.had[k]=true}
+else shout(G,i,c);return null}
+/* Muiden keskeneräiset tehtävät: teko on voitu jo tehdä, vaikka nappia ei ole vielä painettu. */
+function variants(G,i){let ws=[{w:world(G),used:[]}];G.players.forEach((p,j)=>{const c=p.card;if(j===i||!c||c.kind==='q'||G.t-c.born<1)return;
+ws=ws.concat(ws.map(({w,used})=>{const v={st:w.st.slice(),pt:w.pt.slice(),in:w.in.map(x=>({...x})),ev:w.ev.slice(),sym:w.sym};
+if(c.kind==='release'){v.st[j]=null;v.pt[j]=null}else if(c.type==='p'){v.st[j]=c.tag;v.pt[j]=c.tid==='T12'?c.d.p:null}else if(c.type==='w')v.in[c.to][c.tid==='T05'?'num':c.tid==='T06'?'color':'shown']=c.tid==='T06'?c.d.c:c.d.n;else v.ev.push({tag:c.tag,by:j});
+return {w:v,used:[...used,j]}}))});return ws}
+const EVB={'hedelmä':'sanoi ääneen hedelmän',haukku:'haukkui',taputus:'taputti kahdesti','ylävitonen':'antoi ylävitosen'},STB={'nyrkki':'piti nyrkkiä ilmassa','käsi-päässä':'piti kättä pään päällä','seisoo':'seisoi','osoittaa':'osoitti sinua','sormi-nenällä':'piti sormea nenällä','hymy':'hymyili leveästi'};
+function blameText(G,i,id,w,card){const tag=M[id][1],P=G.players,[l,r]=nb(G,i,card.swap);
+if(EVT.has(tag)){const e=[...G.events].reverse().find(e=>e.tag===tag&&e.by!==i);if(!e)return null;return EVB[tag]?`${P[e.by].name} ${EVB[tag]} aikaisemmin, etkö huomioinut tätä!?`:`${P[e.by].name} oli huutanut ”${e.s}” aikaisemmin, etkö huomioinut tätä!?`}
+const k=WHISPER[id];if(k){const by=P[P[i].inBy[k]];return by&&P[i].in[k]!=null?(k==='shown'?`${by.name} näytti sinulle numeron ${P[i].in[k]}, etkö katsonut!?`:`${by.name} kuiskasi sinulle ”${k==='num'?'plus ':''}${P[i].in[k]}”, etkö kuunnellut!?`):null}
+if(id==='M35')return 'Näytön kuvio oli punainen, etkö katsonut!?';
+const j=id==='M03'?l:id==='M12'?r:id==='M09'?w.pt.indexOf(i):w.st.findIndex((x,j)=>x===tag&&j!==i);return j>=0?`${P[j].name} ${STB[tag]}, etkö huomannut!?`:null}
+/* Etsi huomiotta jäänyt ehto: vastaus olisi ollut oikein ilman sitä. */
+function explain(G,i,c,a,w){const s=expected(G,i,c,w),yes=s.why.filter(x=>x.yes).map(x=>x.id),ok=f=>!judge(c.q,expected(G,i,c,w,f),a);
+for(const id of yes)if(ok({[id]:false}))return blameText(G,i,id,w,c);if(yes.length>1&&ok(Object.fromEntries(yes.map(x=>[x,false]))))return yes.map(id=>blameText(G,i,id,w,c)).filter(Boolean).join(' ');
+for(const x of s.why)if(!x.yes&&ok({[x.id]:true}))return `Tämä ei ollut voimassa: ”${M[x.id][3]}”.`;
+for(const id of yes){const t={says:[]};if(SKIP.includes(id)||GO.includes(id)){M[id][5](t);if(t.says.some(x=>!(a.says||[]).includes(x)))return blameText(G,i,id,w,c)}}return null}
+function submit(G,i,a){const p=G.players[i],c=p.card;if(G.over||G.finale||!c)return null;let err=null,blame=null,ack=[];
+if(c.kind!=='q'){err=doTask(G,i,c,a);if(err)score(G,false);else if(c.type==='c')score(G,true)}
+else{const q=c.q;if(a.after==null)a.after=G.t-c.born;const w=world(G),now=expected(G,i,c,w);let s=now,used=[];err=judge(q,now,a);
+if(err){const v=variants(G,i).slice(1).find(v=>!judge(q,expected(G,i,c,v.w),a));if(v){err=null;used=v.used;s=expected(G,i,c,v.w)}}
+if(err){const h=G.hist.find(h=>!judge(q,expected(G,i,c,h.w),a));if(h){err=null;s=expected(G,i,c,h.w)}}
+if(err)blame=explain(G,i,c,a,w);score(G,!err);G.stats.cards++;if(err)G.stats.wrong++;G.stats.mods+=c.mods.length;G.stats.trueMods+=now.why.filter(x=>x.yes).length;
+if(!err)for(const x of s.why)if(x.yes){const tag=M[x.id][1],k=WHISPER[x.id];if(EVT.has(tag)){for(const e of G.events.filter(e=>e.tag===tag&&e.by!==i)){ack.push(G.players[e.by].name);G.acks++}G.events=G.events.filter(e=>e.tag!==tag||e.by===i);
+for(const j of used){const o=G.players[j].card;if(o&&o.tag===tag){o.acked=true;ack.push(G.players[j].name);G.acks++}}}
+if(k){delete p.in[k];for(const j of used){const o=G.players[j].card;if(o&&o.type==='w'&&o.to===i)o.acked=true}}}
+if(err)for(const x of now.why)if(x.yes&&WHISPER[x.id])delete p.in[WHISPER[x.id]]}
+if(err)G.mistakes.push({who:p.name,text:c.kind==='q'?c.q.text:c.text,mods:c.kind==='q'?c.mods.map(id=>M[id][3]):[],why:blame||err});
+p.fb={id:++G.fbSeq,ok:!err,s:err?err:ack.length?`Oikein! Kuittasit: ${ack.join(', ')}`:c.kind==='q'?'Oikein!':'Tehty',blame};p.done++;draw(G,i);return {ok:!err,err,blame,ack}}
+function setOff(G,i,off){const p=G.players[i];if(p.off===off)return;p.off=off;if(off){p.state=null;p.target=null;p.in={};p.card=null}else if(!G.finale)draw(G,i)}
+function tick(G,dt){if(G.over||G.finale)return;G.t+=dt;const U=G.tune,ph=phaseOf(G);
+if(ph>=4){startFinale(G);return}
+if(G.sym&&G.t>=G.symAt){G.sym=symbol();G.symAt=G.t+U.sym*(.85+Math.random()*.3)}
+if(ph>=1&&!G.noised){G.noised=true;G.players.forEach(p=>p.noise=true)}
+if(U.swap&&ph>=1&&G.t>=G.eventAt){G.swapUntil=G.t+10;G.eventAt=G.t+10+U.swap*(ph===3?.7:1)}
+if(G.t-G.histAt>=.4){G.histAt=G.t;G.hist.push({t:G.t,w:world(G)})}G.hist=G.hist.filter(h=>G.t-h.t<=(G.cfg.grace||3))}
+/* loppurutistus: ehto riippuu vain sormista, ei asennoista */
+const FM=[['Jos joku näyttää nollaa, lisää 3',f=>f.includes(0),3],['Jos vähintään kaksi näyttää samaa määrää, vähennä 2',f=>new Set(f).size<f.length,-2],['Jos joku näyttää viittä, lisää 5',f=>f.includes(5),5],['Jos kukaan ei näytä ykköstä, lisää 1',f=>!f.includes(1),1]];
+function startFinale(G){G.t=Math.max(G.t,G.tune.len-15);const act=G.players.map((_,i)=>i).filter(i=>!G.players[i].off),k=act.length?R(0,act.length-1):0;G.players.forEach(p=>{p.state=null;p.card=null});
+G.finale={kind:Math.random()<.65?'fingers':'order',fingers:G.players.map(()=>null),mod:R(0,FM.length-1),order:[...act.slice(k),...act.slice(0,k)],tapped:[],shown:false}}
+const finaleSum=f=>{const v=f.fingers.filter(x=>x!=null),m=FM[f.mod];return v.reduce((a,b)=>a+b,0)+(m[1](v)?m[2]:0)};
+function finaleAnswer(G,v){const f=G.finale;if(G.over)return;const ok=f.kind==='fingers'?v===finaleSum(f):v===true;f.ok=ok;
+if(ok)G.score+=3;else{score(G,false);G.mistakes.push({who:'Kaikki',text:'Loppurutistus',mods:f.kind==='fingers'?[FM[f.mod][0]]:[],why:f.kind==='fingers'?`Oikea summa oli ${finaleSum(f)}.`:'Järjestys meni sekaisin.'})}G.over=true;return ok}
+return {Q,T,M,FM,SAYS,EVT,LEVELS,PHASES,SLIDERS,PRESETS,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
+})();
+if(typeof module!=='undefined')module.exports=Engine;
+</script>
+<script>
+/* Kaikki kuvat piirretään tässä. */
+const svg=(vb,s,a='')=>`<svg viewBox="${vb}" aria-hidden="true" ${a}>${s}</svg>`;
+const EYES='<g fill="#2a1a17"><circle cx="22" cy="30" r="3.2"/><circle cx="38" cy="30" r="3.2"/></g>';
+const FACE=[
+['kissa','#e7a9b6',`<path d="M10 26L12 6L26 16H34L48 6L50 26Q54 52 30 53Q6 52 10 26Z" fill="#f4efe6"/><path d="M15 17l1-6 6 5ZM45 17l-1-6-6 5Z" fill="#e58c9f"/>${EYES}<path d="M27 37h6l-3 4Z" fill="#c9455b"/><path d="M30 41q-4 5-8 2M30 41q4 5 8 2M6 36l10 2M6 43l10-1M54 36l-10 2M54 43l-10-1" stroke="#8b7a70" stroke-width="1.6" fill="none" stroke-linecap="round"/>`],
+['koira','#8fc0d8',`<ellipse cx="30" cy="31" rx="19" ry="21" fill="#d79a62"/><path d="M13 14Q2 18 6 40Q14 42 16 24ZM47 14Q58 18 54 40Q46 42 44 24Z" fill="#8a5230"/><ellipse cx="30" cy="42" rx="11" ry="9" fill="#fbe6cb"/>${EYES}<ellipse cx="30" cy="38" rx="4.5" ry="3.2" fill="#2a1a17"/><path d="M27 45h6v5q-3 4-6 0Z" fill="#ee6f86"/>`],
+['kuusi','#f0c763',`<rect x="26" y="46" width="8" height="9" fill="#7a4b2c"/><path d="M30 5L44 23H37L48 37H40L52 49H8L20 37H12L23 23H16Z" fill="#2c7a55"/><path d="M30 1l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5Z" fill="#b3202f"/><g fill="#ffe08a"><circle cx="25" cy="30" r="2.6"/><circle cx="37" cy="43" r="2.6"/><circle cx="20" cy="44" r="2.6"/></g><g fill="#e8495c"><circle cx="33" cy="20" r="2.6"/><circle cx="36" cy="33" r="2.6"/><circle cx="29" cy="40" r="2.6"/></g>`],
+['pipari','#a8cf9e',`<g fill="none" stroke="#b9703a" stroke-width="12" stroke-linecap="round"><path d="M12 32H48M25 38L20 52M35 38L40 52"/></g><circle cx="30" cy="17" r="12" fill="#b9703a"/><g fill="#fff"><circle cx="26" cy="15" r="1.8"/><circle cx="34" cy="15" r="1.8"/><circle cx="30" cy="32" r="2"/><circle cx="30" cy="39" r="2"/></g><path d="M25 20q5 4 10 0M12 27v9M48 27v9M16 49l7 3M44 49l-7 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`],
+['lumiukko','#c9b3e6',`<circle cx="30" cy="42" r="16" fill="#fff"/><circle cx="30" cy="22" r="12" fill="#fff"/><path d="M19 13h22v3H19ZM23 3h14v11H23Z" fill="#2a1a17"/><path d="M23 10h14v3H23Z" fill="#b3202f"/><g fill="#2a1a17"><circle cx="26" cy="21" r="1.9"/><circle cx="34" cy="21" r="1.9"/><circle cx="30" cy="41" r="1.8"/><circle cx="30" cy="48" r="1.8"/></g><path d="M30 24l11 3-11 2Z" fill="#ef8a2f"/><path d="M19 31q11 6 22 0v4q-11 6-22 0ZM36 34l5 12-5 1-3-12Z" fill="#b3202f"/>`],
+['paketti','#ef9a8a',`<rect x="10" y="24" width="40" height="30" rx="3" fill="#b3202f"/><rect x="7" y="17" width="46" height="10" rx="3" fill="#cf3546"/><path d="M26 17h8v37h-8Z" fill="#ffe08a"/><path d="M30 17Q12 14 17 6Q25 2 30 17Q35 2 43 6Q48 14 30 17Z" fill="none" stroke="#ffe08a" stroke-width="4"/>`]];
+const COW=`<path d="M12 12Q8 4 14 3M48 12Q52 4 46 3" stroke="#e6d6b8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 20q8-6 12 2l-4 6q-7 0-8-8ZM56 20q-8-6-12 2l4 6q7 0 8-8Z" fill="#3a2b28"/><path d="M14 12h32v22q0 12-16 12T14 34Z" fill="#fff"/><path d="M14 12h13q2 12-6 16l-7-2Z" fill="#3a2b28"/><ellipse cx="30" cy="44" rx="17" ry="11" fill="#f0a7ae"/><circle cx="22" cy="26" r="3" fill="#fff"/><circle cx="22" cy="26" r="2" fill="#000"/><circle cx="38" cy="26" r="3" fill="#2a1a17"/><g fill="#a5525c"><ellipse cx="24" cy="43" rx="2.5" ry="3.5"/><ellipse cx="36" cy="43" rx="2.5" ry="3.5"/></g>`;
+const avatar=k=>{const f=FACE[k%6|0]||FACE[0];return `<span class="av" style="background:${f[1]}">${svg('0 0 60 60',f[2])}</span>`};
+const CSSC={punainen:'#cf2f3f',sininen:'#2f73cf',vihreä:'#22894f',keltainen:'#e0a400'};
+const symbolSvg=s=>s.shape?svg('0 0 60 60',{'neliö':'<rect x="9" y="9" width="42" height="42" rx="3"','ympyrä':'<circle cx="30" cy="30" r="23"','kolmio':'<path d="M30 6L55 51H5Z" stroke-linejoin="round"'}[s.shape]+` fill="${CSSC[s.color]}" stroke="#fff8ea" stroke-width="3"/>`):svg('0 0 60 60',{lehmä:COW,kissa:FACE[0][2],koira:FACE[1][2]}[s.animal]);
+const symName=s=>s.shape?`${s.color} ${s.shape}`:s.animal;
+const G_COOKIE=FACE[3][2],G_TREE=FACE[2][2],G_GIFT=FACE[5][2];
+const leg=(x,c,b)=>`<rect class="leg ${b}" x="${x}" y="50" width="9" height="27" rx="4.5" fill="${c}"/>`;
+const G_DOG=`<g class="bob">${leg(24,'#b8773f','')}${leg(38,'#a0642f','b')}${leg(80,'#b8773f','b')}${leg(93,'#a0642f','')}<path d="M22 38Q0 28 8 8" stroke="#d79a62" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="62" cy="44" rx="46" ry="22" fill="#d79a62"/><circle cx="110" cy="24" r="25" fill="#d79a62"/><ellipse cx="129" cy="32" rx="18" ry="12" fill="#fbe6cb"/><ellipse cx="86" cy="18" rx="10" ry="22" transform="rotate(62 86 18)" fill="#8a5230"/><circle cx="112" cy="16" r="6.5" fill="#fff"/><circle cx="125" cy="16" r="6.5" fill="#fff"/><circle cx="114" cy="17" r="3" fill="#2a1a17"/><circle cx="127" cy="17" r="3" fill="#2a1a17"/><ellipse cx="144" cy="27" rx="6" ry="5" fill="#2a1a17"/><path d="M128 40q-2 18-13 17t2-16Z" fill="#ee6f86"/><path d="M92 43q16 10 32 3" stroke="#b3202f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 28Q50 50 66 30T100 48" stroke="#174f38" stroke-width="3" fill="none"/><g fill="#ffd34d"><circle cx="38" cy="37" r="4"/><circle cx="66" cy="31" r="4"/></g><g fill="#e8495c"><circle cx="52" cy="42" r="4"/><circle cx="84" cy="38" r="4"/></g></g>`;
+const G_BOOM=`<path d="M50 2L59 27 80 11 75 35 98 38 78 52 95 72 70 70 68 96 50 76 32 96 30 70 5 72 22 52 2 38 25 35 20 11 41 27Z" fill="#e8952f"/><path d="M50 22L56 38 70 29 66 44 80 48 67 56 74 69 59 66 50 79 41 66 26 69 33 56 20 48 34 44 30 29 44 38Z" fill="#ffe08a"/>`;
+const G_BALL=`<circle cx="30" cy="34" r="22" fill="#b3202f"/><path d="M9 30q21 12 42 0v7q-21 12-42 0Z" fill="#e8b954"/><rect x="25" y="6" width="10" height="8" rx="2" fill="#e8b954"/>`;
+const G_ROCKET=`<path d="M30 3Q46 18 42 44H18Q14 18 30 3Z" fill="#f4efe6"/><path d="M30 3Q39 11 41 21H19Q21 11 30 3Z" fill="#b3202f"/><circle cx="30" cy="29" r="5.5" fill="#2f73cf"/><path d="M18 34L8 48l11-3ZM42 34l10 14-11-3Z" fill="#b3202f"/><path d="M23 45h14l-7 14Z" fill="#ffb52e"/>`;
+const G_CAR=`<path d="M4 40V30q0-4 5-4h6l7-11h16l8 11h5q6 0 6 6v8Z" fill="#2f73cf"/><path d="M20 26l4-7h5v7ZM33 26v-7h4l5 7Z" fill="#dff0ff"/><g fill="#2a1a17"><circle cx="17" cy="41" r="7"/><circle cx="43" cy="41" r="7"/></g><g fill="#e8b954"><circle cx="17" cy="41" r="3"/><circle cx="43" cy="41" r="3"/></g>`;
+const G_BEAR=`<g fill="#a8693c"><circle cx="17" cy="14" r="7"/><circle cx="43" cy="14" r="7"/><circle cx="30" cy="21" r="16"/><ellipse cx="30" cy="45" rx="15" ry="13"/><circle cx="13" cy="42" r="6"/><circle cx="47" cy="42" r="6"/></g><ellipse cx="30" cy="27" rx="7" ry="5.5" fill="#f2d3ad"/><g fill="#2a1a17"><circle cx="24" cy="18" r="2"/><circle cx="36" cy="18" r="2"/><ellipse cx="30" cy="25" rx="2.6" ry="2"/></g><path d="M21 36l9 4 9-4v8l-9-4-9 4Z" fill="#b3202f"/>`;
+const TOYS=[G_COOKIE,G_BALL,G_ROCKET,G_COOKIE,G_CAR,G_BEAR,G_GIFT];
+const at=(x,y,s,r,g,c='spin')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="${c}">${g}</g></g>`;
+const sceneSvg=()=>svg('0 0 400 170',`<path d="M0 142Q100 122 210 138T400 130V152Q375 172 350 156T300 158T250 155T200 160T150 155T100 159T50 155T0 158Z" fill="#f7f3e8"/><g transform="translate(300 26) scale(1.95)"><g class="tip">${G_TREE}</g></g><g transform="translate(222 92) scale(.6)">${G_BOOM}</g><g transform="translate(66 72)">${G_DOG}</g>${at(24,22,.75,-20,G_COOKIE)}${at(118,10,.62,20,G_ROCKET,'')}${at(196,30,.7,10,G_COOKIE,'spin r')}${at(258,8,.55,-15,G_BEAR,'spin r')}${at(4,96,.5,0,G_BALL)}<g stroke="#e8b954" stroke-width="4" stroke-linecap="round"><path d="M22 112h30M10 126h34"/></g>`,'preserveAspectRatio="xMidYMax slice"');
+/* tehosteet */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FX={el:null,bg:null,flyers:0,level:0,
+init(){this.el=document.getElementById('fx');this.bg=document.getElementById('bg');this.bg.innerHTML=Array.from({length:26},(_, i)=>{const s=2+i%4;return `<i class="fl" style="left:${(i*37)%100}%;width:${s}px;height:${s}px;animation-duration:${9+i%7*2}s;animation-delay:-${i*1.3}s"></i>`}).join('');if(!calm)setInterval(()=>{if(!document.hidden&&this.flyers<this.level*2)this.fly(this.bg)},1100)},
+put(host,g,vb,w,h){const d=document.createElement('div');d.className='fly';d.style.width=w+'px';d.style.height=h+'px';d.innerHTML=svg(vb,g);host.append(d);return d},
+fly(host){const g=TOYS[Math.random()*TOYS.length|0],s=44+Math.random()*40,W=innerWidth,H=innerHeight,l=Math.random()<.5,y0=H*(.1+Math.random()*.8),y1=H*Math.random();const d=this.put(host,g,'0 0 60 60',s,s);this.flyers++;
+const r=(l?1:-1)*(300+Math.random()*500);d.animate([{transform:`translate(${l?-90:W+20}px,${y0}px) rotate(0)`},{transform:`translate(${W/2}px,${Math.min(y0,y1)-90}px) rotate(${r/2}deg)`},{transform:`translate(${l?W+20:-90}px,${y1}px) rotate(${r}deg)`}],{duration:3800+Math.random()*3000,easing:'linear'}).onfinish=()=>{d.remove();this.flyers--}},
+boom(x,y,s=190){if(calm)return;const d=this.put(this.el,G_BOOM,'0 0 100 100',s,s),p=`translate(${x-s/2}px,${y-s/2}px)`;d.animate([{transform:p+' scale(.1) rotate(-30deg)',opacity:1},{transform:p+' scale(1.15) rotate(6deg)',opacity:1,offset:.4},{transform:p+' scale(1.4) rotate(12deg)',opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>d.remove();
+for(let i=0;i<9;i++){const q=this.put(this.el,TOYS[i%TOYS.length],'0 0 60 60',38,38),a=i/9*6.283,R=170+Math.random()*130;q.animate([{transform:`translate(${x-19}px,${y-19}px) scale(.4)`},{transform:`translate(${x-19+Math.cos(a)*R}px,${y-19+Math.sin(a)*R-50}px) rotate(260deg)`,opacity:1,offset:.6},{transform:`translate(${x-19+Math.cos(a)*R*1.3}px,${y+Math.sin(a)*R+240}px) rotate(520deg)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>q.remove()}},
+dog(){if(calm)return;const d=this.put(this.el,G_DOG,'-4 -8 160 92',170,98),y=innerHeight-104;d.animate([{transform:`translate(-190px,${y}px)`},{transform:`translate(${innerWidth+30}px,${y}px)`}],{duration:2600}).onfinish=()=>d.remove()},
+tree(){if(calm)return;const s=Math.min(260,innerWidth*.6),d=this.put(this.el,G_TREE,'0 0 60 60',s,s);d.style.left=(innerWidth*.5-s/2)+'px';d.style.top=(innerHeight-s)+'px';d.style.transformOrigin='50% 95%';d.animate([{transform:'translateY(110%)'},{transform:'translateY(0)',offset:.25},{transform:'rotate(-8deg)',offset:.42},{transform:'rotate(84deg)',offset:.7,easing:'ease-in'},{transform:'rotate(80deg)',offset:.8},{transform:'rotate(84deg) translateY(20%)',opacity:0}],{duration:2600}).onfinish=()=>d.remove()},
+phase(n){this.level=n;this.bg.dataset.p=n},big(){this.boom(innerWidth/2,innerHeight*.4,280);this.dog();setTimeout(()=>this.tree(),500)},shake(){if(calm)return;const a=document.getElementById('app');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}};
+/* Voittosivun asteikko on 80–100 %. 80 % = maailmanloppu, 100 % = joulurauha.
+   Raakatulos (oikeat vastaukset, kuittaamattomat huudot vähentävät) 50–100 % venytetään tälle välille. */
+const scalePct=raw=>Math.round(80+20*Math.min(1,Math.max(0,(raw-50)/50)));
+/* [alaraja %, otsikko, [toivotuksia]]. Peli arpoo yhden toivotuksen osuvasta luokasta. */
+const WISHES=[
+[100,'Epäilyttävän täydellistä',['Kaikki meni oikein. Joulupukki on pyytänyt tarkistuslaskentaa.','Täydellinen joulu. Tästä ei jää yhtään tarinaa kerrottavaksi.','Kuusi on suorassa. Tontut katsovat teitä nyt vähän eri tavalla.']],
+[98,'Melkein joulurauha',['Vain yksi pallo putosi kuusesta. Se oli tosin mummon vanhin.','Kinkku onnistui, tunnelma onnistui, joku vain söi suklaakalenterin loppuun.','Lähes virheetöntä. Se pieni särö teissä tekee joulusta inhimillisen.']],
+[96,'Kelpo joulu, kai',['Kuusi on vähän vinossa. Niin on moni muukin täällä.','Ihan hyvä. Näin sanoi isäkin villasukistaan, seitsemättä vuotta.','Glögi kiehui yli, mutta tuoksu jäi. Niin meistäkin joskus.']],
+[94,'Kuusi nojaa menneeseen',['Kuusi nojaa. Älkää katsoko sitä liian pitkään, se huomaa.','Lahjat menivät perille. Eivät oikeille ihmisille, mutta perille.','Rosolli jäi. Rosolli jää aina.']],
+[92,'Vain joulupuu kaatui',['Vain joulupuu kaatui, siis ihan hyvä tulos, kai...','Kuusi on nyt vaakatasossa. Sen alle mahtuu enemmän lahjoja, jos sellaisia tulee.','Kuusi kaatui hiljaa ja arvokkaasti. Ottakaamme siitä mallia.']],
+[90,'Koira söi kinkun',['Koira söi kinkun. Se on ainoa, joka tänä jouluna sai mitä toivoi.','Joulupöydässä oli tunnelmaa ja yksi tyhjä vati. Koira ei katso silmiin.','Koira juoksee yhä. Kukaan ei tiedä mitä pakoon, mutta se vaikuttaa viisaalta.']],
+[88,'Lumiukko menetti päänsä',['Lumiukko menetti päänsä. Muut ovat menettämässä omansa vuorollaan.','Pukki kurkisti ikkunasta, huokaisi ja jatkoi matkaa.','Joku jätti oven auki. Nyt on ainakin valkea joulu, eteisessä.']],
+[86,'Reki teki pakkolaskun',['Reki teki pakkolaskun. Lahjat ovat nyt laajalla alueella ja jokseenkin tasa-arvoisesti.','Petteri on palauttanut punaisen nenänsä ja hakenut töitä kesäkohteesta.','Radiossa soi kaunis laulu. Kukaan ei uskalla mennä sammuttamaan sitä.']],
+[84,'Kuusi savuaa',['Kuusi savuaa hieman. Sanokaamme sitä tunnelmavalaistukseksi.','Palovaroitin lauloi, ja se oli illan kaunein esitys.','Taivas on lämpimän punainen. Se ei ole auringonlasku, mutta kaunis silti.']],
+[82,'Piparit putoavat taivaalta',['Taivaalta sataa palavia pipareita. Lapsuudessa tätä olisi sanottu ihmeeksi.','Piparitalo on nyt pipariraunio. Siitä on kuitenkin hyvät näkymät.','Tontut ovat evakuoineet itsensä. Pöydälle jäi lappu: ”Kiitos tästä vuodesta.”']],
+[80,'Kuusi palaa, valot räpsyvät',['Kuusi palaa, valot räpsyvät ja taivas on punainen. Mutta olipahan lämmin joulu.','Jos kukaan ei kysy, sanotaan että oli sähkökatko.','Kuusi, kinkku, koira, toivo. Tässä järjestyksessä. Hyvää joulua kuitenkin.']]];
+const wishFor=p=>{const w=WISHES.find(x=>p>=x[0])||WISHES[WISHES.length-1];return {t:w[1],s:w[2][Math.random()*w[2].length|0]}};
+/* siluettikuva: tuho d kasvaa 0:sta (100 %) 1:een (80 %) */
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const ramp=(c,d)=>{const x=Math.min(.999,Math.max(0,d))*(c.length-1),i=x|0;return mix(c[i],c[i+1],x-i)};
+const FLAME=(x,y,s,c='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="flame ${c}"><path d="M0 0Q-15-4-12-19Q-9-15-7-16Q-9-31 3-42Q2-30 9-25Q11-28 10-32Q18-20 14-9Q11 0 0 0Z" fill="#ff7a1f"/><path d="M1-1Q-8-4-6-13Q-1-14 1-25Q9-15 8-8Q7-1 1-1Z" fill="#ffd84d"/></g></g>`;
+const BOOMSIL=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-50 -50)">${G_BOOM}</g>`;
+function victorySvg(p){const d=Math.min(1,Math.max(0,(100-p)/20)),at=t=>d>=t-.001,ink=ramp(['#071d1b','#120f1c','#170507'],d),win=at(.9)?'#ff9a3d':'#ffd977';
+const treeRot=at(.4)?84:d*60,burn=at(.95)?1:at(.8)?.6:0,tx=at(.4)?196:222;
+const lights=[[-8,-24],[7,-34],[-3,-46],[13,-16],[2,-12],[-15,-12],[4,-56]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.3" fill="${['#ffd34d','#ff5a5f','#7fd6ff'][i%3]}" ${at(.9)?`class="flick f${i%3}"`:''} ${at(.6)&&i%3===1?'opacity=".15"':''}/>`).join('');
+const windows=[[52,112],[76,112],[64,88]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="13" height="14" fill="${at(.7)&&i===1?ink:win}" ${at(.7)?`class="flick f${i}"`:''}/><path d="M${x+6.5} ${y}v14M${x} ${y+7}h13" stroke="${ink}" stroke-width="1.6"/>`).join('');
+const cookie=(x,y,s)=>`<g transform="translate(${x} ${y}) rotate(-38)"><path d="M6-5L${62*s}-2L6 5Z" fill="#ff8a2a" opacity=".85"/><path d="M4-3L${38*s}-1L4 3Z" fill="#ffe07a"/><g transform="scale(${.38*s}) translate(-30 -30)">${G_COOKIE.replace(/#b9703a/g,ink).replace(/#fff/g,'#ff9a3d')}</g></g>`;
+const deer=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="9" ry="4"/><path d="M7-2L13-10L17-9L12 1ZM13-10l-3-6M13-10l3-7M-6 3L-10 11M-3 3L-5 12M5 3L10 10M7 2L13 8" stroke="${ink}" stroke-width="1.8" fill="${ink}" stroke-linecap="round"/></g>`;
+const sleigh='<path d="M-14-6Q-12 4-2 4H12Q18 4 18-4M-14 9H16Q22 9 22 4M-6 4v5M10 4v5" stroke="INK" stroke-width="2.4" fill="none"/><path d="M-14-6Q-12 4-2 4H12L14-6H2L0-2H-8Z" fill="INK"/><circle cx="4" cy="-9" r="4.5" fill="INK"/><path d="M0-12L10-20L8-11Z" fill="INK"/>'.replaceAll('INK',ink);
+const gid='g'+p;return svg('0 0 320 200',`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ramp(['#0d2b4a','#2b1f4d','#5a0a14'],d)}"/><stop offset=".6" stop-color="${ramp(['#1f5c6b','#8a3a5c','#c71f1a'],d)}"/><stop offset="1" stop-color="${ramp(['#8fc4b7','#ef8a5a','#ff9a2e'],d)}"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#${gid})"/>${[[20,20],[60,38],[110,16],[150,44],[186,20],[300,60],[286,18],[34,62],[130,66],[90,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#fff" opacity="${(.95*(1-d)).toFixed(2)}"/>`).join('')}
+<circle cx="250" cy="48" r="${22+d*10}" fill="${ramp(['#fff6d8','#ffc98a','#ff3b1f'],d)}"/>
+${at(.5)?[[40,44,46],[128,28,58],[214,74,50],[296,34,48]].slice(0,1+Math.floor((d-.5)*6.1)).map(([x,y,w])=>`<path d="M${x-w} ${y}q${w*.3}-18 ${w*.7}-8q${w*.3}-16 ${w*.7}-2q${w*.4}-6 ${w*.6} 10Z" fill="${ink}" opacity=".5"/>`).join(''):''}
+${d<.65?`<g transform="translate(${236-d*60} ${48+d*46}) rotate(${-8+d*30})" fill="${ink}">${deer(38,2,.8)}${deer(62,-2,.8)}<path d="M20 0L60-3" stroke="${ink}"/>${sleigh}</g>`:''}
+<path d="M0 142L34 118L58 136L96 108L140 140L178 116L222 142L262 112L320 140V200H0Z" fill="${ink}" opacity=".38"/>
+${at(.8)?BOOMSIL(28,122,.42)+(at(.95)?BOOMSIL(290,112,.62)+BOOMSIL(146,118,.36):''):''}
+<g fill="${ink}"><path d="M40 160V104L70 74L100 104V160Z"/><path d="M32 108L70 70L108 108L103 113L70 80L37 113Z"/><path d="${at(.7)?'M88 90L98 70L108 76L96 98Z':'M86 92V68H97V100Z'}"/></g>${windows}<rect x="64" y="136" width="12" height="24" fill="${mix(win,ink,.45)}"/>
+${d<.3?'<path d="M91 62q-7-8 0-15t0-15" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>':''}${at(.6)?`<path d="M70 104l7 11-9 9 10 14" stroke="${ramp(['#ff9a3d','#ffd84d'],d)}" stroke-width="2" fill="none"/>`:''}
+${at(.9)?FLAME(56,88,.62,'b')+FLAME(86,92,.85):''}
+<path d="M0 158Q60 148 120 157T240 155T320 157V200H0Z" fill="${ink}"/>
+<g transform="translate(${tx} 160) rotate(${treeRot.toFixed(0)})"><path d="M-4 0V-9H4V0ZM0-74L15-50H9L22-31H14L28-9H-28L-14-31H-22L-9-50H-15Z" fill="${ink}" stroke="${at(.4)?ramp(['#ffb36b','#ff8a3d'],d):'none'}" stroke-width=".8"/>${lights}<path d="M0-84l2.6 6 6.4.6-4.8 4.2 1.4 6.4L0-70.200l-5.600 3.400 1.400-6.400-4.800-4.200 6.400-.6Z" fill="#ffd34d"/></g>
+${burn?[[212,158,.8],[232,157,1.150],[252,158,1],[270,158,.6]].slice(0,burn===1?4:2).map(([x,y,s],i)=>FLAME(x,y,s*(burn===1?1.25:.7),i%2?'b':'')).join(''):''}${at(.75)?'<path d="M236 122q-14-14 0-28t0-28q-8-12 2-22" stroke="#120507" stroke-width="9" fill="none" opacity=".45" stroke-linecap="round"/>':''}
+<g fill="${ink}" transform="translate(140 158)"><circle cy="-8" r="10"/>${at(.6)?`<circle cx="22" cy="-5" r="6.500"/><path d="M27-10l8 3-3 7-8-3Z"/>`:'<circle cy="-23" r="7"/><path d="M-7-28H7V-31H4V-39H-4V-31H-7Z"/>'}<path d="M-9-11L-19-18M9-11L19-19" stroke="${ink}" stroke-width="1.800"/></g>
+${at(.65)?`<g transform="translate(290 154) rotate(38)">${sleigh}</g>`:''}
+${at(.5)?`<g transform="translate(${at(.8)?168:150} 142) scale(.3)" class="sil">${G_DOG.replace(/#(d79a62|b8773f|a0642f|fbe6cb|8a5230|174f38|b3202f|2a1a17|ee6f86)/g,ink)}</g>`:''}
+${at(.9)?cookie(120,62,1)+cookie(184,96,.75)+cookie(40,40,.8)+(at(.95)?cookie(262,88,.9)+cookie(206,36,.6):''):''}
+${at(.85)?`<path d="M104 200L114 184L108 178L122 166M118 200L126 188L140 182M262 200L254 186L264 176L258 168" stroke="#ff7a1f" stroke-width="${at(.95)?3.500:2}" fill="none" stroke-linejoin="round"/>`:''}
+${d<.45?[[24,30],[76,70],[160,90],[206,60],[270,96],[120,110],[300,124]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.400" fill="#fff" opacity=".8"/>`).join(''):''}`,'class="vsc"')}
+const E=Engine,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('jk-'+k))??d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem('jk-'+k,JSON.stringify(v))}catch(e){}};
+const HOLD={'nyrkki':'Pidä nyrkki ilmassa','käsi-päässä':'Pidä käsi pään päällä','seisoo':'Pysy seisomassa','osoittaa':'Osoita yhä: ','sormi-nenällä':'Pidä sormi nenällä','hymy':'Hymyile yhä leveästi'};
+const modText=m=>esc(E.M[m]?E.M[m][3]:'');
+/* yhden kortin näkymä; piirretään uudelleen vain kun kortti vaihtuu tai pelaaja koskee siihen */
+function CardUI(el){let key=null,inp,o,sayOpen=false;
+const send=a=>{a.says=inp.says.slice();o.send(a)};
+function paint(){const c=o.card,q=c.q,task=c.kind!=='q';let b='',f='';
+if(task){b=`<div class="qt">${esc(c.text)}</div>`;f=`<button class="pri" data-did>${c.type==='c'?'Sanoin':c.type==='e'?'Tein sen kovaan ääneen':'Tein'}</button>${c.type==='c'?'<button data-jat>Jatka</button>':''}`}
+else{b=`<div class="qt">${esc(q.text)}</div>`;if(q.pic)b+=`<div class="pic">${esc(q.pic)}</div>`;if(q.word)b+=`<div class="pic" style="color:${CSSC[q.word[1]]||''}">${esc(q.word[0])}</div>`;
+b+=c.mods.map(m=>`<div class="mod">${modText(m)}</div>`).join('');if(c.mods.length>1)b+='<div class="dim c">Noudata ehtoja ylhäältä alas.</div>';
+let ok=true;
+if(q.type==='luku')b+=`<div class="num" aria-live="polite">${(inp.neg?'−':'')+inp.digits||'?'}</div><div class="grid">${[1,2,3,4,5,6,7,8,9,'±',0,'⌫'].map(k=>`<button data-k="${k}" ${k==='⌫'?'aria-label="Poista"':k==='±'?'aria-label="Miinus"':''}>${k}</button>`).join('')}</div>`;
+else if(q.type==='valinta')b+=`<div class="opts">${q.opts.map((t,j)=>`<button data-o="${j}" class="${inp.opt===j?'sel':''}">${esc(t)}${inp.opt===j&&inp.count>1?' (kahdesti)':''}</button>`).join('')}</div>`;
+else if(['balls','animals','order','max'].includes(q.kind)){b+=`<div class="grid">${q.items.map((it,j)=>{const on=inp.sel.includes(q.kind==='order'?it:j);return `<button data-i="${j}" class="${on?'sel':''}" aria-pressed="${on}">${q.kind==='balls'?`<span class="ball" style="background:${CSSC[{r:'punainen',b:'sininen',g:'vihreä'}[it]]}"></span>`:esc(it)}</button>`}).join('')}</div>`;ok=q.kind!=='max'}
+else if(q.kind==='knock')b+=`<button data-bell style="font-size:30px;min-height:110px">Pim pom! ${inp.count}</button>`;
+else{b+=`<div class="swipe">${svg('0 0 60 60',FACE[0][2])}</div><div class="grid" style="grid-template-columns:1fr 1fr">${['ylös','alas','vasemmalle','oikealle'].map(d=>`<button data-d="${d}" style="font-size:16px;min-height:46px">${d}</button>`).join('')}</div>`;ok=false}
+f=(sayOpen?`<div class="says">${E.SAYS.map((s,j)=>`<button data-s="${j}" class="${inp.says.includes(s)?'sel':''}" aria-pressed="${inp.says.includes(s)}">${s}</button>`).join('')}</div>`:'')+(ok?'<button class="pri" data-ok>Vastaa</button>':'')+`<div class="row"><button data-say class="${inp.says.length?'sel':''}">${inp.says.length?'Sanoin: '+esc(inp.says.join(', ')):'Sanoin…'}</button><button data-a="jatka" class="fix">Jatka</button><button data-a="ohita" class="fix">Ohita</button></div>`}
+el.className='card play'+(task?' task':'');el.innerHTML=`<div class="body"><span class="kind">${c.kind==='release'?'Vapautus':task?'Tehtävä':'Kysymys'}</span>${c.swap?'<div class="mod swap">Tässä kortissa vasen on oikea!</div>':''}${b}</div><div class="foot">${f}</div>`;
+const on=(s,fn)=>el.querySelectorAll(s).forEach(x=>x.onclick=()=>fn(x));
+on('[data-did]',()=>send({action:'tein'}));on('[data-jat]',()=>send({action:'jatka'}));if(task)return;
+on('[data-k]',x=>{const k=x.dataset.k;if(k==='⌫')inp.digits=inp.digits.slice(0,-1);else if(k==='±')inp.neg=!inp.neg;else if(inp.digits.length<3)inp.digits+=k;paint()});
+on('[data-o]',x=>{const j=+x.dataset.o;inp.count=inp.opt===j?inp.count+1:1;inp.opt=j;if(inp.count>2)inp.count=1;paint()});
+on('[data-i]',x=>{const j=+x.dataset.i;if(q.kind==='max')return send({action:'answer',value:q.items[j]});const v=q.kind==='order'?q.items[j]:j,k=inp.sel.indexOf(v);k<0?inp.sel.push(v):inp.sel.splice(k,1);paint()});
+on('[data-bell]',()=>{inp.count++;paint()});on('[data-d]',x=>send({action:'answer',value:x.dataset.d}));on('[data-say]',()=>{sayOpen=!sayOpen;paint()});
+on('[data-s]',x=>{const s=E.SAYS[+x.dataset.s],k=inp.says.indexOf(s);k<0?inp.says.push(s):inp.says.splice(k,1);paint()});on('[data-a]',x=>send({action:x.dataset.a}));
+on('[data-ok]',()=>{if(q.type==='luku'){if(inp.digits)send({action:'answer',value:(inp.neg?-1:1)*+inp.digits})}else if(q.type==='valinta'){if(inp.opt!=null)send({action:'answer',value:inp.opt,double:inp.count>1})}else send({action:'answer',value:q.kind==='knock'?inp.count:inp.sel.slice()})});
+const pad=el.querySelector('.swipe');if(pad){let s=null;pad.onpointerdown=e=>{s=[e.clientX,e.clientY];try{pad.setPointerCapture(e.pointerId)}catch(_){}};pad.onpointerup=e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1];s=null;if(Math.hypot(x,y)>30)send({action:'answer',value:Math.abs(y)>Math.abs(x)?(y<0?'ylös':'alas'):x<0?'vasemmalle':'oikealle'})}}}
+return {show(opts){o=opts;const k=o.who+'|'+o.card.uid;if(k===key)return;key=k;inp={says:[],sel:[],digits:'',neg:false,opt:null,count:0};sayOpen=false;paint()},reset(){key=null}}}
+function FinaleUI(el){let key,digits='';const ui={reset(){key=null},show(f,names,me,mine,act){const k=JSON.stringify([f,me,mine,digits]);if(k===key)return;key=k;let b,ft='';
+if(f.kind==='order')b=`<div class="qt">Painakaa vuorotellen myötäpäivään. Aloittaja on ${esc(names[f.order[0]])}.</div><div class="dim c">Painettu ${f.tapped.length} / ${f.order.length}</div>`,ft=f.order.includes(me)?`<button class="pri" data-t ${f.tapped.includes(me)?'disabled':''} style="min-height:120px;font-size:28px">${f.tapped.includes(me)?'Hyvä!':'Minun vuoro!'}</button>`:'';
+else if(!f.shown)b=`<div class="qt">Kädet vapaiksi! Montako sormea nostat?</div><div class="grid">${[0,1,2,3,4,5].map(n=>`<button data-f="${n}" class="${mine===n?'sel':''}">${n}</button>`).join('')}</div><div class="dim c">Odotetaan, että kaikki valitsevat. Älä paljasta vielä.</div>`;
+else b=`<div class="qt">Nyt sormet ylös! Laskekaa summa yhdessä.</div><div class="mod">${E.FM[f.mod]?E.FM[f.mod][0]:''}</div><div class="num">${digits||'?'}</div><div class="grid">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="⌫" aria-label="Poista">⌫</button><button data-k="0">0</button><span></span></div>`,ft='<button class="pri" data-ok>Tämä on summa</button><div class="dim c">Ensimmäinen vastaus ratkaisee.</div>';
+el.className='card play';el.innerHTML=`<div class="body"><span class="kind">Loppurutistus, kaikki yhdessä</span>${b}</div><div class="foot">${ft}</div>`;
+const on=(s,fn)=>el.querySelectorAll(s).forEach(x=>x.onclick=()=>fn(x));on('[data-t]',()=>act({k:'tap'}));on('[data-f]',x=>act({k:'finger',n:+x.dataset.f}));on('[data-k]',x=>{const n=x.dataset.k;digits=n==='⌫'?digits.slice(0,-1):(digits+n).slice(0,2);ui.show(f,names,me,mine,act)});on('[data-ok]',()=>{if(digits){act({k:'sum',v:+digits})}})}};return ui}
+function tuneUI(el,cfg,changed){const draw=op=>{el.innerHTML=`<h2>Vaikeustaso</h2><div class="row gap">${[1,2,3].map(l=>`<button data-l="${l}" class="${cfg.level===l&&E.encodeTune(cfg.tune)===E.encodeTune(E.PRESETS[l])?'sel':''}" style="padding:8px 4px">${E.LEVELS[l]}</button>`).join('')}</div><details ${op?'open':''}><summary>Hienosäätö</summary>${E.SLIDERS.map(([k,n,a,b,s,u])=>`<label class="s">${n}: <b data-v="${k}">${cfg.tune[k]} ${u}</b><input type="range" data-r="${k}" min="${a}" max="${b}" step="${s}" value="${cfg.tune[k]}"></label>`).join('')}<label class="s">Asetuskoodi<input type="text" data-code value="${E.encodeTune(cfg.tune)}"></label><div class="row gap"><button data-copy>Kopioi</button><button data-use>Käytä koodia</button></div><div data-msg class="dim" aria-live="polite"></div></details>`;
+const q=s=>el.querySelector(s),code=q('[data-code]'),msg=t=>q('[data-msg]').textContent=t;
+el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{cfg.level=+b.dataset.l;Object.assign(cfg.tune,E.PRESETS[cfg.level]);changed();draw(q('details').open)});
+el.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{const k=r.dataset.r;cfg.tune[k]=+r.value;q(`[data-v="${k}"]`).textContent=r.value+' '+E.SLIDERS.find(x=>x[0]===k)[5];code.value=E.encodeTune(cfg.tune);el.querySelectorAll('[data-l]').forEach(b=>b.classList.remove('sel'));changed()});
+q('[data-copy]').onclick=()=>{code.select();(navigator.clipboard?navigator.clipboard.writeText(code.value):Promise.reject()).then(()=>msg('Kopioitu.'),()=>msg('Kopioi koodi kentästä käsin.'))};q('[data-use]').onclick=()=>{const t=E.decodeTune(code.value);if(!t)return msg('Koodi ei kelpaa.');Object.assign(cfg.tune,t);changed();draw(true)}};draw(false)}
+(()=>{
+const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const pid=load('pid',null)||rid(12);save('pid',pid);
+const cfg=Object.assign({db:DEFAULT_DB,level:2},load('cfg',{}));if(DEFAULT_DB)cfg.db=DEFAULT_DB;cfg.tune=E.tuneFrom(cfg.tune||E.PRESETS[cfg.level]);const keep=()=>save('cfg',cfg);
+const online=(ok,m)=>{let e=$('#net');if(ok){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='net';e.className='banner';e.style.fontSize='17px';$('#layer').append(e)}e.textContent=m||'Yhteys katkesi, yritetään uudelleen…'};
+/* ---------- Firebase Realtime Database: REST + tapahtumavirta ---------- */
+function Net(db){const url=p=>db+'/'+p+'.json',es=[];let closed=false;
+return {async req(m,p,v){const r=await fetch(url(p),{method:m,body:v===undefined?undefined:JSON.stringify(v)});if(!r.ok)throw Error(r.status);return r.json()},
+stream(p,cb){const s=new EventSource(url(p));let tree=null;const set=(path,d)=>{const k=path.split('/').filter(Boolean);if(!k.length){tree=d;return}if(typeof tree!=='object'||!tree)tree={};let o=tree;while(k.length>1){const x=k.shift();if(typeof o[x]!=='object'||!o[x])o[x]={};o=o[x]}if(d===null)delete o[k[0]];else o[k[0]]=d};
+s.addEventListener('put',e=>{if(closed)return;const m=JSON.parse(e.data);set(m.path,m.data);online(true);cb(tree)});s.addEventListener('patch',e=>{if(closed)return;const m=JSON.parse(e.data);for(const k in m.data)set(m.path+'/'+k,m.data[k]);cb(tree)});
+s.addEventListener('cancel',()=>online(false,'Tietokanta esti luvun. Tarkista säännöt.'));s.onerror=()=>{if(!closed)online(false)};es.push(s)},
+close(){closed=true;es.forEach(s=>s.close())}}}
+const cleanDb=u=>{u=String(u||'').trim().replace(/\/+$/,'').replace(/\.json$/,'');return /^https:\/\/\S+$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/\S*)?$/.test(u)?u:null};
+const joinLink=(db,room)=>location.href.split('#')[0]+'#j='+btoa(JSON.stringify([db,room]));
+const parseJoin=s=>{try{const [db,room]=JSON.parse(atob(/#j=([A-Za-z0-9+/=]+)/.exec(s)[1]));return cleanDb(db)&&(!DEFAULT_DB||cleanDb(db)===cleanDb(DEFAULT_DB))&&/^[a-z0-9]{6}$/.test(room)?{db:cleanDb(db),room}:null}catch(e){return null}};
+let wl=null;const wake=async()=>{if(wl&&!wl.released)return;try{wl=await navigator.wakeLock.request('screen')}catch(e){}};
+let net=null,H=null,C=null,V=null,cur=pid,shell=null,card,fin,timers=[],last=Date.now(),waited={},sent=null,sentAt=0,seen=null,seenFb={},phaseSeen=0,pick=null,mineF={};
+const every=(ms,f)=>timers.push(setInterval(f,ms));
+function stop(){timers.forEach(clearInterval);timers=[];if(net)net.close();net=H=C=V=null;shell=null;seen=null;seenFb={};waited={};mineF={};sent=null;$('#layer').innerHTML='';FX.phase(0)}
+const screen=(name,html,wide)=>{shell=name;const a=$('#app');a.className=wide?'wide':'';a.innerHTML=html;scrollTo(0,0)};
+const LOGO='<h1 class="logo">joulukaaos!</h1>';
+const picker=(sel)=>`<div class="avs">${FACE.map((f,i)=>`<button data-av="${i}" class="${i===sel?'sel':''}" aria-label="${f[0]}">${avatar(i)}</button>`).join('')}</div>`;
+const bindPick=(root,cb)=>root.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('sel',x===b));cb(+b.dataset.av)});
+/* ---------- aloitus ---------- */
+async function boot(){stop();const j=!DEMO&&parseJoin(location.hash),old=load('host',null),fresh=old&&Date.now()-old.at<20*60e3;
+if(j&&!(fresh&&old.room===j.room))return joinForm(j);if(fresh)return host(old);if(DEMO)return local();
+const db=cleanDb(cfg.db);if(!db)return setupDb();openRoom(db)}
+async function openRoom(db){screen('wait',LOGO+'<p class="c">Avataan Peliaulaa…</p>');const room=rid(6);try{await Net(db).req('PUT',`rooms/${room}/ping/test`,1)}catch(e){return setupDb(/^40[13]$/.test(e.message)?'Peli on lukittu. Avaa se Firebasen Data-välilehdeltä: auki = true.':'Tietokantaan ei saatu yhteyttä ('+e.message+'). Tarkista verkko ja osoite.')}const prev=load('room',null);if(prev&&prev.db===db)Net(db).req('DELETE','rooms/'+prev.room).catch(()=>{});save('room',{db,room});host({db,room,roster:[],status:'lobby',G:null,paused:false,gone:[]})}
+const local=()=>host({local:true,room:'koe',roster:['Aino','Ben','Cecilia'].map((name,i)=>({pid:'L'+i,name,av:i})),status:'lobby',G:null,paused:false,gone:[]});
+function setupDb(err){screen('db',`<div class="scene">${sceneSvg()}</div>${LOGO}<div class="card"><h2>Peliaula tarvitsee tietokannan</h2><p class="dim">Liitä Firebase Realtime Databasen osoite. Tämä tehdään vain kerran.</p><input type="url" id="db" value="${esc(cfg.db)}" placeholder="https://…firebasedatabase.app" aria-label="Tietokannan osoite">${err?`<div class="err">${esc(err)}</div>`:''}<button class="pri gap" id="ok">Avaa Peliaula</button></div><button id="loc">Kokeile yhdellä laitteella</button>`);
+$('#ok').onclick=()=>{const db=cleanDb($('#db').value);cfg.db=$('#db').value.trim();if(!db)return setupDb('Osoitteen pitää alkaa https://');cfg.db=db;keep();openRoom(db)};$('#loc').onclick=()=>{stop();local()}}
+/* ---------- isäntä ---------- */
+function host(state){stop();H=state;H.done={};H.ping={};H.decks=H.decks||load('decks',null)||E.newDecks();if(H.G){H.G.decks=H.decks;if(H.status==='play')H.paused=true}
+cur=H.local?H.roster[0].pid:pid;const base='rooms/'+H.room;let lastSent='',busy=false,lastT=Date.now(),savedAt=0,reveal=0;if(!H.local){net=Net(H.db);wake()}
+const freeAv=(av,me)=>{const used=H.roster.filter(r=>r.pid!==me).map(r=>r.av);return used.includes(av)||!(av>=0&&av<6)?[0,1,2,3,4,5].find(x=>!used.includes(x))??0:av|0};
+H.seat=(id,name,av,n)=>{name=String(name||'').trim().slice(0,12);if(!name)return;const r=H.roster.find(x=>x.pid===id);if(H.status!=='lobby')return;if(r){r.name=name;r.av=freeAv(av,id);r.n=n;return}if(H.roster.length<6&&!H.gone.includes(id+n))H.roster.push({pid:id,name,av:freeAv(av,id),n})};
+H.publish=()=>{const s=JSON.stringify(viewOf());if(net&&s!==lastSent&&!busy){busy=true;net.req('PUT',base+'/state',s).then(()=>{lastSent=s;online(true)},()=>online(false)).finally(()=>busy=false)}V=JSON.parse(s);render()};
+function handle(from,m){const G=H.G,i=H.roster.findIndex(r=>r.pid===from);if(m.k==='pause'&&(i>=0||from===pid)){if(H.status==='play')H.paused=!!m.v;return}if(i<0)return;
+if(m.k==='again'){if(H.status==='over')H.begin();return}if(!G||H.status!=='play'||H.paused)return;const f=G.finale;
+if(m.k==='card'){if(!f&&G.players[i].card&&G.players[i].card.uid===m.uid)E.submit(G,i,m.a)}
+else if(f&&!G.over){if(m.k==='finger'&&f.kind==='fingers'&&!f.shown&&m.n>=0&&m.n<=5)f.fingers[i]=m.n|0;else if(m.k==='sum'&&f.shown)E.finaleAnswer(G,+m.v);
+else if(m.k==='tap'&&f.kind==='order'&&!f.tapped.includes(i)&&f.order.includes(i)){if(f.order[f.tapped.length]!==i)E.finaleAnswer(G,false);else{f.tapped.push(i);if(f.tapped.length===f.order.length)E.finaleAnswer(G,true)}}}}
+H.act=(m,from=cur)=>{handle(from,m);H.publish()};
+if(net){net.stream(base+'/join',t=>{for(const [id,j] of Object.entries(t||{}))if(j)H.seat(id,j.name,j.av,j.n);H.publish()});
+net.stream(base+'/in',t=>{for(const [k,m] of Object.entries(t||{}).sort()){if(!m||H.done[k])continue;H.done[k]=1;try{handle(m.pid,JSON.parse(m.d))}catch(e){console.warn(e)}net.req('DELETE',base+'/in/'+k).catch(()=>{})}H.publish()});
+net.stream(base+'/ping',t=>{for(const [id,v] of Object.entries(t||{})){const s=H.ping[id];if(!s||s.v!==v)H.ping[id]={v,at:Date.now()}}})}
+H.begin=()=>{if(H.roster.length<3)return;H.G=E.create({names:H.roster.map(r=>r.name),level:cfg.level,tune:{...cfg.tune},tablet:!!H.local||!H.roster.some(r=>r.pid===pid),grace:3},H.decks);H.status='play';H.paused=false;H.summary=null;reveal=0;H.roster.forEach(r=>H.ping[r.pid]={v:H.ping[r.pid]?.v,at:Date.now()});H.publish()};
+H.lobby=()=>{H.G=null;H.status='lobby';H.publish()};
+every(250,()=>{const now=Date.now(),dt=Math.min(1.5,(now-lastT)/1000);lastT=now;const G=H.G;if(G&&H.status==='play'&&!H.paused){
+if(net)H.roster.forEach((r,i)=>{if(r.pid!==pid)E.setOff(G,i,now-(H.ping[r.pid]?.at??now)>25000)});
+E.tick(G,dt);const f=G.finale;if(f&&!G.over){const act=f.order.filter(i=>!G.players[i].off);if(!act.length)E.finaleAnswer(G,false);
+else if(f.kind==='fingers'&&!f.shown&&act.every(i=>f.fingers[i]!=null)){reveal=reveal||now+1200;if(now>=reveal)f.shown=true}
+else if(f.kind==='order'){const k=f.order[f.tapped.length];if(k!=null&&G.players[k].off){f.order=f.order.filter(i=>i!==k);if(f.tapped.length===f.order.length)E.finaleAnswer(G,true)}}}
+if(G.over){H.status='over';const rec=load('rec',{}),key=E.encodeTune(G.tune),o=rec[key]??0;if(G.score>o){rec[key]=G.score;save('rec',rec)}save('decks',H.decks);
+const right=G.stats.cards-G.stats.wrong,pct=scalePct(100*right/Math.max(1,G.stats.cards+G.events.length));H.summary={pct,wish:wishFor(pct),score:G.score,best:G.best,cards:G.stats.cards,n:G.mistakes.length,sh:G.stats.shouts,left:G.events.map(e=>[G.players[e.by].name,e.s]),rec:G.score>o?'Uusi ennätys näillä asetuksilla!':'Ennätys näillä asetuksilla: '+o,fun:G.mistakes.map(m=>[m.mods.length*2+/etkö/.test(m.why)*3+Math.random(),m]).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1])}}}
+if(now-savedAt>2000){savedAt=now;const {publish,act,begin,lobby,seat,done,ping,...rest}=H;if(!H.local)save('host',{...rest,at:now})}H.publish()});
+if(net)every(5000,wake);H.publish()}
+function viewOf(){const G=H.G,o={status:H.status,screen:!H.roster.some(r=>r.pid===pid)&&!H.local,roster:H.roster.map(r=>({pid:r.pid,name:r.name,av:r.av}))};if(H.status==='lobby'||!G)return o;if(H.status==='over')return {...o,summary:H.summary};const f=G.finale;
+return {...o,paused:H.paused,t:Math.floor(Math.min(G.t,G.tune.len)),len:G.tune.len,ph:E.phaseOf(G),score:G.score,streak:G.streak,oops:G.oops,air:G.events.length,sym:f?null:G.sym,swap:!f&&G.t<G.swapUntil,
+players:G.players.map(p=>({off:p.off,state:p.state,target:p.target,fb:p.fb,card:p.card&&{uid:p.card.uid,kind:p.card.kind,type:p.card.type,text:p.card.text,q:p.card.q,mods:p.card.mods,swap:p.card.swap}})),
+finale:f&&{kind:f.kind,shown:f.shown,mod:f.mod,order:f.order,tapped:f.tapped,ready:f.fingers.filter(x=>x!=null).length}}}
+/* ---------- liittyjä ---------- */
+function joinForm(j){let av=load('av',Math.random()*6|0);screen('join',`<div class="scene">${sceneSvg()}</div>${LOGO}<div class="card"><h2>Tervetuloa Peliaulaan</h2><label class="s">Nimesi<input type="text" id="nm" maxlength="12" autocomplete="off" value="${esc(load('name',''))}"></label><label class="s">Valitse hahmo</label>${picker(av)}<div id="e" class="err" hidden>Kirjoita ensin nimesi.</div><button class="pri" id="ok">Liity peliin</button></div>`);bindPick($('#app'),v=>av=v);
+$('#ok').onclick=()=>{const name=$('#nm').value.trim();if(!name){$('#e').hidden=false;return}save('name',name);save('av',av);client(j,name,av)}}
+function client(j,name,av){stop();cur=pid;net=Net(j.db);C={j};wake();const base='rooms/'+j.room;let k=0;screen('wait',LOGO+'<p class="c">Yhdistetään…</p>');
+const n=Date.now();net.req('PUT',`${base}/join/${pid}`,{name,av,n}).catch(()=>online(false));
+C.act=m=>net.req('PUT',`${base}/in/${Date.now()}-${String(k++).padStart(5,'0')}-${pid}`,{pid,d:JSON.stringify(m)}).catch(()=>{online(false);sent=null;card&&card.reset()});
+net.stream(base+'/state',s=>{if(typeof s!=='string'){V=null;screen('gone',`${LOGO}<div class="card c">Peliaulaa ei löydy, tai se on suljettu.<button class="pri gap" id="b">Yritä uudelleen</button></div>`);$('#b').onclick=()=>joinForm(j);return}try{V=clean(JSON.parse(s))}catch(e){return}render()});
+const ping=()=>net.req('PUT',`${base}/ping/${pid}`,Date.now()).catch(()=>{});ping();every(5000,()=>{ping();wake()});every(250,render)}
+/* ---------- näkymät ---------- */
+/* Verkosta tuleva tila: luvut pakotetaan luvuiksi, jotta huoneeseen kirjoitettu teksti ei päädy sivulle merkintänä. */
+const N=x=>Number.isFinite(+x)?+x:0;
+function clean(v){if(!v||typeof v!=='object'||!Array.isArray(v.roster))return null;v.roster=v.roster.slice(0,6);for(const k of ['t','len','ph','score','streak','oops','air'])if(k in v)v[k]=N(v[k]);const s=v.summary;if(s){for(const k of ['pct','score','best','cards','n','sh'])s[k]=N(s[k]);s.pct=Math.min(100,Math.max(80,s.pct));if(!Array.isArray(s.fun))s.fun=[];if(!Array.isArray(s.left))s.left=[];s.fun.forEach(m=>{if(!Array.isArray(m.mods))m.mods=[]});s.wish=s.wish||{}}
+const f=v.finale;if(f)for(const k of ['order','tapped'])f[k]=Array.isArray(f[k])?f[k].map(N):[];return v}
+const act=m=>H?H.act(m):C&&C.act(m);
+function render(){if(!V)return;const now=Date.now(),dt=Math.min(1,(now-last)/1000);last=now;const me=V.roster.findIndex(r=>r.pid===cur);if(V.status==='lobby')return lobby(me);if(V.status==='over')return over(me);play(me,now,dt)}
+function ringHtml(me,mid){const R=V.roster,n=R.length,slots=Math.min(6,Math.max(3,n+(n<6?1:0))),off=Math.max(0,me);return `<div class="ring">${mid}${Array.from({length:slots},(_, i)=>{const a=Math.PI/2+((i-off+slots)%slots)*2*Math.PI/slots,r=R[i],p=`left:${50+39*Math.cos(a)}%;top:${50+42*Math.sin(a)}%`;return r?`<button class="seat ${pick===r.pid?'sel':''}" data-p="${esc(r.pid)}" style="${p}">${avatar(r.av)}${esc(r.name)}${i===me&&!(H&&H.local)?' (sinä)':''}</button>`:`<div class="seat" style="${p}"><span class="av free"></span>vapaa</div>`}).join('')}</div>`}
+function lobby(me){seen=null;waited={};seenFb={};phaseSeen=0;mineF={};$('#layer').querySelectorAll(':not(#net)').forEach(x=>x.remove());FX.phase(0);const key='lobby'+JSON.stringify([V.roster,pick]);if(shell===key)return;const n=V.roster.length,y=scrollY,again=shell&&shell.startsWith('lobby');
+const chk=me>=0&&n>1&&!(H&&H.local)?`<div class="hold">Vasemmallasi istuu ${esc(V.roster[(me+1)%n].name)}, oikeallasi ${esc(V.roster[(me+n-1)%n].name)}.</div>`:'';
+if(!H){screen(key,`<div class="scene">${sceneSvg()}</div>${LOGO}<p class="c" style="margin:4px 0">Peliaula, ${n} mukana</p>${me<0?'<div class="err">Aula on täynnä tai paikkaasi ei ole vielä vahvistettu.</div>':''}${ringHtml(me,`<div class="qr" style="background:none;color:inherit;font-size:17px">Istu tähän kohtaan rinkiä</div>`)}${chk}<p class="c dim">Peli alkaa, kun aulan avaaja painaa Aloita kaaos.</p><button id="ed">Vaihda nimi tai hahmo</button>`);$('#ed').onclick=()=>{const j=C.j;stop();joinForm(j)};if(again)scrollTo(0,y);return}
+screen(key,`<div class="scene">${sceneSvg()}</div>${LOGO}<p class="c" style="margin:4px 0">Peliaula, ${n} mukana</p>${ringHtml(me,H.local?`<div class="qr" style="background:none;color:inherit;font-size:16px">Kokeilu yhdellä laitteella</div>`:'<div class="qr"><div id="qr"></div>Skannaa ja liity</div>')}
+${pick?`<div class="row"><button id="rn">Muokkaa</button><button id="rm">Poista</button><button id="no">Peru</button></div><p class="c dim">Napauta toista pelaajaa, niin paikat vaihtuvat.</p>`:n>1?'<p class="c dim" style="margin:6px 0">Järjestys myötäpäivään kuten istutte. Napauta pelaajaa ja sitten toista, niin paikat vaihtuvat.</p>':''}${chk}
+<button class="pri gap" id="go">${n<3?`Vielä ${3-n} pelaaja${3-n>1?'a':''} tarvitaan`:'Aloita kaaos'}</button><div class="row gap">${H.local?`<button id="add" ${n>5?'disabled':''}>Lisää pelaaja</button>`:`${me<0?`<button id="add" ${n>5?'disabled':''}>Pelaan tällä puhelimella</button>`:''}<button id="cp">Kopioi linkki</button>`}<button id="set">Asetukset</button></div>
+${!H.local&&me<0?'<p class="c dim">Jos tämä laite jää ringin keskelle, se näyttää pelin aikana kuviota.</p>':''}${location.protocol==='file:'&&!H.local?'<div class="err">Sivu on avattu tiedostona. Vie se nettiin, jotta muut voivat liittyä.</div>':''}`);if(again)scrollTo(0,y);
+if(!H.local){const q=qrcode(0,'M');q.addData(joinLink(H.db,H.room));q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('#cp').onclick=e=>{const b=e.currentTarget,l=joinLink(H.db,H.room);(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>b.textContent='Kopioitu',()=>{const i=document.createElement('input');i.type='text';i.readOnly=true;i.value=l;b.replaceWith(i);i.select()})}}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;if(!pick||pick===id)pick=pick?null:id;else{const R=H.roster,a=R.findIndex(r=>r.pid===pick),z=R.findIndex(r=>r.pid===id);if(a>=0&&z>=0)[R[a],R[z]]=[R[z],R[a]];pick=null}H.publish()});
+if(pick){$('#no').onclick=()=>{pick=null;H.publish()};$('#rm').onclick=()=>{const i=H.roster.findIndex(r=>r.pid===pick);if(i>=0){const [r]=H.roster.splice(i,1);H.gone.push(r.pid+r.n)}pick=null;H.publish()};$('#rn').onclick=()=>{const r=H.roster.find(r=>r.pid===pick);if(r)seatForm(r.name,r.av,(nm,av)=>H.seat(r.pid,nm,av,r.n))}}
+$('#go').onclick=()=>{if(n>=3){pick=null;FX.big();H.begin()}};if($('#add'))$('#add').onclick=()=>{const id=H.local?'L'+rid(4):pid;seatForm(H.local?'':load('name',''),load('av',n%6),(nm,av)=>{if(!H.local){save('name',nm);save('av',av)}H.seat(id,nm,av,Date.now())})};
+$('#set').onclick=()=>{const L=sheet('<div id="tu"></div>'+(H.local?(DEMO?'':'<button id="x1" class="full gap">Palaa oikeaan Peliaulaan</button>'):'<button id="x4" class="full gap">Lopeta ja poista huoneen tiedot</button><button id="x1" class="full gap">Avaa uusi aula</button><button id="x2" class="full gap">Kokeile yhdellä laitteella</button>'+(DEFAULT_DB?'':'<button id="x3" class="full gap">Vaihda tietokanta</button>')));tuneUI(L.querySelector('#tu'),cfg,keep);const x=(s,f)=>{const e=L.querySelector(s);if(e)e.onclick=f},end=()=>{if(net)net.req('DELETE','rooms/'+H.room).catch(()=>{});save('host',null)};
+x('#x4',async e=>{const b=e.currentTarget,room=H.room,db=H.db;b.disabled=true;stop();try{await Net(db).req('DELETE','rooms/'+room);save('host',null);save('room',null);L.remove();screen('end',LOGO+'<div class="card c"><h2>Aula on suljettu</h2><p>Nimet ja pelitiedot on poistettu tietokannasta.</p><button class="pri" id="b">Avaa uusi aula</button></div>');$('#b').onclick=boot}catch(_){L.remove();screen('end',LOGO+'<div class="card c"><h2>Poisto ei onnistunut</h2><p>Tarkista verkko ja yritä uudelleen.</p><button class="pri" id="b">Takaisin aulaan</button></div>');$('#b').onclick=boot}});x('#x1',()=>{end();boot()});x('#x2',()=>{end();stop();local()});x('#x3',()=>{end();stop();setupDb()})}}
+function sheet(html){const d=document.createElement('div');d.className='moka';d.style.cssText='background:#0a2a23e6;overflow:auto';d.innerHTML=`<div class="card" style="width:100%;text-align:left">${html}<button class="pri gap" data-close>Valmis</button></div>`;d.id='sheet';document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.remove();return d}
+function seatForm(name,av,cb){const L=sheet(`<h2>Pelaaja</h2><label class="s">Nimi<input type="text" id="sn" maxlength="12" value="${esc(name)}"></label>${picker(av)}`);bindPick(L,v=>av=v);const inp=L.querySelector('#sn');L.querySelector('[data-close]').onclick=()=>{const v=inp.value.trim();if(!v){inp.focus();inp.placeholder='Kirjoita nimi';return}L.remove();pick=null;cb(v,av);H.publish()}}
+function over(){if(shell==='over')return;const s=V.summary;waited={};seen=null;seenFb={};mineF={};phaseSeen=0;$('#layer').querySelectorAll(':not(#net)').forEach(x=>x.remove());FX.phase(V.summary.pct>=96?0:V.summary.pct>=90?1:3);
+screen('over',`${LOGO}<div class="card c vic">${victorySvg(s.pct)}<h2>${esc(s.wish.t)}</h2><p class="wish">${esc(s.wish.s)}</p><div class="pct" role="img" aria-label="Onnistuminen ${s.pct} prosenttia"><i style="width:${Math.max(3,(s.pct-80)*5)}%"></i></div><div class="duo"><div><b>${s.pct} %</b>joulua jäljellä</div><div><b>${s.score}</b>pistettä</div></div><div>${esc(s.rec)}</div><div class="dim">Pisin putki ${s.best}, kysymyksiä ${s.cards}, huutoja ${s.sh}, mokia ${s.n}. Asteikko on 80–100 %, ja kuittaamatta jääneet huudot laskevat tulosta.</div></div><button class="pri" id="ag">Pelaa samalla järjestyksellä</button>${H?'<button id="lo" class="gap">Takaisin Peliaulaan</button>':''}
+<div class="card"><h2>Hauskimmat mokat</h2>${s.fun.length?s.fun.map(m=>`<div class="mist"><b>${esc(m.who)}: ${esc(m.text)}</b>${m.mods.map(x=>`<div class="dim">${esc(x)}</div>`).join('')}<div>${esc(m.why)}</div></div>`).join(''):'<p>Ei yhtään mokaa. Epäilyttävää.</p>'}${s.left.length?`<div class="mist"><b>Kuittaamatta jäi</b>${s.left.map(x=>`<div>${esc(x[0])}: ”${esc(x[1])}”</div>`).join('')}</div>`:''}</div>`);if(s.pct<98)FX.big();$('#ag').onclick=()=>act({k:'again'});if(H)$('#lo').onclick=H.lobby}
+function play(me,now,dt){const scr=!!(H&&V.screen),R=V.roster,n=R.length,mode=scr?'screen':'play';
+if(me<0&&!scr){if(shell!=='late')screen('late',LOGO+'<div class="card c">Peli on jo käynnissä. Pääset mukaan seuraavaan peliin.</div>');return}
+if(shell!==mode){const sh=$('#sheet');if(sh)sh.remove();screen(mode,`<div class="top"><div><b id="clk"></b><div class="head" id="ph"></div></div><div class="c"><b id="sc"></b><div class="dim" id="st"></div></div><button id="pz">Tauko</button></div>${H&&H.local?'<div class="tabs" id="tabs"></div>':''}${scr?'<div class="big" id="mid"></div>':'<div id="info"></div><section id="card" class="card play"></section>'}`,scr);$('#pz').onclick=()=>act({k:'pause',v:true});if(!scr){card=CardUI($('#card'));fin=FinaleUI($('#card'))}}
+const T=(s,v)=>{const e=$(s);if(e&&e.textContent!==v)e.textContent=v},W=(e,h)=>{if(e&&e._h!==h){e.innerHTML=e._h=h;return true}};
+T('#clk',E.fmt(Math.max(0,V.len-V.t)));T('#ph',E.PHASES[V.ph]);T('#sc',V.score+' p');T('#st',V.streak>1?'putki '+V.streak:'');
+if(V.ph!==phaseSeen){if(V.ph>phaseSeen&&seen!==null)FX.big();phaseSeen=V.ph}FX.phase(V.ph);
+const layer=$('#layer');let pz=$('#pause');if(V.paused&&!pz){pz=document.createElement('div');pz.id='pause';pz.className='over';pz.innerHTML=`${LOGO}<h2>Tauko</h2><p>Kello seisoo. Huudot pysyvät voimassa.</p><button class="pri" id="rs">Jatka peliä</button>${H?'<button id="qt">Lopeta ja palaa aulaan</button>':''}`;layer.append(pz);$('#rs').onclick=()=>act({k:'pause',v:false});if(H)$('#qt').onclick=H.lobby}else if(!V.paused&&pz)pz.remove();
+const P=V.players[me],moka=P&&P.fb&&!P.fb.ok;
+if(seen===null){seen=V.oops;V.players.forEach((p,i)=>{if(p.fb&&!(H&&H.local))seenFb[i]=p.fb.id})}
+if(V.oops>seen){seen=V.oops;FX.boom(innerWidth/2,innerHeight*.35);FX.shake();const b=document.createElement('div');b.className='banner';b.textContent='Voi pyllyn pieru, joku mokasi!';layer.append(b);setTimeout(()=>b.remove(),2300)}
+if(P&&P.fb&&P.fb.id!==seenFb[me]&&P.fb.id>(seenFb[me]||0)){seenFb[me]=P.fb.id;layer.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');
+if(moka){d.className='moka';d.innerHTML=`<div class="card" role="alertdialog"><h2>Hupsista!</h2><p>${esc(P.fb.blame||P.fb.s)}</p>${P.fb.blame?`<div class="dim">${esc(P.fb.s)}</div>`:''}<button class="pri gap">Selvä, jatketaan</button></div>`;layer.append(d);d.querySelector('button').onclick=()=>d.remove()}
+else{d.className='toast';d.textContent=P.fb.s;layer.append(d);setTimeout(()=>d.remove(),P.fb.s.length>10?2200:900)}}
+if(H&&H.local){W($('#tabs'),R.map((r,i)=>`<button data-c="${i}" class="${i===me?'sel':''}">${esc(r.name)}</button>`).join(''))&&$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=R[+b.dataset.c].pid;layer.querySelectorAll('.moka,.toast').forEach(x=>x.remove());render()})}
+const air=V.air?`${V.air} huuto${V.air>1?'a':''} kuittaamatta`:'Ei huutoja ilmassa',f=V.finale,gone=R.filter((r,i)=>V.players[i].off).map(r=>r.name),names=R.map(r=>r.name);
+if(scr){W($('#mid'),f?`<div class="card" style="max-width:700px"><div class="qt">${f.kind==='order'?`Painakaa omaa puhelinta vuorotellen myötäpäivään. Aloittaja on ${esc(names[f.order[0]])}.`:f.shown?'Nyt sormet ylös! Laskekaa summa.':'Valitkaa puhelimella 0–5 sormea.'}</div></div>`:`<div>${V.swap?'<div class="mod swap" style="font-size:26px">Uusissa korteissa vasen on oikea!</div>':''}<div class="sym">${V.sym?symbolSvg(V.sym)+`<b>${esc(symName(V.sym))}</b>`:''}</div><p style="font-size:22px">${air}</p>${gone.length?`<p>Tauolla: ${esc(gone.join(', '))}</p>`:''}</div>`);return}
+const l=R[(me+1)%n].name,r=R[(me+n-1)%n].name;W($('#info'),`<div class="strip"><span>← ${esc(l)}</span><span>${air}</span><span>${esc(r)} →</span></div>${P.state?`<div class="hold">${HOLD[P.state]||''}${P.state==='osoittaa'&&R[P.target]?esc(R[P.target].name):''}</div>`:''}${H&&H.local&&V.sym?`<div class="mini">${symbolSvg(V.sym)}Keskilaitteen näytöllä: ${esc(symName(V.sym))}</div>`:''}${gone.length?`<div class="dim c">Yhteys poikki: ${esc(gone.join(', '))}</div>`:''}`);
+if(f){card.reset();fin.show(f,names,me,mineF[me],m=>{if(m.k==='finger')mineF[me]=m.n;act(m)});return}
+if(!P.card)return;const c=P.card;if(!V.paused&&!(moka&&$('.moka')))waited[c.uid]=(waited[c.uid]||0)+dt;if(sent===c.uid&&now-sentAt>6000){sent=null;card.reset()}
+fin.reset();card.show({who:cur,card:c,send:a=>{if(V.paused||sent===c.uid)return;sent=c.uid;sentAt=Date.now();a.after=waited[c.uid]||0;$('#card').style.opacity=.55;act({k:'card',uid:c.uid,a})}});$('#card').style.opacity=sent===c.uid?.55:1}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&(H||C))wake()});
+addEventListener('hashchange',()=>{if(!DEMO&&parseJoin(location.hash)&&!H)boot()});
+FX.init();boot();
+})();
+</script>
+</body>
+</html>
