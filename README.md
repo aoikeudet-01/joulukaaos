@@ -14,6 +14,10 @@ Muokkaa `src`-kansion tiedostoja ja aja sitten `python3 build.py`, joka kokoaa n
 - `src/art.js` ja `src/theme.css`: kuvat ja ulkoasu
 - `src/cards.js` ja `src/game.js`: näkymät ja verkkopeli
 
+## Testit
+
+`tests/run.sh` ajaa testit. Projektin päätökset ja rakenne ovat tiedostossa `CLAUDE.md`.
+
 ## Tietokanta
 
 Peli käyttää Firebase Realtime Databasea. Turvallisemmat säännöt ovat tiedostossa `database.rules.json`. Kopioi sen sisältö Firebasen Rules-välilehdelle. Pelkkä tiedoston muuttaminen repossa ei muuta sääntöjä.

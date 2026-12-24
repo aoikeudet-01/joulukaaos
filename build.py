@@ -8,18 +8,16 @@ ROOT = Path(__file__).parent
 DB = "https://joulukaaos-default-rtdb.europe-west1.firebasedatabase.app"
 
 
-def page(demo, db):
+def page(db):
     r = lambda n: (ROOT / "src" / n).read_text(encoding="utf-8")
-    qr = "" if demo else f"<script>\n{r('qrcode.js')}</script>\n"
-    how = ("Kokeiluversio, jossa yhdellä laitteella ohjataan kaikkia pelaajia." if demo
-           else "Pelaajat liittyvät omilla puhelimillaan QR-koodilla.")
+    qr = f"<script>\n{r('qrcode.js')}</script>\n"
     html = f"""<!DOCTYPE html>
 <html lang="fi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>joulukaaos!</title>
-<meta name="claude:search" content="Suomenkielinen jouluinen seurapeli 3–6 pelaajalle. Pelaajat vastaavat helppoihin kysymyksiin, tekevät tehtäviä ja muistavat muiden huudot. {how} Lopuksi voittosivu melankolisine joulutoivotuksineen.">
+<meta name="claude:search" content="Suomenkielinen jouluinen seurapeli 3–6 pelaajalle. Pelaajat vastaavat helppoihin kysymyksiin, tekevät tehtäviä ja muistavat muiden huudot. Pelaajat liittyvät omilla puhelimillaan QR-koodilla. Lopuksi voittosivu melankolisine joulutoivotuksineen.">
 <meta name="theme-color" content="#0a2a23">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@400;600;700;800&display=swap">
@@ -28,15 +26,13 @@ def page(demo, db):
 </head>
 <body>
 <div id="bg"></div><main id="app"></main><div id="layer"></div><div id="fx"></div>
-{qr}<script>const DEMO={json.dumps(demo)}, DEFAULT_DB={json.dumps(db)};</script>
+{qr}<script>const DEFAULT_DB={json.dumps(db)};</script>
 <script>{r('engine.js')}</script>
 <script>
 {r('art.js')}{r('victory.js')}{r('cards.js')}{r('game.js')}</script>
 </body>
 </html>
 """
-    if demo:
-        return html
     # Sisältöturva: vain nämä skriptit saavat ajaa, ja yhteydet sallitaan vain Firebaseen.
     hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
                       for s in re.findall(r"<script>(.*?)</script>", html, re.S))
@@ -47,4 +43,4 @@ def page(demo, db):
 
 
 if __name__ == "__main__":
-    (ROOT / "index.html").write_text(page(False, DB), encoding="utf-8")
+    (ROOT / "index.html").write_text(page(DB), encoding="utf-8")

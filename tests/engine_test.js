@@ -1,0 +1,20 @@
+const E=require('../src/engine.js');const rnd=(a,b)=>a+Math.random()*(b-a);
+// Ihmismäinen peli: pelaajat tietävät vain sen mitä näkevät ja kuulevat
+function game(o){const n=o.n,G=E.create({names:[...'ABCDEF'].slice(0,n),tune:o.tune,tablet:o.tablet,grace:5});
+const ph={st:Array(n).fill(null),pt:Array(n).fill(null),in:G.players.map(()=>({})),heard:G.players.map(()=>new Map)};const H=G.players.map(()=>({}));
+const r={q:0,moka:0,blame:0,cards:0,sum:0,ns:0,errs:[],b:[],air:[0,0,0],airN:[0,0,0],badP:[0,0,0],qP:[0,0,0],mP:[0,0,0],life:0,lifeN:0};let guard=0;const at={};
+while(!G.finale&&guard++<20000){if(o.drop&&guard===1500)E.setOff(G,1,true);if(o.drop&&guard===2000)E.setOff(G,1,false);E.tick(G,.1);if(G.finale)break;r.sum+=G.events.length;const P=Math.min(2,E.phaseOf(G));r.air[P]+=G.events.length;r.airN[P]++;r.ns++;
+for(let i=0;i<n;i++){const p=G.players[i],c=p.card,h=H[i];if(!c){ph.st[i]=null;h.uid=null;continue}
+if(h.uid!==c.uid){h.uid=c.uid;h.t0=G.t;const L=c.kind==='q'?c.q.text.length+c.mods.reduce((a,m)=>a+E.M[m][3].length,0):c.text.length;h.dec=G.t+1+L/16;h.sub=null;h.did=false}
+if(!h.did&&G.t>=h.dec){h.did=true;h.sub=G.t+rnd(1,3);
+ if(c.kind!=='q'){h.a={action:'tein'};if(c.type==='c'&&!E.symNeed(G.sym,c.tid))h.a.action='jatka';else if(c.kind==='release')ph.st[i]=ph.pt[i]=null;else if(c.type==='p'){ph.st[i]=c.tag;ph.pt[i]=c.tid==='T12'?c.d.p:null}
+  else if(c.type==='w')ph.in[c.to][c.tid==='T05'?'num':c.tid==='T06'?'color':'shown']=c.tid==='T06'?c.d.c:c.d.n;
+  else ph.heard.forEach((m,j)=>{if(j!==i&&Math.random()<o.hear)m.set(c.tag,i)})}
+ else{const w={st:ph.st,pt:ph.pt,in:ph.in,ev:[...ph.heard[i]].map(([tag,by])=>({tag,by})),sym:G.sym};const s=E.expected(G,i,c,w);h.a=E.solve(c.q,s);delete h.a.after;if(s.wait)h.sub=Math.max(h.sub,h.t0+5.3);if(Math.random()<o.slip){h.a.action='jatka';h.a.says=[]}h.why=s.why}}
+if(h.sub&&G.t>=h.sub){h.sub=null;const q=c.kind==='q';r.cards++;const before=G.events.length;const x=E.submit(G,i,h.a);if(q){r.q++;r.qP[P]++;r.mP[P]+=c.mods.length;if(!x.ok)r.badP[P]++;for(const y of h.why)if(y.yes&&E.WHISPER[y.id])delete ph.in[i][E.WHISPER[y.id]];
+ if(!x.ok){r.moka++;if(x.blame){r.blame++;r.b.push(x.blame)}else r.errs.push(c.qid+' '+c.mods+' '+x.err)}}else if(!x.ok){r.moka++;r.errs.push(x.err)}}}}
+if(!G.finale)throw Error('jumi');r.acks=G.acks;r.sh=G.stats.shouts;r.max=G.stats.maxsh;r.left=G.events.length;r.score=G.score;r.tm=G.stats.trueMods;r.md=G.stats.mods;JSON.parse(JSON.stringify(G));return r}
+module.exports=game;
+if(require.main===module){const N=800;for(const [k,o] of [['tarkka',{hear:1,slip:0}],['tavallinen',{hear:.85,slip:.05}],['huolimaton',{hear:.6,slip:.12}]]){const t={},e={};const pc=[];for(let g=0;g<N;g++){const r=game({n:3+g%4,tablet:g%2===0,drop:g%5===0&&k!=='tarkka',...o});for(const x in r)if(typeof r[x]==='number')t[x]=(t[x]||0)+r[x];r.errs.forEach(x=>e[x]=(e[x]||0)+1);pc.push(Math.round(80+20*Math.max(0,(100*(r.q-r.moka)/(r.q+r.left)-50)/50)));(t.st=t.st||[0,0,0]);(t.sn=t.sn||[0,0,0]);(t.sb=t.sb||[0,0,0]);(t.sq=t.sq||[0,0,0]);(t.sm=t.sm||[0,0,0]);for(let i=0;i<3;i++){t.st[i]+=r.air[i];t.sn[i]+=r.airN[i];t.sb[i]+=r.badP[i];t.sq[i]+=r.qP[i];t.sm[i]+=r.mP[i]}}
+pc.sort((a,b)=>a-b);console.log(k+': mokia',(100*t.moka/t.q).toFixed(1)+' %','pisteet',Math.round(t.score/N),'tulos % p10/50/90',pc[80],pc[400],pc[720]);console.log('   vaiheittain  ehtoja/kysymys',t.sm.map((x,i)=>(x/t.sq[i]).toFixed(2)),'huutoja ilmassa',t.st.map((x,i)=>(x/t.sn[i]).toFixed(1)),'mokia %',t.sb.map((x,i)=>(100*x/t.sq[i]).toFixed(0)));if(k==='tarkka')console.log('  ',Object.entries(e).slice(0,4))}
+let bad=0;for(let g=0;g<600;g++){const t={};for(const [k,,a,c] of E.SLIDERS)t[k]=Math.random()<.5?a:c;try{const r=game({n:3+g%4,tune:t,tablet:g%2===0,hear:1,slip:0,drop:g%3===0});if(r.moka)bad++}catch(e){bad++;console.log(e.stack.slice(0,300))}}console.log('ääriasetukset, virheitä',bad,E.encodeTune(E.DEFAULT),!!E.decodeTune('JK3-300.60.180.100.100.100.100.100'),E.starts(E.DEFAULT),E.starts({len:120,t1:180,t2:420}),Object.keys(E.SAYOF).length+' sanottavaa ehtoa')}
