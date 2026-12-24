@@ -9,6 +9,7 @@ Jouluinen seurapeli 3–6 pelaajalle. Jokainen pelaa omalla puhelimellaan, ja pe
 Muokkaa `src`-kansion tiedostoja ja aja sitten `python3 build.py`, joka kokoaa niistä `index.html`:n.
 
 - `src/engine.js`: kysymykset (`Q`), tehtävät (`T`), modifikaattorit (`M`) ja säännöt
+- `src/engine.js`, taulukko `STAGE`: rennon vaiheen, kaaoksen ja superkaaoksen voimakkuus
 - `src/victory.js`: voittosivun toivotukset prosenttiluokittain
 - `src/art.js` ja `src/theme.css`: kuvat ja ulkoasu
 - `src/cards.js` ja `src/game.js`: näkymät ja verkkopeli

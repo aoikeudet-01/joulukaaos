@@ -63,8 +63,9 @@ T22:['Pyydä: ”Toisiko joku vissyn”','vissy','e',1],T23:['Kysy ”Keitetää
 T25:['Ilmoita ”Mimmi on koira”','mimmi','e',1],T26:['Kysy ”Onko kukaan nähnyt Aulikkia?”','aulikki','e',1],T27:['Ilmoita ”Ritva soitti äsken”','ritva','e',1],
 T28:['Ilmoita ”Urho lupasi tiskata”','urho','e',1],T29:['Ilmoita ”Anita tulee kylään”','anita','e',1],T30:['Valita ”Petteri hukkasi taas sukkansa”','petteri','e',1],
 T31:['Huhuile ”Pinjamiini, oletko se sinä?”','pinjamiini','e',1],T32:['Kehu ”Hilkka leipoo taas pullaa”','hilkka','e',1],
-T33:['Jos tabletilla on neliö, sano ”Näytöllä on Paavo Väyrynen”. Muuten paina Jatka.','paavo','c',1],
-T34:['Jos tabletilla on lehmä, sano ”Ammuu”. Muuten paina Jatka.','ammuu','c',1],
+T33:['Jos keskinäytöllä on neliö, sano ”Näytöllä on Paavo Väyrynen”. Muuten paina Jatka.','paavo','c',1],
+T34:['Jos keskinäytöllä on lehmä, sano ”Ammuu”. Muuten paina Jatka.','ammuu','c',1],
+T37:['Jos keskinäytöllä on koira, hauku kovaan ääneen. Muuten paina Jatka.','haukku','c',1],
 T35:['Ilmoita ”Pertta pesee ikkunoita”','pertta','e',1],T36:['Kysy ”Onko Petru jo hereillä?”','petru','e',1],
 };
 const RELEASE={'nyrkki':'Laske nyrkki','käsi-päässä':'Ota käsi pois pään päältä','seisoo':'Istu alas','osoittaa':'Lopeta osoittaminen','sormi-nenällä':'Ota sormi pois nenältä','hymy':'Saat lopettaa hymyilyn'};
@@ -107,32 +108,41 @@ M31:['luku','pinjamiini',1,'Jos joku huhuili Pinjamiinia, vastaa nolla',ev('pinj
 M32:['luku','hilkka',1,'Jos joku mainitsi Hilkan, lisää nimen kirjainten määrä',ev('hilkka'),add(6)],
 M33:['luku','paavo',1,'Jos joku on maininnut nimen Paavo, lisää 4',ev('paavo'),add(4)],
 M34:['kaikki','ammuu',1,'Jos joku sanoi ”Ammuu”, sano ”Hyvä lehmä” ja vastaa',ev('ammuu'),say('Hyvä lehmä')],
-M35:['luku','tabletti',1,'Jos tabletin kuvio on punainen, lisää 10',w=>w.sym&&w.sym.color==='punainen',add(10)],
+M35:['luku','tabletti',1,'Jos keskinäytön kuvio on punainen, lisää 10',w=>w.sym&&w.sym.color==='punainen',add(10)],
+M38:['luku','tabletti',1,'Jos keskinäytöllä on ympyrä, vähennä 3',w=>w.sym&&w.sym.shape==='ympyrä',add(-3)],
 M36:['luku','pertta',1,'Jos joku mainitsi Pertan, vähennä 4',ev('pertta'),add(-4)],
 M37:['luku','petru',1,'Jos joku mainitsi Petrun, lisää 7',ev('petru'),add(7)],
 };
 
-const SKIP=['M13','M16','M23','M28'], GO=['M14','M15','M19','M24','M34'], PICK=['M07','M08','M09','M22','M27'], TABLET=['M33','M34','M35','T33','T34'];
+const SKIP=['M13','M16','M23','M28'], GO=['M14','M15','M19','M24','M34'], PICK=['M07','M08','M09','M22','M27'], TABLET=['M33','M34','M35','M38','T33','T34','T37'];
+/* lause, jonka pelaaja sanoo ennen kuin napauttaa ehtoa */
+const SAYOF=Object.fromEntries(Object.keys(M).filter(id=>SKIP.includes(id)||GO.includes(id)).map(id=>{const t={says:[]};M[id][5](t);return [id,t.says[0]]}).filter(x=>x[1]));
 const EVT=new Set(Object.values(T).filter(t=>t[2]==='e'||t[2]==='c').map(t=>t[1]));
 const WHISPER={M04:'num',M05:'shown',M08:'color'};
-const PHASES=['Lämmittely','Kaaos','Sekasorto','Hullunmylly','Loppurutistus'];
-const LEVELS={1:'Leppoisa',2:'Kaaos',3:'Hullunmylly'};
-/* säätimet: [avain, nimi, min, max, askel, yksikkö] */
-const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['chaos','Kaaos alkaa kohdassa',15,90,5,'s'],['mods','Modifikaattorien määrä',0,160,10,'%'],['task','Tehtävien osuus',10,70,2,'%'],['truth','Ehtojen suosiminen todeksi',0,100,2,'%'],['maxsh','Huutoja ilmassa enintään',1,12,1,'kpl'],['swap','”Vasen on oikea” -väli (0 = pois)',0,60,1,'s'],['know','Tietokysymysten osuus',0,80,5,'%'],['sym','Näytön kuvio vaihtuu',6,40,1,'s']];
-const PRESETS={1:{len:300,chaos:60,mods:60,task:30,truth:78,maxsh:3,swap:0,know:20,sym:20},2:{len:300,chaos:60,mods:100,task:40,truth:78,maxsh:6,swap:25,know:30,sym:18},3:{len:300,chaos:45,mods:130,task:46,truth:70,maxsh:10,swap:16,know:30,sym:15}};
-const tuneFrom=o=>{const t={...PRESETS[2]};for(const [k,,min,max] of SLIDERS)if(o&&Number.isFinite(+o[k]))t[k]=Math.min(max,Math.max(min,+o[k]));return t};
-const encodeTune=t=>'JK2-'+SLIDERS.map(x=>t[x[0]]).join('.');
-const decodeTune=c=>{const m=/^JK([12])-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[2].split('.').map(Number);
-if(m[1]==='1'){if(v.length!==11)return null;const [len,chaos,mods,task,truth,,swap,know,sym]=v;return tuneFrom({len,chaos,mods,task,truth,swap,know,sym})}
-return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
-const starts=t=>{const step=(t.len-15-t.chaos)/3;return [0,t.chaos,t.chaos+step,t.chaos+2*step,t.len-15]};
+const PHASES=['Rento','Kaaos','Superkaaos','Loppurutistus'];
+/* Kaaoksen kolme vaihetta. gate = mitkä kortit ovat mukana, mods = ehtoja kortissa keskimäärin, task = tehtävien osuus %,
+   maxsh = huutoja ilmassa enintään, truth = kuinka usein suositaan tosia ehtoja %, swap = "vasen on oikea" -väli s (0 = ei), sym = kuvio vaihtuu s */
+const STAGE=[
+{gate:0,mods:.3,task:30,maxsh:3,truth:78,swap:0,know:20,sym:20},
+{gate:2,mods:1.2,task:40,maxsh:6,truth:78,swap:25,know:30,sym:18},
+{gate:3,mods:1.9,task:46,maxsh:10,truth:70,swap:12,know:30,sym:15}];
+/* säätimet: [avain, nimi, min, max, askel, yksikkö]; prosentit kertovat vaiheiden perusarvoja */
+const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['t1','Kaaos alkaa',15,180,5,'s'],['t2','Superkaaos alkaa',30,420,10,'s'],['mods','Ehtojen määrä',0,160,10,'%'],['task','Tehtävien määrä',40,160,10,'%'],['shouts','Huutoja ilmassa',20,160,10,'%'],['swap','”Vasen on oikea” -hetkiä',0,200,20,'%'],['know','Tietokysymysten määrä',0,200,20,'%']];
+const DEFAULT={len:300,t1:60,t2:180,mods:100,task:100,shouts:100,swap:100,know:100};
+const tuneFrom=o=>{const t={...DEFAULT};for(const [k,,min,max] of SLIDERS)if(o&&Number.isFinite(+o[k]))t[k]=Math.min(max,Math.max(min,+o[k]));return t};
+const encodeTune=t=>'JK3-'+SLIDERS.map(x=>t[x[0]]).join('.');
+const decodeTune=c=>{const m=/^JK3-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[1].split('.').map(Number);return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
+/* vaiheiden alkuhetket; lyhyessä pelissä jokainen vaihe mahtuu silti mukaan */
+const starts=t=>{const end=t.len-15,a=Math.min(t.t1,end-40),b=Math.min(end-20,Math.max(a+20,t.t2));return [0,a,b,end]};
 const phaseOf=G=>starts(G.tune).reduce((a,s,i)=>G.t>=s?i:a,0);
-const BASEMODS=[.5,1,1.4,1.9];
+const stage=G=>{const s=STAGE[Math.min(2,phaseOf(G))],u=G.tune;return {...s,mods:Math.min(2,s.mods*u.mods/100),task:Math.min(75,s.task*u.task/100),maxsh:Math.max(1,Math.round(s.maxsh*u.shouts/100)),swap:s.swap&&u.swap?s.swap*100/u.swap:0,know:Math.min(90,s.know*u.know/100)}};
+/* ensimmäiset sekunnit ovat pelkkiä kysymyksiä */
+const warm=G=>G.t>=starts(G.tune)[1]*.35;
 const symbol=()=>{const c=pick(COL);return Math.random()<.55?{shape:pick(['neliö','ympyrä','kolmio']),color:c}:{animal:pick(['lehmä','kissa','koira'])}};
 const newDecks=()=>({K:[],T:[],M:[]});
 function drawFrom(G,k,all,ok){let d=G.decks[k],i=d.findIndex(ok);if(i<0){const f=shuf(all.filter(x=>ok(x)&&!d.includes(x)));if(!f.length)return null;i=d.length;d.push(...f)}return d.splice(i,1)[0]}
 /* events = kuittaamattomat huudot {tag,by,s,at}; shouted = tässä pelissä jo kuullut huudot */
-function create(cfg,decks){const n=cfg.names.length,tune=tuneFrom(cfg.tune||PRESETS[cfg.level]);const G={cfg,tune,n,t:0,seq:0,fbSeq:0,score:0,streak:0,best:0,acks:0,oops:0,mistakes:[],events:[],shouted:{},hist:[],histAt:0,decks:decks||newDecks(),sym:cfg.tablet?symbol():null,symAt:tune.sym,swapUntil:0,eventAt:tune.chaos+tune.swap,noised:false,over:false,finale:null,stats:{cards:0,mods:0,trueMods:0,wrong:0,shouts:0,maxsh:0},
+function create(cfg,decks){const n=cfg.names.length,tune=tuneFrom(cfg.tune);const G={cfg,tune,n,t:0,seq:0,fbSeq:0,score:0,streak:0,best:0,acks:0,oops:0,mistakes:[],events:[],shouted:{},hist:[],histAt:0,decks:decks||newDecks(),sym:cfg.tablet?symbol():null,symAt:STAGE[0].sym,swapUntil:0,eventAt:starts(tune)[1]+15,noised:false,over:false,finale:null,stats:{cards:0,mods:0,trueMods:0,wrong:0,shouts:0,maxsh:0},
 players:cfg.names.map(name=>({name,off:false,state:null,since:0,target:null,in:{},inBy:{},had:{},card:null,done:0,noise:false,fb:null}))};
 G.players.forEach((p,i)=>draw(G,i));return G}
 function world(G){return {st:G.players.map(p=>p.state),pt:G.players.map(p=>p.state==='osoittaa'?p.target:null),in:G.players.map(p=>({...p.in})),ev:G.events.map(e=>({tag:e.tag,by:e.by})),sym:G.sym&&{...G.sym}}}
@@ -142,7 +152,7 @@ function expected(G,i,card,w,flip){const q=card.q,s={action:'answer',num:q.v,mod
 for(const id of card.mods){const m=M[id],yes=flip&&id in flip?flip[id]:!!m[4](w,i,l,r);s.why.push({id,yes});if(yes)m[5](s,w,i,q)}return s}
 const same=(a,b)=>a.length===b.length&&a.every((x,j)=>x===b[j]);
 function judge(q,s,a){const says=a.says||[];if(s.wait&&a.after<s.wait)return 'Piti odottaa 5 sekuntia.';
-const miss=s.says.filter(x=>!says.includes(x));if(miss.length)return `Piti sanoa: ${miss.join(', ')}`;if(says.some(x=>!s.says.includes(x)))return 'Sanoit jotain turhaan.';
+const miss=s.says.filter(x=>!says.includes(x));if(miss.length)return `Piti sanoa ”${miss.join('” ja ”')}” ja napauttaa ehtoa.`;if(says.some(x=>!s.says.includes(x)))return 'Napautit ehtoa turhaan.';
 if(a.action!==s.action)return s.action==='jatka'?'Piti painaa Jatka.':s.action==='ohita'?'Piti painaa Ohita.':'Piti vastata kysymykseen.';
 if(s.action!=='answer')return null;
 if(q.type==='luku')return a.value===s.num?null:`Oikea vastaus oli ${s.num}.`;
@@ -164,36 +174,36 @@ function fits(id,q){const f=M[id][0];return f==='kaikki'||f===q.type||(f==='vär
 function fair(G,i,id){const tag=M[id][1],p=G.players[i];if(WHISPER[id])return p.in[WHISPER[id]]!=null||!p.had[WHISPER[id]];if(!EVT.has(tag))return true;
 if(G.players.some((o,j)=>j!==i&&o.card&&o.card.kind==='q'&&o.card.mods.includes(id)))return false;
 const act=G.events.filter(e=>e.tag===tag);return act.length?act.some(e=>e.by!==i):!G.shouted[tag]}
-function chooseMods(G,i,q,count,swap){const ph=Math.min(3,phaseOf(G)),w=world(G),[l,r]=nb(G,i,swap),mods=[],p=G.players[i],has=a=>mods.some(x=>a.includes(x));
-const ok=id=>fits(id,q)&&!mods.includes(id)&&(G.cfg.tablet||!TABLET.includes(id))&&M[id][2]<=ph&&fair(G,i,id)&&!(SKIP.includes(id)&&(has(SKIP)||has(GO)))&&!(GO.includes(id)&&has(SKIP))&&!(PICK.includes(id)&&has(PICK));
+function chooseMods(G,i,q,count,swap){const S=stage(G),w=world(G),[l,r]=nb(G,i,swap),mods=[],p=G.players[i],has=a=>mods.some(x=>a.includes(x));
+const ok=id=>fits(id,q)&&!mods.includes(id)&&(G.cfg.tablet||!TABLET.includes(id))&&M[id][2]<=S.gate&&fair(G,i,id)&&!(SKIP.includes(id)&&(has(SKIP)||has(GO)))&&!(GO.includes(id)&&has(SKIP))&&!(PICK.includes(id)&&has(PICK));
 const forced=p.in.num!=null?'M04':p.in.shown!=null?'M05':p.in.color!=null?'M08':null;if(forced&&count&&fits(forced,q))mods.push(forced);
-while(mods.length<count){const want=Math.random()*100<G.tune.truth;
+while(mods.length<count){const want=Math.random()*100<S.truth;
 /* tosista ehdoista puolet varataan kuittaamattomille huudoille */
 const live=want&&Math.random()<.5?drawFrom(G,'M',Object.keys(M),x=>ok(x)&&EVT.has(M[x][1])&&!!M[x][4](w,i,l,r)):null;
 const id=live||drawFrom(G,'M',Object.keys(M),x=>ok(x)&&!!M[x][4](w,i,l,r)===want)||drawFrom(G,'M',Object.keys(M),ok);if(!id)break;mods.push(id)}
 return mods}
 const open=G=>G.players.map(p=>p.card).filter(c=>c&&c.kind==='task');
-function taskOk(G,i,id){const [,tag,type,ph]=T[id],p=G.players[i];if(ph>Math.min(3,phaseOf(G))||(!G.cfg.tablet&&TABLET.includes(id)))return false;if(type==='p')return !p.state;
+function taskOk(G,i,id){const [,tag,type,ph]=T[id],p=G.players[i];if(ph>stage(G).gate||(!G.cfg.tablet&&TABLET.includes(id)))return false;if(type==='p')return !p.state;
 const o=open(G);if(type==='w'){const [l,r]=nb(G,i,G.t<G.swapUntil),k=id==='T05'?l:r,t=G.players[k];return !t.off&&!Object.keys(t.in).length&&!o.some(c=>c.to===k)}
-if(o.some(c=>c.tag===tag)||G.events.some(e=>e.tag===tag))return false;return G.events.length+o.filter(c=>EVT.has(c.tag)).length<G.tune.maxsh}
+if(o.some(c=>c.tag===tag)||G.events.some(e=>e.tag===tag))return false;return G.events.length+o.filter(c=>EVT.has(c.tag)).length<stage(G).maxsh}
 function makeTask(G,i,id,swap){const [text,tag,type]=T[id],others=G.players.map((_,j)=>j).filter(j=>j!==i&&!G.players[j].off),d={n:R(2,9),c:pick(COL),p:others.length?pick(others):(i+1)%G.n};if(id==='T05')d.n=R(2,5);
 const [l,r]=nb(G,i,swap);return {kind:'task',tid:id,tag,type,d,swap,to:type==='w'?(id==='T05'?l:r):null,text:text.replace('{n}',d.n).replace('{c}',d.c).replace('{p}',G.players[d.p].name)}}
 function makeQ(G,i,qid,mods,swap){return {kind:'q',qid,q:Q[qid](),mods,swap}}
 const KNOW=k=>+k.slice(1)>=25&&+k.slice(1)<=41;
-function draw(G,i){const p=G.players[i],ph=Math.min(3,phaseOf(G)),U=G.tune,swap=G.t<G.swapUntil;let c=null;p.card=null;if(p.off)return;
+function draw(G,i){const p=G.players[i],U=stage(G),swap=G.t<G.swapUntil;let c=null;p.card=null;if(p.off)return;
 if(p.state&&p.done-p.since>=2&&Math.random()<.45)c={kind:'release',tag:p.state,text:RELEASE[p.state]};
-if(!c&&(p.noise||(G.t>=U.chaos*.4&&Math.random()*100<U.task))){const id=drawFrom(G,'T',Object.keys(T),x=>taskOk(G,i,x)&&(!p.noise||['e','p'].includes(T[x][2])));if(id){c=makeTask(G,i,id,swap);p.noise=false}}
-if(!c){let count=0;if(G.t>=U.chaos*.4){const e=Math.min(2,BASEMODS[ph]*U.mods/100);count=Math.floor(e)+(Math.random()<e%1?1:0)}
+if(!c&&(p.noise||(warm(G)&&Math.random()*100<U.task))){const id=drawFrom(G,'T',Object.keys(T),x=>taskOk(G,i,x)&&(!p.noise||['e','p'].includes(T[x][2])));if(id){c=makeTask(G,i,id,swap);p.noise=false}}
+if(!c){let count=0;if(warm(G)){const e=U.mods;count=Math.floor(e)+(Math.random()<e%1?1:0)}
 const color=p.in.color!=null&&count;const know=Math.random()*100<U.know;const qid=color?drawFrom(G,'K',Object.keys(Q),x=>x==='K09'||x==='K15'):drawFrom(G,'K',Object.keys(Q),x=>KNOW(x)===know);c=makeQ(G,i,qid,[],swap);c.mods=chooseMods(G,i,c.q,count,swap)}
 c.uid=++G.seq;c.born=G.t;p.card=c}
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function score(G,ok){if(ok){G.score++;G.streak++;G.best=Math.max(G.best,G.streak);if(G.streak%5===0)G.score+=2}else{G.score=Math.max(0,G.score-1);G.streak=0;G.oops++}}
-const symNeed=(sym,tid)=>!!sym&&(tid==='T33'?sym.shape==='neliö':sym.animal==='lehmä');
+const symNeed=(sym,tid)=>!!sym&&(tid==='T33'?sym.shape==='neliö':sym.animal===(tid==='T37'?'koira':'lehmä'));
 const quote=t=>{const m=t.match(/”(.+?)”/);return m?m[1]:t};
 const EVS={haukku:'Hau!',taputus:'taputus','ylävitonen':'ylävitonen','hedelmä':'jokin hedelmä'};
 function shout(G,i,c){G.shouted[c.tag]=true;G.stats.shouts++;if(c.acked)return;G.events.push({tag:c.tag,by:i,s:EVS[c.tag]||quote(c.text),at:G.t});G.stats.maxsh=Math.max(G.stats.maxsh,G.events.length)}
 function doTask(G,i,c,a){const p=G.players[i];if(c.kind==='release'){if(p.state===c.tag){p.state=null;p.target=null}return null}
-if(c.type==='c'){const did=a.action==='tein',need=symNeed(G.sym,c.tid);if(did)shout(G,i,c);if(did!==need&&!G.hist.some(h=>symNeed(h.w.sym,c.tid)===did))return need?'Näytön kuvio vaati sanomaan lauseen, etkö katsonut!?':'Näytöllä ei ollut oikeaa kuviota. Piti painaa Jatka.';return null}
+if(c.type==='c'){const did=a.action==='tein',need=symNeed(G.sym,c.tid);if(did&&!G.events.some(e=>e.tag===c.tag))shout(G,i,c);if(did!==need&&!G.hist.some(h=>symNeed(h.w.sym,c.tid)===did))return need?'Keskinäytön kuvio vaati huutamaan, etkö katsonut!?':'Keskinäytöllä ei ollut oikeaa kuviota. Piti painaa Jatka.';return null}
 if(c.type==='p'){p.state=c.tag;p.since=p.done;p.target=c.tid==='T12'?c.d.p:null}
 else if(c.type==='w'){const o=G.players[c.to],k=c.tid==='T05'?'num':c.tid==='T06'?'color':'shown';if(!c.acked){o.in[k]=k==='color'?c.d.c:c.d.n;o.inBy[k]=i}o.had[k]=true}
 else shout(G,i,c);return null}
@@ -206,7 +216,7 @@ const EVB={'hedelmä':'sanoi ääneen hedelmän',haukku:'haukkui',taputus:'taput
 function blameText(G,i,id,w,card){const tag=M[id][1],P=G.players,[l,r]=nb(G,i,card.swap);
 if(EVT.has(tag)){const e=[...G.events].reverse().find(e=>e.tag===tag&&e.by!==i);if(!e)return null;return EVB[tag]?`${P[e.by].name} ${EVB[tag]} aikaisemmin, etkö huomioinut tätä!?`:`${P[e.by].name} oli huutanut ”${e.s}” aikaisemmin, etkö huomioinut tätä!?`}
 const k=WHISPER[id];if(k){const by=P[P[i].inBy[k]];return by&&P[i].in[k]!=null?(k==='shown'?`${by.name} näytti sinulle numeron ${P[i].in[k]}, etkö katsonut!?`:`${by.name} kuiskasi sinulle ”${k==='num'?'plus ':''}${P[i].in[k]}”, etkö kuunnellut!?`):null}
-if(id==='M35')return 'Näytön kuvio oli punainen, etkö katsonut!?';
+if(id==='M35')return 'Keskinäytön kuvio oli punainen, etkö katsonut!?';if(id==='M38')return 'Keskinäytöllä oli ympyrä, etkö katsonut!?';
 const j=id==='M03'?l:id==='M12'?r:id==='M09'?w.pt.indexOf(i):w.st.findIndex((x,j)=>x===tag&&j!==i);return j>=0?`${P[j].name} ${STB[tag]}, etkö huomannut!?`:null}
 /* Etsi huomiotta jäänyt ehto: vastaus olisi ollut oikein ilman sitä. */
 function explain(G,i,c,a,w){const s=expected(G,i,c,w),yes=s.why.filter(x=>x.yes).map(x=>x.id),ok=f=>!judge(c.q,expected(G,i,c,w,f),a);
@@ -220,18 +230,18 @@ if(err){const v=variants(G,i).slice(1).find(v=>!judge(q,expected(G,i,c,v.w),a));
 if(err){const h=G.hist.find(h=>!judge(q,expected(G,i,c,h.w),a));if(h){err=null;s=expected(G,i,c,h.w)}}
 if(err)blame=explain(G,i,c,a,w);score(G,!err);G.stats.cards++;if(err)G.stats.wrong++;G.stats.mods+=c.mods.length;G.stats.trueMods+=now.why.filter(x=>x.yes).length;
 if(!err)for(const x of s.why)if(x.yes){const tag=M[x.id][1],k=WHISPER[x.id];if(EVT.has(tag)){for(const e of G.events.filter(e=>e.tag===tag&&e.by!==i)){ack.push(G.players[e.by].name);G.acks++}G.events=G.events.filter(e=>e.tag!==tag||e.by===i);
-for(const j of used){const o=G.players[j].card;if(o&&o.tag===tag){o.acked=true;ack.push(G.players[j].name);G.acks++}}}
-if(k){delete p.in[k];for(const j of used){const o=G.players[j].card;if(o&&o.type==='w'&&o.to===i)o.acked=true}}}
+for(const j of used){const o=G.players[j].card;if(o&&o.tag===tag){o.acked=true;G.shouted[tag]=true;ack.push(G.players[j].name);G.acks++}}}
+if(k){delete p.in[k];for(const j of used){const o=G.players[j].card;if(o&&o.type==='w'&&o.to===i){o.acked=true;p.had[k]=true}}}}
 if(err)for(const x of now.why)if(x.yes&&WHISPER[x.id])delete p.in[WHISPER[x.id]]}
 if(err)G.mistakes.push({who:p.name,text:c.kind==='q'?c.q.text:c.text,mods:c.kind==='q'?c.mods.map(id=>M[id][3]):[],why:blame||err});
 p.fb={id:++G.fbSeq,ok:!err,s:err?err:ack.length?`Oikein! Kuittasit: ${ack.join(', ')}`:c.kind==='q'?'Oikein!':'Tehty',blame};p.done++;draw(G,i);return {ok:!err,err,blame,ack}}
-function setOff(G,i,off){const p=G.players[i];if(p.off===off)return;p.off=off;if(off){p.state=null;p.target=null;p.in={};p.card=null}else if(!G.finale)draw(G,i)}
-function tick(G,dt){if(G.over||G.finale)return;G.t+=dt;const U=G.tune,ph=phaseOf(G);
-if(ph>=4){startFinale(G);return}
+function setOff(G,i,off){const p=G.players[i];if(p.off===off)return;p.off=off;if(off){const c=p.card;if(c&&c.kind==='task'&&EVT.has(c.tag))G.shouted[c.tag]=true;if(c&&c.type==='w')G.players[c.to].had[c.tid==='T05'?'num':c.tid==='T06'?'color':'shown']=true;p.state=null;p.target=null;p.in={};p.card=null}else if(!G.finale)draw(G,i)}
+function tick(G,dt){if(G.over||G.finale)return;G.t+=dt;const U=stage(G),ph=phaseOf(G);
+if(ph>=3){startFinale(G);return}
 if(G.sym&&G.t>=G.symAt){G.sym=symbol();G.symAt=G.t+U.sym*(.85+Math.random()*.3)}
 if(ph>=1&&!G.noised){G.noised=true;G.players.forEach(p=>p.noise=true)}
-if(U.swap&&ph>=1&&G.t>=G.eventAt){G.swapUntil=G.t+10;G.eventAt=G.t+10+U.swap*(ph===3?.7:1)}
-if(G.t-G.histAt>=.4){G.histAt=G.t;G.hist.push({t:G.t,w:world(G)})}G.hist=G.hist.filter(h=>G.t-h.t<=(G.cfg.grace||3))}
+if(U.swap&&ph>=1&&G.t>=G.eventAt){G.swapUntil=G.t+10;G.eventAt=G.t+10+U.swap}
+if(G.t-G.histAt>=.4){G.histAt=G.t;G.hist.push({t:G.t,w:world(G)})}G.hist=G.hist.filter(h=>G.t-h.t<=(G.cfg.grace||5))}
 /* loppurutistus: ehto riippuu vain sormista, ei asennoista */
 const FM=[['Jos joku näyttää nollaa, lisää 3',f=>f.includes(0),3],['Jos vähintään kaksi näyttää samaa määrää, vähennä 2',f=>new Set(f).size<f.length,-2],['Jos joku näyttää viittä, lisää 5',f=>f.includes(5),5],['Jos kukaan ei näytä ykköstä, lisää 1',f=>!f.includes(1),1]];
 function startFinale(G){G.t=Math.max(G.t,G.tune.len-15);const act=G.players.map((_,i)=>i).filter(i=>!G.players[i].off),k=act.length?R(0,act.length-1):0;G.players.forEach(p=>{p.state=null;p.card=null});
@@ -239,6 +249,6 @@ G.finale={kind:Math.random()<.65?'fingers':'order',fingers:G.players.map(()=>nul
 const finaleSum=f=>{const v=f.fingers.filter(x=>x!=null),m=FM[f.mod];return v.reduce((a,b)=>a+b,0)+(m[1](v)?m[2]:0)};
 function finaleAnswer(G,v){const f=G.finale;if(G.over)return;const ok=f.kind==='fingers'?v===finaleSum(f):v===true;f.ok=ok;
 if(ok)G.score+=3;else{score(G,false);G.mistakes.push({who:'Kaikki',text:'Loppurutistus',mods:f.kind==='fingers'?[FM[f.mod][0]]:[],why:f.kind==='fingers'?`Oikea summa oli ${finaleSum(f)}.`:'Järjestys meni sekaisin.'})}G.over=true;return ok}
-return {Q,T,M,FM,SAYS,EVT,LEVELS,PHASES,SLIDERS,PRESETS,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
+return {Q,T,M,FM,SAYS,SAYOF,EVT,PHASES,SLIDERS,DEFAULT,STAGE,stage,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
 })();
 if(typeof module!=='undefined')module.exports=Engine;

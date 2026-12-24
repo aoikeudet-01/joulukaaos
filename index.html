@@ -2,7 +2,7 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MgX1+jUrqBOHbMupTrRRVl8GIdzQqtB49qVNGjtGu8Y=' 'sha256-XNlMhDVBn7EkqY7cebgwL6ddR62QQ+N/uSc2z/3f2IE=' 'sha256-PLqbdzOOvi5JMHDnEtwFM5+8nGcDoVhI6Xn+UPgQGPw=' 'sha256-E8c6h4u+4oGAhxz7C10mPs2tfx9qsu3R5uj99/BGDtk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MgX1+jUrqBOHbMupTrRRVl8GIdzQqtB49qVNGjtGu8Y=' 'sha256-XNlMhDVBn7EkqY7cebgwL6ddR62QQ+N/uSc2z/3f2IE=' 'sha256-Gpt1sszeOgP+1cb4VlGjqkdIYeBkc5g5uWdZI0WwVnM=' 'sha256-miBvQjQHiwbQArfzfls53gZ/FtV6iG+LtwiZHgMwhdM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>joulukaaos!</title>
@@ -36,7 +36,7 @@ input[type=text],input[type=url]{width:100%;min-height:3rem;border-radius:.75rem
 .play{flex:1;display:flex;flex-direction:column;margin-bottom:0}.play .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.625rem}.kind{align-self:center;border-radius:6.1875rem;padding:.25rem .875rem;font-weight:700;font-size:.9375rem;background:#dfeee4;color:#174f38}.task .kind{background:#f6d3d3;color:#7d1420}
 .task{background:#fff1ee}.qt{font-size:1.5625rem;line-height:1.22;font-weight:700;text-align:center;text-wrap:balance}.task .qt{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:1.9375rem}
 .mod{background:var(--mod);color:#4a2f00;border-radius:.75rem;padding:.625rem .75rem;font-weight:700;text-align:center;text-wrap:balance}.swap{background:#e4dbf5;color:#3a2270}
-.pic{font-size:1.875rem;text-align:center;line-height:1.25;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.grid button{font-size:1.5rem;min-height:3.375rem}.opts{display:grid;gap:.5rem}.opts button{font-size:1.1875rem;min-height:3.375rem}.num{font-size:2.125rem;font-weight:800;text-align:center;min-height:2.875rem;line-height:2.875rem}
+.card button.mod{background:var(--mod);color:#4a2f00;display:block;width:100%;border:2px dashed #c98f1f;line-height:1.3}.mod small{display:block;font-size:.8125rem;font-weight:600;opacity:.85}.card button.mod.on{background:#cfe9d6;border:2px solid var(--ok);color:#123f2b}.pic{font-size:1.875rem;text-align:center;line-height:1.25;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.grid button{font-size:1.5rem;min-height:3.375rem}.opts{display:grid;gap:.5rem}.opts button{font-size:1.1875rem;min-height:3.375rem}.num{font-size:2.125rem;font-weight:800;text-align:center;min-height:2.875rem;line-height:2.875rem}
 .foot{display:grid;gap:.5625rem;margin-top:.75rem}.says{display:flex;flex-wrap:wrap;gap:.4375rem;justify-content:center}.says button{font-size:.9375rem;padding:.5rem .6875rem;min-height:2.75rem}.ball{display:inline-block;width:2.25rem;height:2.25rem;border-radius:50%;vertical-align:middle;box-shadow:inset -5px -5px 0 #0002}
 .swipe{border:3px dashed #d9c49a;border-radius:1.125rem;height:9.375rem;display:grid;place-items:center;touch-action:none;font-weight:700}.swipe svg{width:5.625rem;height:5.625rem}
 .strip{display:flex;gap:.5rem;justify-content:space-between;font-size:.9375rem;margin:.5rem 0 0}.strip span{background:#ffffff1f;border-radius:6.1875rem;padding:.3125rem .75rem}.hold{background:var(--gold);color:#3b2500;border-radius:.875rem;padding:.5625rem .75rem;text-align:center;font-weight:700;margin-top:.5rem}
@@ -47,7 +47,7 @@ input[type=text],input[type=url]{width:100%;min-height:3rem;border-radius:.75rem
 .big{flex:1;display:grid;place-items:center;text-align:center}.sym svg{width:calc(var(--k,1)*min(56vw,52vh));height:calc(var(--k,1)*min(56vw,52vh))}.sym b{display:block;font-size:2.125rem}.mini{display:flex;align-items:center;gap:.5rem;background:#ffffff1f;border-radius:.875rem;padding:.3125rem .75rem;margin-top:.5rem;font-size:.9375rem}.mini svg{width:2.125rem;height:2.125rem}
 .tabs{display:flex;gap:.375rem;margin:.375rem 0 0}.tabs button{flex:1;font-size:.875rem;padding:.25rem;min-height:2.75rem}.tabs .sel{background:var(--gold);color:#3b2500}details summary{cursor:pointer;padding:.625rem 0;font-weight:700}label.s{display:block;font-size:.9375rem;margin-top:.375rem}
 .mist{border-top:1px solid var(--line);padding:.625rem 0}.shake{animation:shake .5s}
-.vic svg{width:min(100%,calc(var(--k,1)*54vh));height:auto;display:block;margin:0 auto .875rem}.vic h2{font-size:2.0625rem;color:var(--red);text-wrap:balance}.vic .wish{font-size:1.3125rem;line-height:1.35;font-weight:600;margin:.5rem 0 .875rem;text-wrap:balance}.vsc{border-radius:1rem}.flame{transform-origin:0 0;animation:flame .7s ease-in-out infinite alternate}.flame.b{animation-delay:-.4s}.flick{animation:flick 3.1s steps(1) infinite}.f1{animation-delay:-1.1s}.f2{animation-delay:-2s}.pct{height:.875rem;border-radius:6.1875rem;background:#eadcc0;overflow:hidden}.pct i{display:block;height:100%;background:var(--ok);border-radius:6.1875rem}.duo{display:grid;grid-template-columns:1fr 1fr;margin:.625rem 0}.duo b{display:block;font-size:2.125rem;line-height:1.1}
+.vic svg{width:min(100%,calc(var(--k,1)*54vh));height:auto;display:block;margin:0 auto .875rem}.vic h2{font-size:2.0625rem;color:var(--red);text-wrap:balance}.team{margin-top:-.25rem}.team span{display:block;font-weight:700}.team b{display:block;font-size:4.25rem;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}.vic h2{font-size:1.625rem!important;margin-top:.5rem;color:var(--ink)!important}.stage{background:var(--gold);color:#3b2500}.vic .wish{font-size:1.125rem;line-height:1.35;font-weight:600;margin:.5rem 0 .875rem;text-wrap:balance}.vsc{border-radius:1rem}.flame{transform-origin:0 0;animation:flame .7s ease-in-out infinite alternate}.flame.b{animation-delay:-.4s}.flick{animation:flick 3.1s steps(1) infinite}.f1{animation-delay:-1.1s}.f2{animation-delay:-2s}.pct{height:.875rem;border-radius:6.1875rem;background:#eadcc0;overflow:hidden}.pct i{display:block;height:100%;background:var(--ok);border-radius:6.1875rem}.duo{display:grid;grid-template-columns:1fr 1fr;margin:.625rem 0}.duo b{display:block;font-size:2.125rem;line-height:1.1}
 .fly{position:absolute;left:0;top:0;will-change:transform}.fly svg{display:block;width:100%;height:100%}.leg{transform-box:fill-box;transform-origin:50% 8%;animation:leg .22s linear infinite alternate}.leg.b{animation-direction:alternate-reverse}.bob{animation:bob .22s ease-in-out infinite alternate}.spin{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}.spin.r{animation-direction:reverse;animation-duration:5.5s}.tip{transform-box:fill-box;transform-origin:50% 100%;animation:tip 5s ease-in-out infinite}
 .fl{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.75;animation:snow linear infinite}
 @keyframes flame{from{transform:scale(1,.88) skewX(-4deg)}to{transform:scale(.94,1.12) skewX(5deg)}}@keyframes flick{0%,45%,62%{opacity:1}30%,55%{opacity:.12}70%{opacity:1}}@keyframes snow{to{transform:translate(30px,105vh)}}@keyframes leg{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}@keyframes bob{to{transform:translateY(-6px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes tip{0%,30%{transform:rotate(0)}38%{transform:rotate(-7deg)}55%,85%{transform:rotate(68deg)}100%{transform:rotate(0)}}@keyframes pop{from{opacity:0;scale:.9}}@keyframes drop{from{transform:translateY(-100%)}}@keyframes shake{20%{transform:translate(-9px,4px) rotate(-1deg)}40%{transform:translate(9px,-4px) rotate(1deg)}60%{transform:translate(-6px,2px)}80%{transform:translate(5px)}}
@@ -2425,8 +2425,9 @@ T22:['Pyydä: ”Toisiko joku vissyn”','vissy','e',1],T23:['Kysy ”Keitetää
 T25:['Ilmoita ”Mimmi on koira”','mimmi','e',1],T26:['Kysy ”Onko kukaan nähnyt Aulikkia?”','aulikki','e',1],T27:['Ilmoita ”Ritva soitti äsken”','ritva','e',1],
 T28:['Ilmoita ”Urho lupasi tiskata”','urho','e',1],T29:['Ilmoita ”Anita tulee kylään”','anita','e',1],T30:['Valita ”Petteri hukkasi taas sukkansa”','petteri','e',1],
 T31:['Huhuile ”Pinjamiini, oletko se sinä?”','pinjamiini','e',1],T32:['Kehu ”Hilkka leipoo taas pullaa”','hilkka','e',1],
-T33:['Jos tabletilla on neliö, sano ”Näytöllä on Paavo Väyrynen”. Muuten paina Jatka.','paavo','c',1],
-T34:['Jos tabletilla on lehmä, sano ”Ammuu”. Muuten paina Jatka.','ammuu','c',1],
+T33:['Jos keskinäytöllä on neliö, sano ”Näytöllä on Paavo Väyrynen”. Muuten paina Jatka.','paavo','c',1],
+T34:['Jos keskinäytöllä on lehmä, sano ”Ammuu”. Muuten paina Jatka.','ammuu','c',1],
+T37:['Jos keskinäytöllä on koira, hauku kovaan ääneen. Muuten paina Jatka.','haukku','c',1],
 T35:['Ilmoita ”Pertta pesee ikkunoita”','pertta','e',1],T36:['Kysy ”Onko Petru jo hereillä?”','petru','e',1],
 };
 const RELEASE={'nyrkki':'Laske nyrkki','käsi-päässä':'Ota käsi pois pään päältä','seisoo':'Istu alas','osoittaa':'Lopeta osoittaminen','sormi-nenällä':'Ota sormi pois nenältä','hymy':'Saat lopettaa hymyilyn'};
@@ -2469,32 +2470,41 @@ M31:['luku','pinjamiini',1,'Jos joku huhuili Pinjamiinia, vastaa nolla',ev('pinj
 M32:['luku','hilkka',1,'Jos joku mainitsi Hilkan, lisää nimen kirjainten määrä',ev('hilkka'),add(6)],
 M33:['luku','paavo',1,'Jos joku on maininnut nimen Paavo, lisää 4',ev('paavo'),add(4)],
 M34:['kaikki','ammuu',1,'Jos joku sanoi ”Ammuu”, sano ”Hyvä lehmä” ja vastaa',ev('ammuu'),say('Hyvä lehmä')],
-M35:['luku','tabletti',1,'Jos tabletin kuvio on punainen, lisää 10',w=>w.sym&&w.sym.color==='punainen',add(10)],
+M35:['luku','tabletti',1,'Jos keskinäytön kuvio on punainen, lisää 10',w=>w.sym&&w.sym.color==='punainen',add(10)],
+M38:['luku','tabletti',1,'Jos keskinäytöllä on ympyrä, vähennä 3',w=>w.sym&&w.sym.shape==='ympyrä',add(-3)],
 M36:['luku','pertta',1,'Jos joku mainitsi Pertan, vähennä 4',ev('pertta'),add(-4)],
 M37:['luku','petru',1,'Jos joku mainitsi Petrun, lisää 7',ev('petru'),add(7)],
 };
 
-const SKIP=['M13','M16','M23','M28'], GO=['M14','M15','M19','M24','M34'], PICK=['M07','M08','M09','M22','M27'], TABLET=['M33','M34','M35','T33','T34'];
+const SKIP=['M13','M16','M23','M28'], GO=['M14','M15','M19','M24','M34'], PICK=['M07','M08','M09','M22','M27'], TABLET=['M33','M34','M35','M38','T33','T34','T37'];
+/* lause, jonka pelaaja sanoo ennen kuin napauttaa ehtoa */
+const SAYOF=Object.fromEntries(Object.keys(M).filter(id=>SKIP.includes(id)||GO.includes(id)).map(id=>{const t={says:[]};M[id][5](t);return [id,t.says[0]]}).filter(x=>x[1]));
 const EVT=new Set(Object.values(T).filter(t=>t[2]==='e'||t[2]==='c').map(t=>t[1]));
 const WHISPER={M04:'num',M05:'shown',M08:'color'};
-const PHASES=['Lämmittely','Kaaos','Sekasorto','Hullunmylly','Loppurutistus'];
-const LEVELS={1:'Leppoisa',2:'Kaaos',3:'Hullunmylly'};
-/* säätimet: [avain, nimi, min, max, askel, yksikkö] */
-const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['chaos','Kaaos alkaa kohdassa',15,90,5,'s'],['mods','Modifikaattorien määrä',0,160,10,'%'],['task','Tehtävien osuus',10,70,2,'%'],['truth','Ehtojen suosiminen todeksi',0,100,2,'%'],['maxsh','Huutoja ilmassa enintään',1,12,1,'kpl'],['swap','”Vasen on oikea” -väli (0 = pois)',0,60,1,'s'],['know','Tietokysymysten osuus',0,80,5,'%'],['sym','Näytön kuvio vaihtuu',6,40,1,'s']];
-const PRESETS={1:{len:300,chaos:60,mods:60,task:30,truth:78,maxsh:3,swap:0,know:20,sym:20},2:{len:300,chaos:60,mods:100,task:40,truth:78,maxsh:6,swap:25,know:30,sym:18},3:{len:300,chaos:45,mods:130,task:46,truth:70,maxsh:10,swap:16,know:30,sym:15}};
-const tuneFrom=o=>{const t={...PRESETS[2]};for(const [k,,min,max] of SLIDERS)if(o&&Number.isFinite(+o[k]))t[k]=Math.min(max,Math.max(min,+o[k]));return t};
-const encodeTune=t=>'JK2-'+SLIDERS.map(x=>t[x[0]]).join('.');
-const decodeTune=c=>{const m=/^JK([12])-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[2].split('.').map(Number);
-if(m[1]==='1'){if(v.length!==11)return null;const [len,chaos,mods,task,truth,,swap,know,sym]=v;return tuneFrom({len,chaos,mods,task,truth,swap,know,sym})}
-return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
-const starts=t=>{const step=(t.len-15-t.chaos)/3;return [0,t.chaos,t.chaos+step,t.chaos+2*step,t.len-15]};
+const PHASES=['Rento','Kaaos','Superkaaos','Loppurutistus'];
+/* Kaaoksen kolme vaihetta. gate = mitkä kortit ovat mukana, mods = ehtoja kortissa keskimäärin, task = tehtävien osuus %,
+   maxsh = huutoja ilmassa enintään, truth = kuinka usein suositaan tosia ehtoja %, swap = "vasen on oikea" -väli s (0 = ei), sym = kuvio vaihtuu s */
+const STAGE=[
+{gate:0,mods:.3,task:30,maxsh:3,truth:78,swap:0,know:20,sym:20},
+{gate:2,mods:1.2,task:40,maxsh:6,truth:78,swap:25,know:30,sym:18},
+{gate:3,mods:1.9,task:46,maxsh:10,truth:70,swap:12,know:30,sym:15}];
+/* säätimet: [avain, nimi, min, max, askel, yksikkö]; prosentit kertovat vaiheiden perusarvoja */
+const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['t1','Kaaos alkaa',15,180,5,'s'],['t2','Superkaaos alkaa',30,420,10,'s'],['mods','Ehtojen määrä',0,160,10,'%'],['task','Tehtävien määrä',40,160,10,'%'],['shouts','Huutoja ilmassa',20,160,10,'%'],['swap','”Vasen on oikea” -hetkiä',0,200,20,'%'],['know','Tietokysymysten määrä',0,200,20,'%']];
+const DEFAULT={len:300,t1:60,t2:180,mods:100,task:100,shouts:100,swap:100,know:100};
+const tuneFrom=o=>{const t={...DEFAULT};for(const [k,,min,max] of SLIDERS)if(o&&Number.isFinite(+o[k]))t[k]=Math.min(max,Math.max(min,+o[k]));return t};
+const encodeTune=t=>'JK3-'+SLIDERS.map(x=>t[x[0]]).join('.');
+const decodeTune=c=>{const m=/^JK3-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[1].split('.').map(Number);return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
+/* vaiheiden alkuhetket; lyhyessä pelissä jokainen vaihe mahtuu silti mukaan */
+const starts=t=>{const end=t.len-15,a=Math.min(t.t1,end-40),b=Math.min(end-20,Math.max(a+20,t.t2));return [0,a,b,end]};
 const phaseOf=G=>starts(G.tune).reduce((a,s,i)=>G.t>=s?i:a,0);
-const BASEMODS=[.5,1,1.4,1.9];
+const stage=G=>{const s=STAGE[Math.min(2,phaseOf(G))],u=G.tune;return {...s,mods:Math.min(2,s.mods*u.mods/100),task:Math.min(75,s.task*u.task/100),maxsh:Math.max(1,Math.round(s.maxsh*u.shouts/100)),swap:s.swap&&u.swap?s.swap*100/u.swap:0,know:Math.min(90,s.know*u.know/100)}};
+/* ensimmäiset sekunnit ovat pelkkiä kysymyksiä */
+const warm=G=>G.t>=starts(G.tune)[1]*.35;
 const symbol=()=>{const c=pick(COL);return Math.random()<.55?{shape:pick(['neliö','ympyrä','kolmio']),color:c}:{animal:pick(['lehmä','kissa','koira'])}};
 const newDecks=()=>({K:[],T:[],M:[]});
 function drawFrom(G,k,all,ok){let d=G.decks[k],i=d.findIndex(ok);if(i<0){const f=shuf(all.filter(x=>ok(x)&&!d.includes(x)));if(!f.length)return null;i=d.length;d.push(...f)}return d.splice(i,1)[0]}
 /* events = kuittaamattomat huudot {tag,by,s,at}; shouted = tässä pelissä jo kuullut huudot */
-function create(cfg,decks){const n=cfg.names.length,tune=tuneFrom(cfg.tune||PRESETS[cfg.level]);const G={cfg,tune,n,t:0,seq:0,fbSeq:0,score:0,streak:0,best:0,acks:0,oops:0,mistakes:[],events:[],shouted:{},hist:[],histAt:0,decks:decks||newDecks(),sym:cfg.tablet?symbol():null,symAt:tune.sym,swapUntil:0,eventAt:tune.chaos+tune.swap,noised:false,over:false,finale:null,stats:{cards:0,mods:0,trueMods:0,wrong:0,shouts:0,maxsh:0},
+function create(cfg,decks){const n=cfg.names.length,tune=tuneFrom(cfg.tune);const G={cfg,tune,n,t:0,seq:0,fbSeq:0,score:0,streak:0,best:0,acks:0,oops:0,mistakes:[],events:[],shouted:{},hist:[],histAt:0,decks:decks||newDecks(),sym:cfg.tablet?symbol():null,symAt:STAGE[0].sym,swapUntil:0,eventAt:starts(tune)[1]+15,noised:false,over:false,finale:null,stats:{cards:0,mods:0,trueMods:0,wrong:0,shouts:0,maxsh:0},
 players:cfg.names.map(name=>({name,off:false,state:null,since:0,target:null,in:{},inBy:{},had:{},card:null,done:0,noise:false,fb:null}))};
 G.players.forEach((p,i)=>draw(G,i));return G}
 function world(G){return {st:G.players.map(p=>p.state),pt:G.players.map(p=>p.state==='osoittaa'?p.target:null),in:G.players.map(p=>({...p.in})),ev:G.events.map(e=>({tag:e.tag,by:e.by})),sym:G.sym&&{...G.sym}}}
@@ -2504,7 +2514,7 @@ function expected(G,i,card,w,flip){const q=card.q,s={action:'answer',num:q.v,mod
 for(const id of card.mods){const m=M[id],yes=flip&&id in flip?flip[id]:!!m[4](w,i,l,r);s.why.push({id,yes});if(yes)m[5](s,w,i,q)}return s}
 const same=(a,b)=>a.length===b.length&&a.every((x,j)=>x===b[j]);
 function judge(q,s,a){const says=a.says||[];if(s.wait&&a.after<s.wait)return 'Piti odottaa 5 sekuntia.';
-const miss=s.says.filter(x=>!says.includes(x));if(miss.length)return `Piti sanoa: ${miss.join(', ')}`;if(says.some(x=>!s.says.includes(x)))return 'Sanoit jotain turhaan.';
+const miss=s.says.filter(x=>!says.includes(x));if(miss.length)return `Piti sanoa ”${miss.join('” ja ”')}” ja napauttaa ehtoa.`;if(says.some(x=>!s.says.includes(x)))return 'Napautit ehtoa turhaan.';
 if(a.action!==s.action)return s.action==='jatka'?'Piti painaa Jatka.':s.action==='ohita'?'Piti painaa Ohita.':'Piti vastata kysymykseen.';
 if(s.action!=='answer')return null;
 if(q.type==='luku')return a.value===s.num?null:`Oikea vastaus oli ${s.num}.`;
@@ -2526,36 +2536,36 @@ function fits(id,q){const f=M[id][0];return f==='kaikki'||f===q.type||(f==='vär
 function fair(G,i,id){const tag=M[id][1],p=G.players[i];if(WHISPER[id])return p.in[WHISPER[id]]!=null||!p.had[WHISPER[id]];if(!EVT.has(tag))return true;
 if(G.players.some((o,j)=>j!==i&&o.card&&o.card.kind==='q'&&o.card.mods.includes(id)))return false;
 const act=G.events.filter(e=>e.tag===tag);return act.length?act.some(e=>e.by!==i):!G.shouted[tag]}
-function chooseMods(G,i,q,count,swap){const ph=Math.min(3,phaseOf(G)),w=world(G),[l,r]=nb(G,i,swap),mods=[],p=G.players[i],has=a=>mods.some(x=>a.includes(x));
-const ok=id=>fits(id,q)&&!mods.includes(id)&&(G.cfg.tablet||!TABLET.includes(id))&&M[id][2]<=ph&&fair(G,i,id)&&!(SKIP.includes(id)&&(has(SKIP)||has(GO)))&&!(GO.includes(id)&&has(SKIP))&&!(PICK.includes(id)&&has(PICK));
+function chooseMods(G,i,q,count,swap){const S=stage(G),w=world(G),[l,r]=nb(G,i,swap),mods=[],p=G.players[i],has=a=>mods.some(x=>a.includes(x));
+const ok=id=>fits(id,q)&&!mods.includes(id)&&(G.cfg.tablet||!TABLET.includes(id))&&M[id][2]<=S.gate&&fair(G,i,id)&&!(SKIP.includes(id)&&(has(SKIP)||has(GO)))&&!(GO.includes(id)&&has(SKIP))&&!(PICK.includes(id)&&has(PICK));
 const forced=p.in.num!=null?'M04':p.in.shown!=null?'M05':p.in.color!=null?'M08':null;if(forced&&count&&fits(forced,q))mods.push(forced);
-while(mods.length<count){const want=Math.random()*100<G.tune.truth;
+while(mods.length<count){const want=Math.random()*100<S.truth;
 /* tosista ehdoista puolet varataan kuittaamattomille huudoille */
 const live=want&&Math.random()<.5?drawFrom(G,'M',Object.keys(M),x=>ok(x)&&EVT.has(M[x][1])&&!!M[x][4](w,i,l,r)):null;
 const id=live||drawFrom(G,'M',Object.keys(M),x=>ok(x)&&!!M[x][4](w,i,l,r)===want)||drawFrom(G,'M',Object.keys(M),ok);if(!id)break;mods.push(id)}
 return mods}
 const open=G=>G.players.map(p=>p.card).filter(c=>c&&c.kind==='task');
-function taskOk(G,i,id){const [,tag,type,ph]=T[id],p=G.players[i];if(ph>Math.min(3,phaseOf(G))||(!G.cfg.tablet&&TABLET.includes(id)))return false;if(type==='p')return !p.state;
+function taskOk(G,i,id){const [,tag,type,ph]=T[id],p=G.players[i];if(ph>stage(G).gate||(!G.cfg.tablet&&TABLET.includes(id)))return false;if(type==='p')return !p.state;
 const o=open(G);if(type==='w'){const [l,r]=nb(G,i,G.t<G.swapUntil),k=id==='T05'?l:r,t=G.players[k];return !t.off&&!Object.keys(t.in).length&&!o.some(c=>c.to===k)}
-if(o.some(c=>c.tag===tag)||G.events.some(e=>e.tag===tag))return false;return G.events.length+o.filter(c=>EVT.has(c.tag)).length<G.tune.maxsh}
+if(o.some(c=>c.tag===tag)||G.events.some(e=>e.tag===tag))return false;return G.events.length+o.filter(c=>EVT.has(c.tag)).length<stage(G).maxsh}
 function makeTask(G,i,id,swap){const [text,tag,type]=T[id],others=G.players.map((_,j)=>j).filter(j=>j!==i&&!G.players[j].off),d={n:R(2,9),c:pick(COL),p:others.length?pick(others):(i+1)%G.n};if(id==='T05')d.n=R(2,5);
 const [l,r]=nb(G,i,swap);return {kind:'task',tid:id,tag,type,d,swap,to:type==='w'?(id==='T05'?l:r):null,text:text.replace('{n}',d.n).replace('{c}',d.c).replace('{p}',G.players[d.p].name)}}
 function makeQ(G,i,qid,mods,swap){return {kind:'q',qid,q:Q[qid](),mods,swap}}
 const KNOW=k=>+k.slice(1)>=25&&+k.slice(1)<=41;
-function draw(G,i){const p=G.players[i],ph=Math.min(3,phaseOf(G)),U=G.tune,swap=G.t<G.swapUntil;let c=null;p.card=null;if(p.off)return;
+function draw(G,i){const p=G.players[i],U=stage(G),swap=G.t<G.swapUntil;let c=null;p.card=null;if(p.off)return;
 if(p.state&&p.done-p.since>=2&&Math.random()<.45)c={kind:'release',tag:p.state,text:RELEASE[p.state]};
-if(!c&&(p.noise||(G.t>=U.chaos*.4&&Math.random()*100<U.task))){const id=drawFrom(G,'T',Object.keys(T),x=>taskOk(G,i,x)&&(!p.noise||['e','p'].includes(T[x][2])));if(id){c=makeTask(G,i,id,swap);p.noise=false}}
-if(!c){let count=0;if(G.t>=U.chaos*.4){const e=Math.min(2,BASEMODS[ph]*U.mods/100);count=Math.floor(e)+(Math.random()<e%1?1:0)}
+if(!c&&(p.noise||(warm(G)&&Math.random()*100<U.task))){const id=drawFrom(G,'T',Object.keys(T),x=>taskOk(G,i,x)&&(!p.noise||['e','p'].includes(T[x][2])));if(id){c=makeTask(G,i,id,swap);p.noise=false}}
+if(!c){let count=0;if(warm(G)){const e=U.mods;count=Math.floor(e)+(Math.random()<e%1?1:0)}
 const color=p.in.color!=null&&count;const know=Math.random()*100<U.know;const qid=color?drawFrom(G,'K',Object.keys(Q),x=>x==='K09'||x==='K15'):drawFrom(G,'K',Object.keys(Q),x=>KNOW(x)===know);c=makeQ(G,i,qid,[],swap);c.mods=chooseMods(G,i,c.q,count,swap)}
 c.uid=++G.seq;c.born=G.t;p.card=c}
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function score(G,ok){if(ok){G.score++;G.streak++;G.best=Math.max(G.best,G.streak);if(G.streak%5===0)G.score+=2}else{G.score=Math.max(0,G.score-1);G.streak=0;G.oops++}}
-const symNeed=(sym,tid)=>!!sym&&(tid==='T33'?sym.shape==='neliö':sym.animal==='lehmä');
+const symNeed=(sym,tid)=>!!sym&&(tid==='T33'?sym.shape==='neliö':sym.animal===(tid==='T37'?'koira':'lehmä'));
 const quote=t=>{const m=t.match(/”(.+?)”/);return m?m[1]:t};
 const EVS={haukku:'Hau!',taputus:'taputus','ylävitonen':'ylävitonen','hedelmä':'jokin hedelmä'};
 function shout(G,i,c){G.shouted[c.tag]=true;G.stats.shouts++;if(c.acked)return;G.events.push({tag:c.tag,by:i,s:EVS[c.tag]||quote(c.text),at:G.t});G.stats.maxsh=Math.max(G.stats.maxsh,G.events.length)}
 function doTask(G,i,c,a){const p=G.players[i];if(c.kind==='release'){if(p.state===c.tag){p.state=null;p.target=null}return null}
-if(c.type==='c'){const did=a.action==='tein',need=symNeed(G.sym,c.tid);if(did)shout(G,i,c);if(did!==need&&!G.hist.some(h=>symNeed(h.w.sym,c.tid)===did))return need?'Näytön kuvio vaati sanomaan lauseen, etkö katsonut!?':'Näytöllä ei ollut oikeaa kuviota. Piti painaa Jatka.';return null}
+if(c.type==='c'){const did=a.action==='tein',need=symNeed(G.sym,c.tid);if(did&&!G.events.some(e=>e.tag===c.tag))shout(G,i,c);if(did!==need&&!G.hist.some(h=>symNeed(h.w.sym,c.tid)===did))return need?'Keskinäytön kuvio vaati huutamaan, etkö katsonut!?':'Keskinäytöllä ei ollut oikeaa kuviota. Piti painaa Jatka.';return null}
 if(c.type==='p'){p.state=c.tag;p.since=p.done;p.target=c.tid==='T12'?c.d.p:null}
 else if(c.type==='w'){const o=G.players[c.to],k=c.tid==='T05'?'num':c.tid==='T06'?'color':'shown';if(!c.acked){o.in[k]=k==='color'?c.d.c:c.d.n;o.inBy[k]=i}o.had[k]=true}
 else shout(G,i,c);return null}
@@ -2568,7 +2578,7 @@ const EVB={'hedelmä':'sanoi ääneen hedelmän',haukku:'haukkui',taputus:'taput
 function blameText(G,i,id,w,card){const tag=M[id][1],P=G.players,[l,r]=nb(G,i,card.swap);
 if(EVT.has(tag)){const e=[...G.events].reverse().find(e=>e.tag===tag&&e.by!==i);if(!e)return null;return EVB[tag]?`${P[e.by].name} ${EVB[tag]} aikaisemmin, etkö huomioinut tätä!?`:`${P[e.by].name} oli huutanut ”${e.s}” aikaisemmin, etkö huomioinut tätä!?`}
 const k=WHISPER[id];if(k){const by=P[P[i].inBy[k]];return by&&P[i].in[k]!=null?(k==='shown'?`${by.name} näytti sinulle numeron ${P[i].in[k]}, etkö katsonut!?`:`${by.name} kuiskasi sinulle ”${k==='num'?'plus ':''}${P[i].in[k]}”, etkö kuunnellut!?`):null}
-if(id==='M35')return 'Näytön kuvio oli punainen, etkö katsonut!?';
+if(id==='M35')return 'Keskinäytön kuvio oli punainen, etkö katsonut!?';if(id==='M38')return 'Keskinäytöllä oli ympyrä, etkö katsonut!?';
 const j=id==='M03'?l:id==='M12'?r:id==='M09'?w.pt.indexOf(i):w.st.findIndex((x,j)=>x===tag&&j!==i);return j>=0?`${P[j].name} ${STB[tag]}, etkö huomannut!?`:null}
 /* Etsi huomiotta jäänyt ehto: vastaus olisi ollut oikein ilman sitä. */
 function explain(G,i,c,a,w){const s=expected(G,i,c,w),yes=s.why.filter(x=>x.yes).map(x=>x.id),ok=f=>!judge(c.q,expected(G,i,c,w,f),a);
@@ -2582,18 +2592,18 @@ if(err){const v=variants(G,i).slice(1).find(v=>!judge(q,expected(G,i,c,v.w),a));
 if(err){const h=G.hist.find(h=>!judge(q,expected(G,i,c,h.w),a));if(h){err=null;s=expected(G,i,c,h.w)}}
 if(err)blame=explain(G,i,c,a,w);score(G,!err);G.stats.cards++;if(err)G.stats.wrong++;G.stats.mods+=c.mods.length;G.stats.trueMods+=now.why.filter(x=>x.yes).length;
 if(!err)for(const x of s.why)if(x.yes){const tag=M[x.id][1],k=WHISPER[x.id];if(EVT.has(tag)){for(const e of G.events.filter(e=>e.tag===tag&&e.by!==i)){ack.push(G.players[e.by].name);G.acks++}G.events=G.events.filter(e=>e.tag!==tag||e.by===i);
-for(const j of used){const o=G.players[j].card;if(o&&o.tag===tag){o.acked=true;ack.push(G.players[j].name);G.acks++}}}
-if(k){delete p.in[k];for(const j of used){const o=G.players[j].card;if(o&&o.type==='w'&&o.to===i)o.acked=true}}}
+for(const j of used){const o=G.players[j].card;if(o&&o.tag===tag){o.acked=true;G.shouted[tag]=true;ack.push(G.players[j].name);G.acks++}}}
+if(k){delete p.in[k];for(const j of used){const o=G.players[j].card;if(o&&o.type==='w'&&o.to===i){o.acked=true;p.had[k]=true}}}}
 if(err)for(const x of now.why)if(x.yes&&WHISPER[x.id])delete p.in[WHISPER[x.id]]}
 if(err)G.mistakes.push({who:p.name,text:c.kind==='q'?c.q.text:c.text,mods:c.kind==='q'?c.mods.map(id=>M[id][3]):[],why:blame||err});
 p.fb={id:++G.fbSeq,ok:!err,s:err?err:ack.length?`Oikein! Kuittasit: ${ack.join(', ')}`:c.kind==='q'?'Oikein!':'Tehty',blame};p.done++;draw(G,i);return {ok:!err,err,blame,ack}}
-function setOff(G,i,off){const p=G.players[i];if(p.off===off)return;p.off=off;if(off){p.state=null;p.target=null;p.in={};p.card=null}else if(!G.finale)draw(G,i)}
-function tick(G,dt){if(G.over||G.finale)return;G.t+=dt;const U=G.tune,ph=phaseOf(G);
-if(ph>=4){startFinale(G);return}
+function setOff(G,i,off){const p=G.players[i];if(p.off===off)return;p.off=off;if(off){const c=p.card;if(c&&c.kind==='task'&&EVT.has(c.tag))G.shouted[c.tag]=true;if(c&&c.type==='w')G.players[c.to].had[c.tid==='T05'?'num':c.tid==='T06'?'color':'shown']=true;p.state=null;p.target=null;p.in={};p.card=null}else if(!G.finale)draw(G,i)}
+function tick(G,dt){if(G.over||G.finale)return;G.t+=dt;const U=stage(G),ph=phaseOf(G);
+if(ph>=3){startFinale(G);return}
 if(G.sym&&G.t>=G.symAt){G.sym=symbol();G.symAt=G.t+U.sym*(.85+Math.random()*.3)}
 if(ph>=1&&!G.noised){G.noised=true;G.players.forEach(p=>p.noise=true)}
-if(U.swap&&ph>=1&&G.t>=G.eventAt){G.swapUntil=G.t+10;G.eventAt=G.t+10+U.swap*(ph===3?.7:1)}
-if(G.t-G.histAt>=.4){G.histAt=G.t;G.hist.push({t:G.t,w:world(G)})}G.hist=G.hist.filter(h=>G.t-h.t<=(G.cfg.grace||3))}
+if(U.swap&&ph>=1&&G.t>=G.eventAt){G.swapUntil=G.t+10;G.eventAt=G.t+10+U.swap}
+if(G.t-G.histAt>=.4){G.histAt=G.t;G.hist.push({t:G.t,w:world(G)})}G.hist=G.hist.filter(h=>G.t-h.t<=(G.cfg.grace||5))}
 /* loppurutistus: ehto riippuu vain sormista, ei asennoista */
 const FM=[['Jos joku näyttää nollaa, lisää 3',f=>f.includes(0),3],['Jos vähintään kaksi näyttää samaa määrää, vähennä 2',f=>new Set(f).size<f.length,-2],['Jos joku näyttää viittä, lisää 5',f=>f.includes(5),5],['Jos kukaan ei näytä ykköstä, lisää 1',f=>!f.includes(1),1]];
 function startFinale(G){G.t=Math.max(G.t,G.tune.len-15);const act=G.players.map((_,i)=>i).filter(i=>!G.players[i].off),k=act.length?R(0,act.length-1):0;G.players.forEach(p=>{p.state=null;p.card=null});
@@ -2601,7 +2611,7 @@ G.finale={kind:Math.random()<.65?'fingers':'order',fingers:G.players.map(()=>nul
 const finaleSum=f=>{const v=f.fingers.filter(x=>x!=null),m=FM[f.mod];return v.reduce((a,b)=>a+b,0)+(m[1](v)?m[2]:0)};
 function finaleAnswer(G,v){const f=G.finale;if(G.over)return;const ok=f.kind==='fingers'?v===finaleSum(f):v===true;f.ok=ok;
 if(ok)G.score+=3;else{score(G,false);G.mistakes.push({who:'Kaikki',text:'Loppurutistus',mods:f.kind==='fingers'?[FM[f.mod][0]]:[],why:f.kind==='fingers'?`Oikea summa oli ${finaleSum(f)}.`:'Järjestys meni sekaisin.'})}G.over=true;return ok}
-return {Q,T,M,FM,SAYS,EVT,LEVELS,PHASES,SLIDERS,PRESETS,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
+return {Q,T,M,FM,SAYS,SAYOF,EVT,PHASES,SLIDERS,DEFAULT,STAGE,stage,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
 </script>
@@ -2697,46 +2707,46 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('jk-'+k))??d}catch
 const HOLD={'nyrkki':'Pidä nyrkki ilmassa','käsi-päässä':'Pidä käsi pään päällä','seisoo':'Pysy seisomassa','osoittaa':'Osoita yhä: ','sormi-nenällä':'Pidä sormi nenällä','hymy':'Hymyile yhä leveästi'};
 const modText=m=>esc(E.M[m]?E.M[m][3]:'');
 /* yhden kortin näkymä; piirretään uudelleen vain kun kortti vaihtuu tai pelaaja koskee siihen */
-function CardUI(el){let key=null,inp,o,sayOpen=false;
+function CardUI(el){let key=null,inp,o;
 const send=a=>{a.says=inp.says.slice();o.send(a)};
 function paint(){const c=o.card,q=c.q,task=c.kind!=='q';let b='',f='';
 if(task){b=`<div class="qt">${esc(c.text)}</div>`;f=`<button class="pri" data-did>${c.type==='c'?'Sanoin':c.type==='e'?'Tein sen kovaan ääneen':'Tein'}</button>${c.type==='c'?'<button data-jat>Jatka</button>':''}`}
 else{b=`<div class="qt">${esc(q.text)}</div>`;if(q.pic)b+=`<div class="pic">${esc(q.pic)}</div>`;if(q.word)b+=`<div class="pic" style="color:${CSSC[q.word[1]]||''}">${esc(q.word[0])}</div>`;
-b+=c.mods.map(m=>`<div class="mod">${modText(m)}</div>`).join('');if(c.mods.length>1)b+='<div class="dim c">Noudata ehtoja ylhäältä alas.</div>';
+b+=c.mods.map(m=>{const x=E.SAYOF[m];if(!x)return `<div class="mod">${modText(m)}</div>`;const on=inp.says.includes(x);return `<button class="mod say ${on?'on':''}" data-m="${esc(m)}" aria-pressed="${on}">${modText(m)}<small>${on?'Sanottu':'Napauta, kun sanot'}</small></button>`}).join('');if(c.mods.length>1)b+='<div class="dim c">Noudata ehtoja ylhäältä alas.</div>';
 let ok=true,z='';
 if(q.type==='luku')z=`<div class="num" aria-live="polite">${(inp.neg?'−':'')+inp.digits||'?'}</div><div class="grid keys">${[1,2,3,4,5,6,7,8,9,'±',0,'⌫'].map(k=>`<button data-k="${k}" ${k==='⌫'?'aria-label="Poista"':k==='±'?'aria-label="Miinus"':''}>${k}</button>`).join('')}</div>`;
 else if(q.type==='valinta')z=`<div class="opts">${q.opts.map((t,j)=>`<button data-o="${j}" class="${inp.opt===j?'sel':''}">${esc(t)}${inp.opt===j&&inp.count>1?' (kahdesti)':''}</button>`).join('')}</div>`;
 else if(['balls','animals','order','max'].includes(q.kind)){z=`<div class="grid">${q.items.map((it,j)=>{const on=inp.sel.includes(q.kind==='order'?it:j);return `<button data-i="${j}" class="${on?'sel':''}" aria-pressed="${on}">${q.kind==='balls'?`<span class="ball" style="background:${CSSC[{r:'punainen',b:'sininen',g:'vihreä'}[it]]}"></span>`:esc(it)}</button>`}).join('')}</div>`;ok=q.kind!=='max'}
 else if(q.kind==='knock')z=`<button data-bell style="font-size:1.875rem;min-height:6.875rem">Pim pom! ${inp.count}</button>`;
 else{z=`<div class="swipe">${svg('0 0 60 60',FACE[0][2])}</div><div class="grid dirs" style="grid-template-columns:1fr 1fr">${['ylös','alas','vasemmalle','oikealle'].map(d=>`<button data-d="${d}" style="font-size:1rem;min-height:2.875rem">${d}</button>`).join('')}</div>`;ok=false}
-b+=sayOpen?`<div class="dim c">Mitä sanoit ääneen?</div><div class="says">${E.SAYS.map((s,j)=>`<button data-s="${j}" class="${inp.says.includes(s)?'sel':''}" aria-pressed="${inp.says.includes(s)}">${s}</button>`).join('')}</div>`:z;
-f=(ok&&!sayOpen?'<button class="pri" data-ok>Vastaa</button>':'')+`<div class="row"><button data-say class="${inp.says.length?'sel':''}">${sayOpen?'Sulje lista':inp.says.length?'Sanoin: '+esc(inp.says.join(', ')):'Sanoin…'}</button><button data-a="jatka" class="fix">Jatka</button><button data-a="ohita" class="fix">Ohita</button></div>`}
+b+=z;
+f=(ok?'<button class="pri" data-ok>Vastaa</button>':'')+`<div class="row"><button data-a="jatka">Jatka</button><button data-a="ohita">Ohita</button></div>`}
 el.className='card play'+(task?' task':'');el.innerHTML=`<div class="body"><span class="kind">${c.kind==='release'?'Vapautus':task?'Tehtävä':'Kysymys'}</span>${c.swap?'<div class="mod swap">Tässä kortissa vasen on oikea!</div>':''}${b}</div><div class="foot">${f}</div>`;
 const on=(s,fn)=>el.querySelectorAll(s).forEach(x=>x.onclick=()=>fn(x));
 on('[data-did]',()=>send({action:'tein'}));on('[data-jat]',()=>send({action:'jatka'}));if(task)return;
 on('[data-k]',x=>{const k=x.dataset.k;if(k==='⌫')inp.digits=inp.digits.slice(0,-1);else if(k==='±')inp.neg=!inp.neg;else if(inp.digits.length<3)inp.digits+=k;paint()});
 on('[data-o]',x=>{const j=+x.dataset.o;inp.count=inp.opt===j?inp.count+1:1;inp.opt=j;if(inp.count>2)inp.count=1;paint()});
 on('[data-i]',x=>{const j=+x.dataset.i;if(q.kind==='max')return send({action:'answer',value:q.items[j]});const v=q.kind==='order'?q.items[j]:j,k=inp.sel.indexOf(v);k<0?inp.sel.push(v):inp.sel.splice(k,1);paint()});
-on('[data-bell]',()=>{inp.count++;paint()});on('[data-d]',x=>send({action:'answer',value:x.dataset.d}));on('[data-say]',()=>{sayOpen=!sayOpen;paint()});
-on('[data-s]',x=>{const s=E.SAYS[+x.dataset.s],k=inp.says.indexOf(s);k<0?inp.says.push(s):inp.says.splice(k,1);sayOpen=false;paint()});on('[data-a]',x=>send({action:x.dataset.a}));
+on('[data-bell]',()=>{inp.count++;paint()});on('[data-d]',x=>send({action:'answer',value:x.dataset.d}));
+on('[data-m]',x=>{const t=E.SAYOF[x.dataset.m],k=inp.says.indexOf(t);k<0?inp.says.push(t):inp.says.splice(k,1);paint()});on('[data-a]',x=>send({action:x.dataset.a}));
 on('[data-ok]',()=>{if(q.type==='luku'){if(inp.digits)send({action:'answer',value:(inp.neg?-1:1)*+inp.digits})}else if(q.type==='valinta'){if(inp.opt!=null)send({action:'answer',value:inp.opt,double:inp.count>1})}else send({action:'answer',value:q.kind==='knock'?inp.count:inp.sel.slice()})});
 const pad=el.querySelector('.swipe');if(pad){let s=null;pad.onpointerdown=e=>{s=[e.clientX,e.clientY];try{pad.setPointerCapture(e.pointerId)}catch(_){}};pad.onpointerup=e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1];s=null;if(Math.hypot(x,y)>30)send({action:'answer',value:Math.abs(y)>Math.abs(x)?(y<0?'ylös':'alas'):x<0?'vasemmalle':'oikealle'})}}}
-return {show(opts){o=opts;const k=o.who+'|'+o.card.uid;if(k===key)return;key=k;inp={says:[],sel:[],digits:'',neg:false,opt:null,count:0};sayOpen=false;paint()},reset(){key=null}}}
+return {show(opts){o=opts;const k=o.who+'|'+o.card.uid;if(k===key)return;key=k;inp={says:[],sel:[],digits:'',neg:false,opt:null,count:0};paint()},reset(){key=null}}}
 function FinaleUI(el){let key,digits='';const ui={reset(){key=null},show(f,names,me,mine,act){const k=JSON.stringify([f,me,mine,digits]);if(k===key)return;key=k;let b,ft='';
 if(f.kind==='order')b=`<div class="qt">Painakaa vuorotellen myötäpäivään. Aloittaja on ${esc(names[f.order[0]])}.</div><div class="dim c">Painettu ${f.tapped.length} / ${f.order.length}</div>`,ft=f.order.includes(me)?`<button class="pri" data-t ${f.tapped.includes(me)?'disabled':''} style="min-height:7.5rem;font-size:1.75rem">${f.tapped.includes(me)?'Hyvä!':'Minun vuoro!'}</button>`:'';
 else if(!f.shown)b=`<div class="qt">Kädet vapaiksi! Montako sormea nostat?</div><div class="grid">${[0,1,2,3,4,5].map(n=>`<button data-f="${n}" class="${mine===n?'sel':''}">${n}</button>`).join('')}</div><div class="dim c">Odotetaan, että kaikki valitsevat. Älä paljasta vielä.</div>`;
 else b=`<div class="qt">Nyt sormet ylös! Laskekaa summa yhdessä.</div><div class="mod">${E.FM[f.mod]?E.FM[f.mod][0]:''}</div><div class="num">${digits||'?'}</div><div class="grid keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="⌫" aria-label="Poista">⌫</button><button data-k="0">0</button><span></span></div>`,ft='<button class="pri" data-ok>Tämä on summa</button><div class="dim c">Ensimmäinen vastaus ratkaisee.</div>';
 el.className='card play';el.innerHTML=`<div class="body"><span class="kind">Loppurutistus, kaikki yhdessä</span>${b}</div><div class="foot">${ft}</div>`;
 const on=(s,fn)=>el.querySelectorAll(s).forEach(x=>x.onclick=()=>fn(x));on('[data-t]',()=>act({k:'tap'}));on('[data-f]',x=>act({k:'finger',n:+x.dataset.f}));on('[data-k]',x=>{const n=x.dataset.k;digits=n==='⌫'?digits.slice(0,-1):(digits+n).slice(0,2);ui.show(f,names,me,mine,act)});on('[data-ok]',()=>{if(digits){act({k:'sum',v:+digits})}})}};return ui}
-function tuneUI(el,cfg,changed){const draw=op=>{el.innerHTML=`<h2>Vaikeustaso</h2><div class="row gap">${[1,2,3].map(l=>`<button data-l="${l}" class="${cfg.level===l&&E.encodeTune(cfg.tune)===E.encodeTune(E.PRESETS[l])?'sel':''}" style="padding:.5rem .25rem">${E.LEVELS[l]}</button>`).join('')}</div><details ${op?'open':''}><summary>Hienosäätö</summary>${E.SLIDERS.map(([k,n,a,b,s,u])=>`<label class="s">${n}: <b data-v="${k}">${cfg.tune[k]} ${u}</b><input type="range" data-r="${k}" min="${a}" max="${b}" step="${s}" value="${cfg.tune[k]}"></label>`).join('')}<label class="s">Asetuskoodi<input type="text" data-code value="${E.encodeTune(cfg.tune)}"></label><div class="row gap"><button data-copy>Kopioi</button><button data-use>Käytä koodia</button></div><div data-msg class="dim" aria-live="polite"></div></details>`;
+function tuneUI(el,cfg,changed){const draw=op=>{el.innerHTML=`<h2>Kaaos</h2><div class="dim" data-plan></div><button data-def class="full gap">Palauta vakioasetukset</button><details ${op?'open':''}><summary>Hienosäätö</summary>${E.SLIDERS.map(([k,n,a,b,s,u])=>`<label class="s">${n}: <b data-v="${k}">${cfg.tune[k]} ${u}</b><input type="range" data-r="${k}" min="${a}" max="${b}" step="${s}" value="${cfg.tune[k]}"></label>`).join('')}<label class="s">Asetuskoodi<input type="text" data-code value="${E.encodeTune(cfg.tune)}"></label><div class="row gap"><button data-copy>Kopioi</button><button data-use>Käytä koodia</button></div><div data-msg class="dim" aria-live="polite"></div></details>`;
 const q=s=>el.querySelector(s),code=q('[data-code]'),msg=t=>q('[data-msg]').textContent=t;
-el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{cfg.level=+b.dataset.l;Object.assign(cfg.tune,E.PRESETS[cfg.level]);changed();draw(q('details').open)});
-el.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{const k=r.dataset.r;cfg.tune[k]=+r.value;q(`[data-v="${k}"]`).textContent=r.value+' '+E.SLIDERS.find(x=>x[0]===k)[5];code.value=E.encodeTune(cfg.tune);el.querySelectorAll('[data-l]').forEach(b=>b.classList.remove('sel'));changed()});
+const plan=()=>{const a=E.starts(cfg.tune).map(E.fmt);q('[data-plan]').textContent=`Rento ${a[0]}–${a[1]}, kaaos ${a[1]}–${a[2]}, superkaaos ${a[2]}–${a[3]}, loppurutistus.`};plan();q('[data-def]').onclick=()=>{Object.assign(cfg.tune,E.DEFAULT);changed();draw(q('details').open)};
+el.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{const k=r.dataset.r;cfg.tune[k]=+r.value;q(`[data-v="${k}"]`).textContent=r.value+' '+E.SLIDERS.find(x=>x[0]===k)[5];code.value=E.encodeTune(cfg.tune);plan();changed()});
 q('[data-copy]').onclick=()=>{code.select();(navigator.clipboard?navigator.clipboard.writeText(code.value):Promise.reject()).then(()=>msg('Kopioitu.'),()=>msg('Kopioi koodi kentästä käsin.'))};q('[data-use]').onclick=()=>{const t=E.decodeTune(code.value);if(!t)return msg('Koodi ei kelpaa.');Object.assign(cfg.tune,t);changed();draw(true)}};draw(false)}
 (()=>{
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 const pid=load('pid',null)||rid(12);save('pid',pid);
-const cfg=Object.assign({db:DEFAULT_DB,level:2},load('cfg',{}));if(DEFAULT_DB)cfg.db=DEFAULT_DB;cfg.tune=E.tuneFrom(cfg.tune||E.PRESETS[cfg.level]);const keep=()=>save('cfg',cfg);
+const cfg=Object.assign({db:DEFAULT_DB},load('cfg',{}));/* v3: vanhojen versioiden säädöt eivät kelpaa */if(cfg.v!==3){cfg.v=3;delete cfg.tune;delete cfg.level}if(DEFAULT_DB)cfg.db=DEFAULT_DB;cfg.tune=E.tuneFrom(cfg.tune);const keep=()=>save('cfg',cfg);
 const online=(ok,m)=>{let e=$('#net');if(ok){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='net';e.className='banner';e.style.fontSize='1.0625rem';$('#layer').append(e)}e.textContent=m||'Yhteys katkesi, yritetään uudelleen…'};
 /* ---------- Firebase Realtime Database: REST + tapahtumavirta ---------- */
 function Net(db){const url=p=>db+'/'+p+'.json',es=[];let closed=false;
@@ -2757,7 +2767,7 @@ const LOGO='<h1 class="logo">joulukaaos!</h1>';
 const picker=(sel)=>`<div class="avs">${FACE.map((f,i)=>`<button data-av="${i}" class="${i===sel?'sel':''}" aria-label="${f[0]}">${avatar(i)}</button>`).join('')}</div>`;
 const bindPick=(root,cb)=>root.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('sel',x===b));cb(+b.dataset.av)});
 /* ---------- aloitus ---------- */
-async function boot(){stop();const j=!DEMO&&parseJoin(location.hash),old=load('host',null),fresh=old&&Date.now()-old.at<20*60e3;
+async function boot(){stop();const j=!DEMO&&parseJoin(location.hash),old=load('host',null),fresh=old&&old.v===3&&Date.now()-old.at<20*60e3;
 if(j&&!(fresh&&old.room===j.room))return joinForm(j);if(fresh)return host(old);if(DEMO)return local();
 const db=cleanDb(cfg.db);if(!db)return setupDb();openRoom(db)}
 async function openRoom(db){screen('wait',LOGO+'<p class="c">Avataan Peliaulaa…</p>');const room=rid(6);try{await Net(db).req('PUT',`rooms/${room}/ping/test`,1)}catch(e){return setupDb(/^40[13]$/.test(e.message)?'Peli on lukittu. Avaa se Firebasen Data-välilehdeltä: auki = true.':'Tietokantaan ei saatu yhteyttä ('+e.message+'). Tarkista verkko ja osoite.')}const prev=load('room',null);if(prev&&prev.db===db)Net(db).req('DELETE','rooms/'+prev.room).catch(()=>{});save('room',{db,room});host({db,room,roster:[],status:'lobby',G:null,paused:false,gone:[]})}
@@ -2779,7 +2789,7 @@ H.act=(m,from=cur)=>{handle(from,m);H.publish()};
 if(net){net.stream(base+'/join',t=>{for(const [id,j] of Object.entries(t||{}))if(j)H.seat(id,j.name,j.av,j.n);H.publish()});
 net.stream(base+'/in',t=>{for(const [k,m] of Object.entries(t||{}).sort()){if(!m||H.done[k])continue;H.done[k]=1;try{handle(m.pid,JSON.parse(m.d))}catch(e){console.warn(e)}net.req('DELETE',base+'/in/'+k).catch(()=>{})}H.publish()});
 net.stream(base+'/ping',t=>{for(const [id,v] of Object.entries(t||{})){const s=H.ping[id];if(!s||s.v!==v)H.ping[id]={v,at:Date.now()}}})}
-H.begin=()=>{if(H.roster.length<3)return;H.G=E.create({names:H.roster.map(r=>r.name),level:cfg.level,tune:{...cfg.tune},tablet:!!H.local||!H.roster.some(r=>r.pid===pid),grace:3},H.decks);H.status='play';H.paused=false;H.summary=null;reveal=0;H.roster.forEach(r=>H.ping[r.pid]={v:H.ping[r.pid]?.v,at:Date.now()});H.publish()};
+H.begin=()=>{if(H.roster.length<3)return;H.G=E.create({names:H.roster.map(r=>r.name),tune:{...cfg.tune},tablet:!!H.local||!H.roster.some(r=>r.pid===pid),grace:5},H.decks);H.status='play';H.paused=false;H.summary=null;reveal=0;H.roster.forEach(r=>H.ping[r.pid]={v:H.ping[r.pid]?.v,at:Date.now()});H.publish()};
 H.lobby=()=>{H.G=null;H.status='lobby';H.publish()};
 every(250,()=>{const now=Date.now(),dt=Math.min(1.5,(now-lastT)/1000);lastT=now;const G=H.G;if(G&&H.status==='play'&&!H.paused){
 if(net)H.roster.forEach((r,i)=>{if(r.pid!==pid)E.setOff(G,i,now-(H.ping[r.pid]?.at??now)>25000)});
@@ -2788,7 +2798,7 @@ else if(f.kind==='fingers'&&!f.shown&&act.every(i=>f.fingers[i]!=null)){reveal=r
 else if(f.kind==='order'){const k=f.order[f.tapped.length];if(k!=null&&G.players[k].off){f.order=f.order.filter(i=>i!==k);if(f.tapped.length===f.order.length)E.finaleAnswer(G,true)}}}
 if(G.over){H.status='over';const rec=load('rec',{}),key=E.encodeTune(G.tune),o=rec[key]??0;if(G.score>o){rec[key]=G.score;save('rec',rec)}save('decks',H.decks);
 const right=G.stats.cards-G.stats.wrong,pct=scalePct(100*right/Math.max(1,G.stats.cards+G.events.length));H.summary={pct,wish:wishFor(pct),score:G.score,best:G.best,cards:G.stats.cards,n:G.mistakes.length,sh:G.stats.shouts,left:G.events.map(e=>[G.players[e.by].name,e.s]),rec:G.score>o?'Uusi ennätys näillä asetuksilla!':'Ennätys näillä asetuksilla: '+o,fun:G.mistakes.map(m=>[m.mods.length*2+/etkö/.test(m.why)*3+Math.random(),m]).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1])}}}
-if(now-savedAt>2000){savedAt=now;const {publish,act,begin,lobby,seat,done,ping,...rest}=H;if(!H.local)save('host',{...rest,at:now})}H.publish()});
+if(now-savedAt>2000){savedAt=now;const {publish,act,begin,lobby,seat,done,ping,...rest}=H;if(!H.local)save('host',{...rest,v:3,at:now})}H.publish()});
 if(net)every(5000,wake);H.publish()}
 function viewOf(){const G=H.G,o={status:H.status,screen:!H.roster.some(r=>r.pid===pid)&&!H.local,roster:H.roster.map(r=>({pid:r.pid,name:r.name,av:r.av}))};if(H.status==='lobby'||!G)return o;if(H.status==='over')return {...o,summary:H.summary};const f=G.finale;
 return {...o,paused:H.paused,t:Math.floor(Math.min(G.t,G.tune.len)),len:G.tune.len,ph:E.phaseOf(G),score:G.score,streak:G.streak,oops:G.oops,air:G.events.length,sym:f?null:G.sym,swap:!f&&G.t<G.swapUntil,
@@ -2826,13 +2836,13 @@ x('#x4',async e=>{const b=e.currentTarget,room=H.room,db=H.db;b.disabled=true;st
 function sheet(html){const d=document.createElement('div');d.className='moka';d.style.cssText='background:#0a2a23e6;overflow:auto';d.innerHTML=`<div class="card" style="width:100%;text-align:left">${html}<button class="pri gap" data-close>Valmis</button></div>`;d.id='sheet';document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.remove();return d}
 function seatForm(name,av,cb){const L=sheet(`<h2>Pelaaja</h2><label class="s">Nimi<input type="text" id="sn" maxlength="12" value="${esc(name)}"></label>${picker(av)}`);bindPick(L,v=>av=v);const inp=L.querySelector('#sn');L.querySelector('[data-close]').onclick=()=>{const v=inp.value.trim();if(!v){inp.focus();inp.placeholder='Kirjoita nimi';return}L.remove();pick=null;cb(v,av);H.publish()}}
 function over(){if(shell==='over')return;const s=V.summary;waited={};seen=null;seenFb={};mineF={};phaseSeen=0;$('#layer').querySelectorAll(':not(#net)').forEach(x=>x.remove());FX.phase(V.summary.pct>=96?0:V.summary.pct>=90?1:3);
-screen('over',`${LOGO}<div class="card c vic">${victorySvg(s.pct)}<h2>${esc(s.wish.t)}</h2><p class="wish">${esc(s.wish.s)}</p><div class="pct" role="img" aria-label="Onnistuminen ${s.pct} prosenttia"><i style="width:${Math.max(3,(s.pct-80)*5)}%"></i></div><div class="duo"><div><b>${s.pct} %</b>joulua jäljellä</div><div><b>${s.score}</b>pistettä</div></div><div>${esc(s.rec)}</div><div class="dim">Pisin putki ${s.best}, kysymyksiä ${s.cards}, huutoja ${s.sh}, mokia ${s.n}. <span class="hint">Asteikko on 80–100 %, ja kuittaamatta jääneet huudot laskevat tulosta.</span></div></div><button class="pri" id="ag">Pelaa samalla järjestyksellä</button><div class="row gap"><button id="mk">Hauskimmat mokat</button>${H?'<button id="lo">Peliaulaan</button>':''}</div>`);$('#mk').onclick=()=>sheet(`<h2>Hauskimmat mokat</h2>${s.fun.length?s.fun.map(m=>`<div class="mist"><b>${esc(m.who)}: ${esc(m.text)}</b>${m.mods.map(x=>`<div class="dim">${esc(x)}</div>`).join('')}<div>${esc(m.why)}</div></div>`).join(''):'<p>Ei yhtään mokaa. Epäilyttävää.</p>'}${s.left.length?`<div class="mist"><b>Kuittaamatta jäi</b>${s.left.map(x=>`<div>${esc(x[0])}: ”${esc(x[1])}”</div>`).join('')}</div>`:''}`);if(s.pct<98)FX.big();$('#ag').onclick=()=>act({k:'again'});if(H)$('#lo').onclick=H.lobby}
+screen('over',`${LOGO}<div class="card c vic">${victorySvg(s.pct)}<div class="team"><span>Tiimin yhteispisteet</span><b>${s.score}</b></div><h2>${esc(s.wish.t)}</h2><p class="wish">${esc(s.wish.s)}</p><div class="pct" role="img" aria-label="Joulua jäljellä ${s.pct} prosenttia"><i style="width:${Math.max(3,(s.pct-80)*5)}%"></i></div><div class="dim">${s.pct} % joulua jäljellä</div><div>${esc(s.rec)}</div><div class="dim">Pisin putki ${s.best}, kysymyksiä ${s.cards}, huutoja ${s.sh}, mokia ${s.n}. <span class="hint">Asteikko on 80–100 %, ja kuittaamatta jääneet huudot laskevat tulosta.</span></div></div><button class="pri" id="ag">Pelaa samalla järjestyksellä</button><div class="row gap"><button id="mk">Hauskimmat mokat</button>${H?'<button id="lo">Peliaulaan</button>':''}</div>`);$('#mk').onclick=()=>sheet(`<h2>Hauskimmat mokat</h2>${s.fun.length?s.fun.map(m=>`<div class="mist"><b>${esc(m.who)}: ${esc(m.text)}</b>${m.mods.map(x=>`<div class="dim">${esc(x)}</div>`).join('')}<div>${esc(m.why)}</div></div>`).join(''):'<p>Ei yhtään mokaa. Epäilyttävää.</p>'}${s.left.length?`<div class="mist"><b>Kuittaamatta jäi</b>${s.left.map(x=>`<div>${esc(x[0])}: ”${esc(x[1])}”</div>`).join('')}</div>`:''}`);if(s.pct<98)FX.big();$('#ag').onclick=()=>act({k:'again'});if(H)$('#lo').onclick=H.lobby}
 function play(me,now,dt){const scr=!!(H&&V.screen),R=V.roster,n=R.length,mode=scr?'screen':'play';
 if(me<0&&!scr){if(shell!=='late')screen('late',LOGO+'<div class="card c">Peli on jo käynnissä. Pääset mukaan seuraavaan peliin.</div>');return}
 if(shell!==mode){const sh=$('#sheet');if(sh)sh.remove();screen(mode,`<div class="top"><div><b id="clk"></b><div class="head" id="ph"></div></div><div class="c"><b id="sc"></b><div class="dim" id="st"></div></div><button id="pz">Tauko</button></div>${H&&H.local?'<div class="tabs" id="tabs"></div>':''}${scr?'<div class="big" id="mid"></div>':'<div id="info"></div><section id="card" class="card play"></section>'}`,scr);$('#pz').onclick=()=>act({k:'pause',v:true});if(!scr){card=CardUI($('#card'));fin=FinaleUI($('#card'))}}
 const T=(s,v)=>{const e=$(s);if(e&&e.textContent!==v)e.textContent=v},W=(e,h)=>{if(e&&e._h!==h){e.innerHTML=e._h=h;return true}};
 T('#clk',E.fmt(Math.max(0,V.len-V.t)));T('#ph',E.PHASES[V.ph]);T('#sc',V.score+' p');T('#st',V.streak>1?'putki '+V.streak:'');
-if(V.ph!==phaseSeen){if(V.ph>phaseSeen&&seen!==null)FX.big();phaseSeen=V.ph}FX.phase(V.ph);
+if(V.ph!==phaseSeen){if(V.ph>phaseSeen&&seen!==null){FX.big();const b=document.createElement('div');b.className='banner stage';b.textContent=E.PHASES[V.ph]+(V.ph<3?' alkaa!':'!');$('#layer').append(b);setTimeout(()=>b.remove(),2300)}phaseSeen=V.ph}FX.phase([0,2,3,4][V.ph]);
 const layer=$('#layer');let pz=$('#pause');if(V.paused&&!pz){pz=document.createElement('div');pz.id='pause';pz.className='over';pz.innerHTML=`${LOGO}<h2>Tauko</h2><p>Kello seisoo. Huudot pysyvät voimassa.</p><button class="pri" id="rs">Jatka peliä</button>${H?'<button id="qt">Lopeta ja palaa aulaan</button>':''}`;layer.append(pz);$('#rs').onclick=()=>act({k:'pause',v:false});if(H)$('#qt').onclick=H.lobby}else if(!V.paused&&pz)pz.remove();
 const P=V.players[me],moka=P&&P.fb&&!P.fb.ok;
 if(seen===null){seen=V.oops;V.players.forEach((p,i)=>{if(p.fb&&!(H&&H.local))seenFb[i]=p.fb.id})}
