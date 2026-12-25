@@ -1,11 +1,11 @@
 # joulukaaos! – projektin tiivistelmä
 
 Tämä tiedosto korvaa aiemman keskustelun. Lue tämä ensin, älä vanhoja viestejä. Päivitä tätä, kun päätökset muuttuvat.
-Tila: 24.12.2026. Käyttäjä kirjoittaa suomeksi ja puhelimella, joten vastaa suomeksi ja lyhyesti.
+Tila: 25.12.2026. Käyttäjä kirjoittaa suomeksi ja puhelimella, joten vastaa suomeksi ja lyhyesti.
 
 ## Mikä peli on
 
-Suomenkielinen perhepeli 3–6 pelaajalle. Pelaajat istuvat ringissä, ja jokaisella on oma puhelin (Android tai iPhone). Peli kestää 5 minuuttia ja on yhteistyöpeli: pisteet ovat yhteiset. Puhelin antaa helppoja kysymyksiä ja tehtäviä. Ehdot (modifikaattorit) muuttavat oikeaa vastausta sen mukaan, mitä muut tekevät ja huutavat.
+Suomenkielinen perhepeli 3–6 pelaajalle. Pelaajat istuvat ringissä, ja jokaisella on oma puhelin (Android tai iPhone). Peli kestää vakiona 3 minuuttia ja on yhteistyöpeli: pisteet ovat yhteiset. Puhelin antaa helppoja kysymyksiä ja tehtäviä. Ehdot (modifikaattorit) muuttavat oikeaa vastausta sen mukaan, mitä muut tekevät ja huutavat.
 
 - Peli: https://aoikeudet-01.github.io/joulukaaos/ (GitHub Pages, haara `main`, kansio `/`)
 - Tietokanta: Firebase Realtime Database, osoite tiedostossa `build.py`
@@ -24,7 +24,7 @@ Suomenkielinen perhepeli 3–6 pelaajalle. Pelaajat istuvat ringissä, ja jokais
 
 ## Säännöt
 
-- **Vaiheet:** rento 0–1 min, kaaos 1–3 min, superkaaos 3 min–4.45 ja loppurutistus viimeiset 15 s. Voimakkuudet ovat taulukossa `STAGE`.
+- **Vaiheet, vakio ”Helppo”:** 60 + 60 + 60 s (rento, kaaos, superkaaos) ja enintään 1 ehto kortissa. Loppurutistus on superkaaoksen viimeiset 15 s. Asetuksissa on myös ”Täysi kaaos”: 5 min (60 + 120 + 120 s) ja enintään 2 ehtoa, sekä säätimet. Voimakkuudet ovat taulukossa `STAGE`, vakiot `DEFAULT` ja `FULL`.
 - **Huudot:** monta voi olla voimassa yhtä aikaa (enintään 3, 6 tai 10 vaiheen mukaan). Huuto on voimassa, kunnes joku toinen vastaa siihen oikein. Moka ei kuittaa sitä. Kuitattua huutoa ei kysytä ennen kuin se huudetaan uudestaan, ja samaa huutoa kysytään kerrallaan vain yhdeltä.
 - **Huutotehtävä** avautuu koko ruudun ikkunana. Peli jatkuu vasta, kun pelaaja napauttaa huutaneensa. Nappi on lukossa ensimmäiset 0,9 s vahinkojen varalta.
 - **Ehto, joka pyytää sanomaan jotain:** pelaaja sanoo lauseen, napauttaa keltaista ehtoa ja painaa sitten Jatka tai Vastaa. Erillistä Sanoin-nappia ei ole.
@@ -34,12 +34,14 @@ Suomenkielinen perhepeli 3–6 pelaajalle. Pelaajat istuvat ringissä, ja jokais
 - **Reiluus:** oikeaksi hyväksytään myös vastaus, joka oli oikein viimeisten 5 sekunnin aikana tai jos toinen on jo tehnyt tehtävänsä mutta ei ole vielä painanut nappia.
 - **Pisteet:** oikein +1, joka viides peräkkäinen +2 lisää, moka −1, loppurutistus +3.
 - **Loppunäyttö:** tiimin yhteispisteet isoina, toivotus ja siluettikuva. Prosenttiasteikko on 80–100: raakatulos 50–100 % venytetään siihen, ja kuittaamatta jääneet huudot laskevat sitä. 100 % on tyyni jouluyö, 80 % maailmanloppu.
+- **Loppuruudun lukko:** ruutu pysyy vähintään 10 s (`HOLD_MS`). Napit laskevat aikaa, ja isäntä hylkää liian aikaiset pyynnöt.
+- **Historia:** jokainen laite tallentaa enintään 50 viimeistä tulosta ja vaikeustason asetuskoodina. Se näkyy Peliaulan asetuksissa, ja sieltä säädöt saa uudelleen käyttöön.
 - Pelaaja, jonka yhteys katkeaa 25 sekunniksi, on tauolla ja voi palata.
 
 ## Rakenne
 
 - `src/engine.js`: säännöt ilman käyttöliittymää. `Q` kysymykset (K01–), `T` tehtävät, `M` ehdot, `STAGE`, `SLIDERS`, `FM` loppurutistuksen ehdot
-- `src/cards.js`: kortit, loppurutistus ja säätimet. Asetuskoodi alkaa JK3-
+- `src/cards.js`: kortit, loppurutistus ja säätimet. Asetuskoodi alkaa JK4- (JK3 kelpaa yhä). `History` on pelihistoria
 - `src/game.js`: Peliaula, verkko, näkymät ja automaattinen mitoitus (`fit`)
 - `src/victory.js`: toivotukset ja voittokuva. `src/art.js`: kuvat ja tehosteet. `src/theme.css`: ulkoasu
 - `python3 build.py` kokoaa kaiken tiedostoon `index.html`. Aja se aina muutosten jälkeen.

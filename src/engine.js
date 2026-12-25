@@ -127,15 +127,18 @@ const STAGE=[
 {gate:2,mods:1.2,task:40,maxsh:6,truth:78,swap:25,know:30,sym:18},
 {gate:3,mods:1.9,task:46,maxsh:10,truth:70,swap:12,know:30,sym:15}];
 /* säätimet: [avain, nimi, min, max, askel, yksikkö]; prosentit kertovat vaiheiden perusarvoja */
-const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['t1','Kaaos alkaa',15,180,5,'s'],['t2','Superkaaos alkaa',30,420,10,'s'],['mods','Ehtojen määrä',0,160,10,'%'],['task','Tehtävien määrä',40,160,10,'%'],['shouts','Huutoja ilmassa',20,160,10,'%'],['swap','”Vasen on oikea” -hetkiä',0,200,20,'%'],['know','Tietokysymysten määrä',0,200,20,'%']];
-const DEFAULT={len:300,t1:60,t2:180,mods:100,task:100,shouts:100,swap:100,know:100};
+const SLIDERS=[['len','Pelin pituus',120,480,15,'s'],['t1','Kaaos alkaa',15,180,5,'s'],['t2','Superkaaos alkaa',30,420,10,'s'],['maxm','Ehtoja kortissa enintään',1,2,1,'kpl'],['mods','Ehtojen määrä',0,160,10,'%'],['task','Tehtävien määrä',40,160,10,'%'],['shouts','Huutoja ilmassa',20,160,10,'%'],['swap','”Vasen on oikea” -hetkiä',0,200,20,'%'],['know','Tietokysymysten määrä',0,200,20,'%']];
+/* vakio on helppo: 60 + 60 + 60 s ja yksi ehto kerrallaan */
+const DEFAULT={len:180,t1:60,t2:120,maxm:1,mods:100,task:100,shouts:100,swap:100,know:100};
+const FULL={...DEFAULT,len:300,t2:180,maxm:2};
 const tuneFrom=o=>{const t={...DEFAULT};for(const [k,,min,max] of SLIDERS)if(o&&Number.isFinite(+o[k]))t[k]=Math.min(max,Math.max(min,+o[k]));return t};
-const encodeTune=t=>'JK3-'+SLIDERS.map(x=>t[x[0]]).join('.');
-const decodeTune=c=>{const m=/^JK3-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[1].split('.').map(Number);return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
+const encodeTune=t=>'JK4-'+SLIDERS.map(x=>t[x[0]]).join('.');
+const decodeTune=c=>{const m=/^JK([34])-([\d.]+)$/.exec(String(c).trim());if(!m)return null;const v=m[2].split('.').map(Number);if(m[1]==='3')v.splice(3,0,2);return v.length===SLIDERS.length?tuneFrom(Object.fromEntries(SLIDERS.map((x,i)=>[x[0],v[i]]))):null};
+const tuneName=t=>{const c=encodeTune(t);return c===encodeTune(DEFAULT)?'Helppo':c===encodeTune(FULL)?'Täysi kaaos':'Omat säädöt'};
 /* vaiheiden alkuhetket; lyhyessä pelissä jokainen vaihe mahtuu silti mukaan */
 const starts=t=>{const end=t.len-15,a=Math.min(t.t1,end-40),b=Math.min(end-20,Math.max(a+20,t.t2));return [0,a,b,end]};
 const phaseOf=G=>starts(G.tune).reduce((a,s,i)=>G.t>=s?i:a,0);
-const stage=G=>{const s=STAGE[Math.min(2,phaseOf(G))],u=G.tune;return {...s,mods:Math.min(2,s.mods*u.mods/100),task:Math.min(75,s.task*u.task/100),maxsh:Math.max(1,Math.round(s.maxsh*u.shouts/100)),swap:s.swap&&u.swap?s.swap*100/u.swap:0,know:Math.min(90,s.know*u.know/100)}};
+const stage=G=>{const s=STAGE[Math.min(2,phaseOf(G))],u=G.tune;return {...s,mods:Math.min(u.maxm,s.mods*u.mods/100),task:Math.min(75,s.task*u.task/100),maxsh:Math.max(1,Math.round(s.maxsh*u.shouts/100)),swap:s.swap&&u.swap?s.swap*100/u.swap:0,know:Math.min(90,s.know*u.know/100)}};
 /* ensimmäiset sekunnit ovat pelkkiä kysymyksiä */
 const warm=G=>G.t>=starts(G.tune)[1]*.35;
 const symbol=()=>{const c=pick(COL);return Math.random()<.55?{shape:pick(['neliö','ympyrä','kolmio']),color:c}:{animal:pick(['lehmä','kissa','koira'])}};
@@ -249,6 +252,6 @@ G.finale={kind:Math.random()<.65?'fingers':'order',fingers:G.players.map(()=>nul
 const finaleSum=f=>{const v=f.fingers.filter(x=>x!=null),m=FM[f.mod];return v.reduce((a,b)=>a+b,0)+(m[1](v)?m[2]:0)};
 function finaleAnswer(G,v){const f=G.finale;if(G.over)return;const ok=f.kind==='fingers'?v===finaleSum(f):v===true;f.ok=ok;
 if(ok)G.score+=3;else{score(G,false);G.mistakes.push({who:'Kaikki',text:'Loppurutistus',mods:f.kind==='fingers'?[FM[f.mod][0]]:[],why:f.kind==='fingers'?`Oikea summa oli ${finaleSum(f)}.`:'Järjestys meni sekaisin.'})}G.over=true;return ok}
-return {Q,T,M,FM,SAYS,SAYOF,EVT,PHASES,SLIDERS,DEFAULT,STAGE,stage,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
+return {Q,T,M,FM,SAYS,SAYOF,EVT,PHASES,SLIDERS,DEFAULT,FULL,tuneName,STAGE,stage,TABLET,SKIP,GO,WHISPER,tuneFrom,encodeTune,decodeTune,starts,create,tick,submit,setOff,expected,world,solve,judge,phaseOf,fmt,fits,makeTask,makeQ,symNeed,finaleSum,finaleAnswer,startFinale,newDecks};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
